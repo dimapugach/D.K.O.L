@@ -541,6 +541,10 @@
     "whatsapp": "WhatsApp",
     "email": "אימייל",
     "phone": "טלפון",
+    "locationLabel": "מיקום",
+    "location": "וויניפג, מניטובה",
+    "hoursLabel": "שעות פעילות",
+    "hours": "ראשון עד שבת, ⁦8:00–18:00⁩",
     "form": {
       "name": "שם",
       "namePlaceholder": "השם שלכם",

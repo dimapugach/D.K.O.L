@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { phoneHref, siteConfig, whatsappLink } from "@/config/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -56,6 +56,20 @@ export async function Contact() {
                   </a>
                 </li>
               )}
+              <li className="flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90">
+                <MapPin aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-cyan" />
+                <span>
+                  <span className="block text-xs text-muted">{t("contact.locationLabel")}</span>
+                  {t("contact.location")}
+                </span>
+              </li>
+              <li className="flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90">
+                <Clock aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-cyan" />
+                <span>
+                  <span className="block text-xs text-muted">{t("contact.hoursLabel")}</span>
+                  {t("contact.hours")}
+                </span>
+              </li>
             </ul>
             <div className="mt-auto pt-10">
               <h4 className="text-sm font-bold uppercase tracking-widest text-white/85">{t("contact.nextTitle")}</h4>

@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { phoneHref, siteConfig, whatsappLink } from "@/config/site";
 import { navItems } from "@/lib/sections";
@@ -87,6 +87,20 @@ export async function Footer() {
                 </a>
               </li>
             )}
+            <li className="flex items-start gap-2.5 text-muted">
+              <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
+              <span>
+                <span className="sr-only">{t("contact.locationLabel")}: </span>
+                {t("contact.location")}
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5 text-muted">
+              <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
+              <span>
+                <span className="sr-only">{t("contact.hoursLabel")}: </span>
+                {t("contact.hours")}
+              </span>
+            </li>
           </ul>
           <h2 className="mt-8 text-sm font-bold uppercase tracking-widest text-white/90">{t("footer.legal")}</h2>
           <ul className="mt-4 space-y-3 text-sm">

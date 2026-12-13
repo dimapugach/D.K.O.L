@@ -541,6 +541,10 @@
     "whatsapp": "WhatsApp",
     "email": "Email",
     "phone": "Телефон",
+    "locationLabel": "Местоположение",
+    "location": "Виннипег, Манитоба",
+    "hoursLabel": "Часы работы",
+    "hours": "Понедельник – воскресенье, 8:00 ⁠–⁠ 18:00",
     "form": {
       "name": "Имя",
       "namePlaceholder": "Ваше имя",

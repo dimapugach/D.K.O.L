@@ -18,6 +18,12 @@ export async function JsonLd({ locale }: { locale: string }) {
     logo: `${siteConfig.url}/logo.svg`,
     description: t("footer.description"),
     slogan: siteConfig.tagline,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: siteConfig.location.city,
+      addressRegion: siteConfig.location.region,
+      addressCountry: siteConfig.location.country,
+    },
     knowsLanguage: ["en", "ru", "he"],
   };
   if (siteConfig.contact.email || siteConfig.contact.phone) {
@@ -25,6 +31,12 @@ export async function JsonLd({ locale }: { locale: string }) {
       "@type": "ContactPoint",
       contactType: "sales",
       availableLanguage: ["English", "Russian", "Hebrew"],
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: siteConfig.openingHours.days,
+        opens: siteConfig.openingHours.opens,
+        closes: siteConfig.openingHours.closes,
+      },
       ...(siteConfig.contact.email && { email: siteConfig.contact.email }),
       ...(siteConfig.contact.phone && { telephone: siteConfig.contact.phone }),
     };

@@ -4,8 +4,7 @@
  * ─────────────────────────────────────────────────────────────
  *  Contact details come from environment variables (see .env.example)
  *  so they can be changed on Vercel without touching code.
- *  Nothing here is a real phone number or address: leave a value
- *  empty and the site simply hides it.
+ *  Leave a contact value empty and the site simply hides it.
  */
 
 const clean = (v: string | undefined) => (v ?? "").trim();
@@ -20,8 +19,16 @@ export const siteConfig = {
     whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).replace(/\D/g, ""),
     /** Display phone, e.g. +972 50 123 4567 */
     phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE),
-    email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+    email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "dkoldigital@gmail.com",
   },
+  /** Business location and hours (shown in Contact, Footer and Schema.org). */
+  location: {
+    city: "Winnipeg",
+    region: "MB",
+    country: "CA",
+  },
+  /** Schema.org opening hours: every day 08:00–18:00. */
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "08:00", closes: "18:00" },
   social: {
     instagram: clean(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
     facebook: clean(process.env.NEXT_PUBLIC_FACEBOOK_URL),

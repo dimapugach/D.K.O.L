@@ -541,6 +541,10 @@
     "whatsapp": "WhatsApp",
     "email": "Email",
     "phone": "Phone",
+    "locationLabel": "Location",
+    "location": "Winnipeg, Manitoba",
+    "hoursLabel": "Working hours",
+    "hours": "Monday to Sunday, 8:00 AM ⁠–⁠ 6:00 PM",
     "form": {
       "name": "Name",
       "namePlaceholder": "Your name",
