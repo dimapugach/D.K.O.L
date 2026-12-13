@@ -1,0 +1,41 @@
+export const conceptIds = ["restaurant", "realestate", "beauty", "construction", "fashion", "medical"] as const;
+export type ConceptId = (typeof conceptIds)[number];
+
+export const conceptFilter: Record<ConceptId, string> = {
+  restaurant: "food",
+  realestate: "realestate",
+  beauty: "beauty",
+  construction: "construction",
+  fashion: "fashion",
+  medical: "medical",
+};
+
+/** Which contact-form type "Order a similar website" preselects. */
+export const conceptServiceType = {
+  restaurant: "business",
+  realestate: "catalog",
+  beauty: "business",
+  construction: "business",
+  fashion: "ecommerce",
+  medical: "business",
+} as const;
+
+export type Theme = {
+  bg: string;
+  fg: string;
+  muted: string;
+  accent: string;
+  accentFg: string;
+  card: string;
+  line: string;
+  serif?: boolean;
+};
+
+export const themes: Record<ConceptId, Theme> = {
+  restaurant: { bg: "#17110d", fg: "#f6ede3", muted: "#bfae9c", accent: "#e8a54b", accentFg: "#1a120b", card: "#241a13", line: "#3a2b20", serif: true },
+  realestate: { bg: "#f6f4ef", fg: "#17213a", muted: "#5d6578", accent: "#1f3a68", accentFg: "#ffffff", card: "#ffffff", line: "#e4e0d6" },
+  beauty: { bg: "#fbf2ef", fg: "#3b2529", muted: "#75565b", accent: "#a24d63", accentFg: "#ffffff", card: "#ffffff", line: "#f0dcd8", serif: true },
+  construction: { bg: "#121316", fg: "#f4f4f5", muted: "#a3a3ad", accent: "#f5c518", accentFg: "#121316", card: "#1c1d22", line: "#2c2d33" },
+  fashion: { bg: "#ffffff", fg: "#111111", muted: "#6b6b6b", accent: "#d2401c", accentFg: "#ffffff", card: "#f3f1ee", line: "#ececec" },
+  medical: { bg: "#f2f9f8", fg: "#0f2a2a", muted: "#4f6b6a", accent: "#0f766e", accentFg: "#ffffff", card: "#ffffff", line: "#d8ecea" },
+};

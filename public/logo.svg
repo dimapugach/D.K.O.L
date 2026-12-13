@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" role="img" aria-label="D.K.O.L">
+  <title>D.K.O.L</title>
+  <g font-family="Manrope, Inter, Arial, sans-serif" font-weight="800" font-size="64" fill="#FFFFFF">
+    <text x="0" y="62">D</text>
+    <text x="70" y="62">K</text>
+    <text x="142" y="62">O</text>
+    <text x="226" y="62">L</text>
+  </g>
+  <circle cx="57" cy="57" r="6" fill="#2563FF"/>
+  <circle cx="129" cy="57" r="6" fill="#8B5CF6"/>
+  <circle cx="213" cy="57" r="6" fill="#00D4FF"/>
+</svg>

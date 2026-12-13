@@ -1,0 +1,723 @@
+{
+  "meta": {
+    "title": "D.K.O.L — Website Development & Landing Page Design",
+    "description": "D.K.O.L builds custom websites, landing pages, business websites and e-commerce stores. Modern design, fast performance and SEO-friendly structure — from the first idea to launch.",
+    "keywords": "Website Development, Landing Page Design, Custom Website Development, Business Website, E-Commerce Development, web design agency",
+    "ogAlt": "D.K.O.L — Web Development & Digital Solutions"
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "backToTop": "Back to top",
+    "close": "Close",
+    "scrollProgress": "Page scroll progress",
+    "requestQuote": "Request a Quote",
+    "from": "from {price}",
+    "newTab": "opens in a new tab"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "about": "About Us",
+    "process": "How We Work",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "quote": "Get a Free Quote",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "language": "Language",
+    "languageNames": {
+      "en": "English",
+      "ru": "Русский",
+      "he": "עברית"
+    }
+  },
+  "hero": {
+    "eyebrow": "Web Development & Digital Solutions",
+    "title": "We Build Websites That Grow Your Business.",
+    "titleHighlight": "Grow Your Business.",
+    "description": "Our team at D.K.O.L will design and develop a professional website or landing page tailored to your business. From the first idea to launch, we combine modern design, fast performance and intuitive user experiences to help you attract more customers.",
+    "ctaPrimary": "Get a Free Quote",
+    "ctaSecondary": "Explore Our Work",
+    "chips": [
+      "Custom design",
+      "Mobile-first",
+      "SEO-ready",
+      "EN · RU · HE"
+    ],
+    "visualAlt": "Laptop and smartphone mockups showing modern websites designed by D.K.O.L",
+    "scroll": "Scroll to explore",
+    "titleStart": "We Build Websites That"
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Digital Solutions for Your Business",
+    "subtitle": "From a single high-converting page to a full online store — we design and build websites that look premium and work hard for your business.",
+    "learnMore": "Learn More",
+    "order": "Order this service",
+    "included": "What’s included",
+    "goodFor": "Great for",
+    "items": {
+      "landing": {
+        "title": "Landing Page",
+        "short": "High-converting one-page websites for promoting products, services and special offers. We help turn visitors into potential customers.",
+        "long": "A landing page focuses your visitor on one clear action — a call, a message or a request. We plan the structure around your offer, write persuasive sections and design every block to lead naturally to the call to action.",
+        "features": [
+          "Conversion-focused structure",
+          "Custom design for your brand",
+          "Contact form and WhatsApp button",
+          "Fully responsive layout",
+          "Fast loading and basic SEO",
+          "Ready for ads and analytics"
+        ],
+        "goodFor": "Advertising campaigns, product launches, events, special offers"
+      },
+      "business": {
+        "title": "Business Website",
+        "short": "Professional corporate websites that tell your company’s story, present your services and help you earn your clients’ trust.",
+        "long": "A multi-page business website is your company’s online headquarters. We present who you are, what you offer and why clients can rely on you — with clear navigation, strong visuals and easy ways to get in touch.",
+        "features": [
+          "Multi-page structure",
+          "Services and about pages",
+          "Contact and request forms",
+          "Multilingual support",
+          "SEO-friendly markup",
+          "Easy content updates"
+        ],
+        "goodFor": "Service companies, studios, clinics, construction firms, consultants"
+      },
+      "ecommerce": {
+        "title": "E-Commerce Website",
+        "short": "Online stores with a product catalog, shopping cart, filters, checkout and the option to integrate online payments.",
+        "long": "We build online stores that are pleasant to browse and simple to buy from. Clear product pages, smart filters and a smooth checkout help visitors find what they need and complete their order.",
+        "features": [
+          "Product catalog with categories",
+          "Search and filters",
+          "Shopping cart and checkout",
+          "Online payment integration",
+          "Order management panel",
+          "Mobile-friendly shopping"
+        ],
+        "goodFor": "Retail brands, fashion stores, food delivery, handmade goods"
+      },
+      "catalog": {
+        "title": "Product Catalog Website",
+        "short": "Convenient catalog websites to showcase products and services with categories, search and a price request form.",
+        "long": "A catalog website presents your full range without the complexity of an online store. Visitors browse categories, open detailed cards and send a request for a price or availability in a couple of clicks.",
+        "features": [
+          "Structured categories",
+          "Detailed product cards",
+          "Search across the catalog",
+          "Price request form",
+          "Image galleries",
+          "Simple catalog management"
+        ],
+        "goodFor": "Manufacturers, wholesalers, furniture, equipment and materials suppliers"
+      },
+      "redesign": {
+        "title": "Website Redesign",
+        "short": "We refresh outdated websites — improving design, navigation, loading speed and ease of use.",
+        "long": "If your current website looks dated, loads slowly or doesn’t bring requests, we analyse what holds it back and rebuild it with a modern design, clearer structure and better performance — keeping what already works.",
+        "features": [
+          "Audit of the current website",
+          "Modern visual design",
+          "Improved navigation",
+          "Faster loading",
+          "Mobile adaptation",
+          "Careful content migration"
+        ],
+        "goodFor": "Businesses whose website no longer reflects their level"
+      },
+      "support": {
+        "title": "Support & SEO",
+        "short": "Technical support, content updates, basic SEO optimisation and ongoing website maintenance.",
+        "long": "A website needs care after launch. We help keep it up to date, secure and visible in search: updating content, fixing issues, improving speed and setting up the essentials of search engine optimisation.",
+        "features": [
+          "Content and image updates",
+          "Technical maintenance",
+          "Basic on-page SEO",
+          "Speed improvements",
+          "Analytics setup",
+          "Help with new features"
+        ],
+        "goodFor": "Any website that should stay fresh, fast and visible"
+      }
+    }
+  },
+  "why": {
+    "eyebrow": "Why D.K.O.L",
+    "title": "Why Choose D.K.O.L?",
+    "subtitle": "We combine design, technology and marketing thinking so that your website is not only beautiful — but useful for your business.",
+    "items": [
+      {
+        "title": "Individual approach",
+        "text": "Every project starts with your business goals, not a template."
+      },
+      {
+        "title": "Modern, unique design",
+        "text": "A distinctive look that reflects your brand and stands out from competitors."
+      },
+      {
+        "title": "Every screen size",
+        "text": "Carefully adapted for desktops, tablets and smartphones."
+      },
+      {
+        "title": "Fast loading",
+        "text": "Optimised code and media, so visitors don’t wait and don’t leave."
+      },
+      {
+        "title": "SEO-friendly structure",
+        "text": "Clean markup and metadata that help search engines understand your site."
+      },
+      {
+        "title": "Multiple languages",
+        "text": "Websites in English, Russian, Hebrew and more — including full right-to-left support."
+      },
+      {
+        "title": "Clear stages",
+        "text": "You always know what is happening and what comes next."
+      },
+      {
+        "title": "Room to grow",
+        "text": "A solid foundation that can be extended with new pages and features."
+      },
+      {
+        "title": "Technical support",
+        "text": "We stay available after launch to help with updates and questions."
+      },
+      {
+        "title": "Transparent pricing",
+        "text": "The cost is agreed in advance, based on a clear scope of work."
+      }
+    ]
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "title": "Design Concepts for Different Industries",
+    "subtitle": "Explore demo projects created by our team to show how a website can look for businesses like yours.",
+    "notice": "These are design concepts and demo projects — not client orders. Real case studies will be added soon.",
+    "badge": "Design Concept",
+    "filterLabel": "Filter projects by industry",
+    "view": "View project",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "deviceToggle": "Preview version",
+    "orderSimilar": "Order a similar website",
+    "pagesTitle": "Key sections",
+    "filters": {
+      "all": "All",
+      "food": "Restaurants",
+      "realestate": "Real Estate",
+      "beauty": "Beauty",
+      "construction": "Construction",
+      "fashion": "E-Commerce",
+      "medical": "Medical"
+    },
+    "items": {
+      "restaurant": {
+        "category": "Restaurant & Cafe",
+        "name": "Olive & Ember",
+        "description": "A warm, appetising website for a restaurant with an online menu, table booking and a gallery that makes visitors hungry.",
+        "features": [
+          "Interactive menu",
+          "Table reservation form",
+          "Photo gallery",
+          "Opening hours and map block"
+        ],
+        "alt": "Design concept of a restaurant website with dark warm colours and a dish illustration"
+      },
+      "realestate": {
+        "category": "Real Estate",
+        "name": "Haven Estates",
+        "description": "A clean real-estate website with property search, filters, listing cards and a viewing request form.",
+        "features": [
+          "Property search and filters",
+          "Listing cards",
+          "Viewing request form",
+          "Agent contact block"
+        ],
+        "alt": "Design concept of a real estate website with property cards and a search panel"
+      },
+      "beauty": {
+        "category": "Beauty Salon",
+        "name": "Lumière Studio",
+        "description": "An elegant beauty salon website with a services price list, team section and online booking.",
+        "features": [
+          "Services and price list",
+          "Online booking",
+          "Team presentation",
+          "Before-and-after gallery"
+        ],
+        "alt": "Design concept of a beauty salon website in soft pastel tones"
+      },
+      "construction": {
+        "category": "Construction Company",
+        "name": "Northbeam Builders",
+        "description": "A confident website for a construction company presenting services, completed project types and a quote request.",
+        "features": [
+          "Services overview",
+          "Project gallery",
+          "Quote request form",
+          "Work process steps"
+        ],
+        "alt": "Design concept of a construction company website with bold yellow accents"
+      },
+      "fashion": {
+        "category": "Online Fashion Store",
+        "name": "Atelier Nova",
+        "description": "A stylish online fashion store with collections, product filters, a cart and a fast checkout.",
+        "features": [
+          "Collections and filters",
+          "Product pages",
+          "Shopping cart",
+          "Checkout with online payment"
+        ],
+        "alt": "Design concept of an online fashion store with product grid"
+      },
+      "medical": {
+        "category": "Medical Clinic",
+        "name": "Clearview Clinic",
+        "description": "A calm, trustworthy clinic website with departments, doctor profiles and appointment booking.",
+        "features": [
+          "Departments and services",
+          "Doctor profiles",
+          "Appointment booking",
+          "Patient information"
+        ],
+        "alt": "Design concept of a medical clinic website in calm teal colours"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "title": "From Idea to Launch",
+    "subtitle": "A clear, step-by-step process — so you always know where your project stands.",
+    "steps": [
+      {
+        "title": "Consultation",
+        "text": "We get to know your business and discuss your goals and wishes."
+      },
+      {
+        "title": "Planning",
+        "text": "We work out the site structure and the functionality you need."
+      },
+      {
+        "title": "Design",
+        "text": "We create a custom design and agree it with you."
+      },
+      {
+        "title": "Development",
+        "text": "We build the website and connect the necessary integrations."
+      },
+      {
+        "title": "Testing",
+        "text": "We check speed, responsiveness and how every feature works."
+      },
+      {
+        "title": "Launch",
+        "text": "We publish the website and show you how to use it."
+      },
+      {
+        "title": "Support",
+        "text": "We help maintain and develop your project after launch."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Packages",
+    "title": "Choose the Right Starting Point",
+    "subtitle": "Every project is different, so we calculate the cost individually after a short conversation about your needs.",
+    "popular": "Most popular",
+    "note": "Not sure which package fits? Use the project calculator below or simply message us.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "tag": "Landing Page",
+        "features": [
+          "One-page website",
+          "Custom design",
+          "Mobile version",
+          "Contact form",
+          "WhatsApp integration",
+          "Basic SEO setup"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "tag": "Business Website",
+        "features": [
+          "Multi-page website",
+          "Custom design",
+          "Responsive layout",
+          "Services catalog",
+          "Contact forms",
+          "Multilingual support",
+          "SEO setup"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "tag": "E-Commerce & Custom Solutions",
+        "features": [
+          "Custom development",
+          "Online store",
+          "Product catalog",
+          "Shopping cart",
+          "Payment integration",
+          "Admin panel",
+          "Additional integrations"
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "eyebrow": "Project calculator",
+    "title": "Let’s Find the Right Website for You",
+    "subtitle": "Answer a few quick questions — we’ll prepare an individual estimate for your project. No obligation.",
+    "progress": "Step {current} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "selectOne": "Please choose an option to continue.",
+    "multiHint": "You can choose several options.",
+    "summaryTitle": "Your answers",
+    "sendRequest": "Send for an individual estimate",
+    "sendWhatsapp": "Send via WhatsApp",
+    "sending": "Sending…",
+    "successTitle": "Thank you! Your request has been sent.",
+    "successText": "We’ll review your answers and contact you to discuss the details and cost.",
+    "restart": "Start again",
+    "noPrices": "We don’t show automatic prices — every estimate is prepared individually.",
+    "q1": {
+      "title": "What kind of website do you need?",
+      "options": {
+        "landing": "Landing Page",
+        "business": "Business website",
+        "ecommerce": "Online store",
+        "catalog": "Catalog website",
+        "redesign": "Redesign",
+        "unsure": "Not sure yet"
+      }
+    },
+    "q2": {
+      "title": "How many pages do you need?",
+      "options": {
+        "1": "1",
+        "2-5": "2–5",
+        "6-10": "6–10",
+        "10+": "More than 10",
+        "consult": "I need advice"
+      }
+    },
+    "q3": {
+      "title": "Which features do you need?",
+      "options": {
+        "multilang": "Multiple languages",
+        "payments": "Online payments",
+        "whatsapp": "WhatsApp",
+        "booking": "Online booking",
+        "catalog": "Product catalog",
+        "account": "Customer account",
+        "seo": "SEO",
+        "admin": "Admin panel"
+      }
+    },
+    "q4": {
+      "title": "When would you like to launch?",
+      "options": {
+        "asap": "As soon as possible",
+        "month": "Within a month",
+        "quarter": "In 1–3 months",
+        "flexible": "No rush / flexible"
+      }
+    },
+    "q5": {
+      "title": "How can we contact you?",
+      "comment": "Anything else we should know? (optional)"
+    },
+    "whatsappIntro": "Hello D.K.O.L! I filled in the project calculator on your website:",
+    "labels": {
+      "type": "Website type",
+      "pages": "Pages",
+      "features": "Features",
+      "timeline": "Launch",
+      "none": "—"
+    }
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "A Team That Helps Businesses Grow Online",
+    "paragraphs": [
+      "D.K.O.L is a team of specialists who help businesses grow in the digital space.",
+      "We create modern, functional and user-friendly websites for entrepreneurs and companies.",
+      "Whether you need a small landing page, a corporate website or a full-scale online store, we’ll find the solution that fits your business goals.",
+      "We pay attention to every detail — from the first sketch to the final launch of the project.",
+      "Our goal is to create a website that represents your company with dignity and helps you attract new clients."
+    ],
+    "values": [
+      {
+        "title": "Design with purpose",
+        "text": "Every visual decision supports your business goals."
+      },
+      {
+        "title": "Clean technology",
+        "text": "Modern, fast and maintainable code."
+      },
+      {
+        "title": "Honest communication",
+        "text": "Clear agreements and no hidden surprises."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Didn’t find your answer? Write to us — we’ll be happy to help.",
+    "items": [
+      {
+        "q": "How much does a website cost?",
+        "a": "The cost depends on the type of website, the number of pages, the design complexity and the features you need. After a short conversation we prepare an individual estimate with a clear scope of work. You can start by filling in the project calculator on this page."
+      },
+      {
+        "q": "How long does development take?",
+        "a": "The timeline depends on the size and complexity of the project and on how quickly materials and feedback are ready. We agree on a realistic schedule together before work begins and keep you updated at every stage."
+      },
+      {
+        "q": "What do you need from me to get started?",
+        "a": "A short description of your business and goals is enough to begin. If you have a logo, brand colours, texts, photos or examples of websites you like, they will help — but if not, we’ll help you prepare what’s missing."
+      },
+      {
+        "q": "Will the website work on smartphones?",
+        "a": "Yes. Every website we build is responsive and tested on desktops, tablets and smartphones of different sizes."
+      },
+      {
+        "q": "Can you create a multilingual website?",
+        "a": "Yes. We build websites in several languages with a convenient language switcher, separate addresses for each language and search engine settings for every version."
+      },
+      {
+        "q": "Do you build websites in Hebrew?",
+        "a": "Yes. We build Hebrew websites with full right-to-left (RTL) support — the layout, menus, forms and icons are mirrored correctly, not just the text."
+      },
+      {
+        "q": "Can you connect WhatsApp?",
+        "a": "Of course. We can add a WhatsApp button with a pre-filled message, so visitors can contact you in one tap."
+      },
+      {
+        "q": "Can you connect online payments?",
+        "a": "Yes. We can integrate online payment providers suitable for your country and business. The specific provider is chosen together with you at the planning stage."
+      },
+      {
+        "q": "Do you help with the domain and hosting?",
+        "a": "Yes. We can advise on choosing a domain and hosting and help connect and configure them so your website goes live correctly."
+      },
+      {
+        "q": "Will I be able to update the content myself?",
+        "a": "If you need it, we can set up a convenient way to edit texts, images and products yourself. We’ll discuss the best option at the planning stage and show you how to use it."
+      },
+      {
+        "q": "Do you provide support after launch?",
+        "a": "Yes. We offer technical support and maintenance after launch — content updates, fixes and further development. The format of support is agreed individually."
+      },
+      {
+        "q": "Can I order a redesign of my existing website?",
+        "a": "Yes. We analyse your current website, keep what works well and update the design, structure, speed and mobile experience."
+      }
+    ],
+    "helpTitle": "Still have questions?",
+    "helpButton": "Ask on WhatsApp"
+  },
+  "cta": {
+    "title": "Ready to Bring Your Business Online?",
+    "text": "Let’s build a website that works for your business.",
+    "button": "Let’s Talk",
+    "whatsapp": "Message on WhatsApp"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Tell Us About Your Project",
+    "subtitle": "Fill in the form and we’ll get back to you to discuss your project and prepare an individual estimate.",
+    "infoTitle": "Prefer a quick chat?",
+    "infoText": "Message us on WhatsApp — it’s the fastest way to reach our team.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "phone": "Phone",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "phone": "Phone number",
+      "phonePlaceholder": "+1 555 000 0000",
+      "email": "Email",
+      "emailPlaceholder": "you@company.com",
+      "type": "Website type",
+      "typePlaceholder": "Choose a website type",
+      "budget": "Approximate budget",
+      "optional": "optional",
+      "budgetPlaceholder": "e.g. a range or “not sure yet”",
+      "message": "Project description",
+      "messagePlaceholder": "Tell us about your business, goals and the website you have in mind",
+      "required": "required",
+      "consent": "By sending this form you agree to the processing of your data in accordance with our",
+      "privacy": "Privacy Policy",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "successTitle": "Thank you! Your request has been sent.",
+      "successText": "We’ll contact you soon to discuss your project.",
+      "sendAnother": "Send another request"
+    },
+    "types": {
+      "landing": "Landing Page",
+      "business": "Business website",
+      "ecommerce": "Online store",
+      "catalog": "Catalog website",
+      "redesign": "Redesign",
+      "support": "Support & SEO",
+      "unsure": "Not sure yet"
+    },
+    "nextTitle": "What happens next",
+    "next": [
+      "We review your request and contact you to clarify the details.",
+      "We agree on the scope, the timeline and the cost.",
+      "We start working on your website."
+    ]
+  },
+  "errors": {
+    "required": "This field is required.",
+    "nameShort": "Please enter at least 2 characters.",
+    "tooLong": "This text is too long.",
+    "email": "Please enter a valid email address.",
+    "phone": "Please enter a valid phone number.",
+    "messageShort": "Please describe your project in at least 10 characters.",
+    "type": "Please choose a website type.",
+    "contactRequired": "Please enter your phone number or email.",
+    "not_configured": "Sending is not configured yet, so your request was not sent. Please contact us on WhatsApp instead.",
+    "rate_limited": "Too many requests. Please wait a few minutes and try again.",
+    "validation": "Please check the highlighted fields and try again.",
+    "spam": "Your request could not be sent. Please try again or contact us on WhatsApp.",
+    "server": "Something went wrong and your request was not sent. Please try again or contact us on WhatsApp.",
+    "network": "No connection to the server — your request was not sent. Please check your internet connection and try again."
+  },
+  "footer": {
+    "description": "D.K.O.L designs and develops websites and landing pages for businesses — from the first idea to launch and beyond.",
+    "navigation": "Navigation",
+    "services": "Services",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "accessibility": "Accessibility Statement",
+    "rights": "All rights reserved.",
+    "language": "Language"
+  },
+  "whatsapp": {
+    "message": "Hello! I'm interested in creating a website with D.K.O.L. Could you please provide more information?",
+    "label": "Chat with D.K.O.L on WhatsApp"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for doesn’t exist or has been moved.",
+    "home": "Back to home"
+  },
+  "legal": {
+    "draft": "Draft — this document is a template prepared for review. It must be checked and approved by the owner (and, if needed, a lawyer) before publication.",
+    "updated": "Last updated",
+    "backHome": "Back to home",
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How D.K.O.L collects, uses and protects personal data submitted through this website.",
+      "sections": [
+        {
+          "h": "1. Who we are",
+          "p": "This website is operated by D.K.O.L, a web development studio. In this policy “we”, “us” and “our” refer to D.K.O.L. Our contact details are listed on the Contact section of this website."
+        },
+        {
+          "h": "2. What data we collect",
+          "p": "We only collect the data you choose to send us through the contact form, the project calculator or messengers: your name, phone number, email address, the website type, an optional budget and the description of your project. Our servers may also record technical data such as IP address and browser type for security purposes."
+        },
+        {
+          "h": "3. Why we use your data",
+          "p": "We use your data to reply to your request, prepare an estimate, communicate about your project and protect the website from spam and abuse. We do not sell your data and do not use it for unrelated advertising."
+        },
+        {
+          "h": "4. Cookies and local storage",
+          "p": "The website stores your language choice in a cookie so that the site opens in your language next time. We do not use advertising cookies. If analytics tools are added in the future, this policy will be updated."
+        },
+        {
+          "h": "5. Third-party services",
+          "p": "Form submissions are delivered to us by email through a sending service (for example, Resend or an SMTP provider). If you contact us via WhatsApp, your messages are processed by WhatsApp under its own privacy policy. Our hosting provider processes technical data required to serve the website."
+        },
+        {
+          "h": "6. How long we keep data",
+          "p": "We keep request data only as long as necessary to handle your enquiry and any following cooperation, or as required by law."
+        },
+        {
+          "h": "7. Your rights",
+          "p": "You may request access to, correction of or deletion of your personal data at any time by contacting us. Depending on your country, you may also have additional rights under applicable data protection laws."
+        },
+        {
+          "h": "8. Changes to this policy",
+          "p": "We may update this policy from time to time. The current version is always published on this page with the date of the last update."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "description": "Terms governing the use of the D.K.O.L website.",
+      "sections": [
+        {
+          "h": "1. General",
+          "p": "By using this website you agree to these Terms of Use. If you do not agree, please do not use the website."
+        },
+        {
+          "h": "2. Information on the website",
+          "p": "The content of this website is provided for general information about D.K.O.L services. It is not a public offer. Prices, timelines and the scope of work for each project are agreed individually in writing."
+        },
+        {
+          "h": "3. Portfolio and design concepts",
+          "p": "Projects shown in the portfolio are design concepts and demo projects created by D.K.O.L to illustrate our capabilities. Brand names used in them are fictional, and they do not represent work for real clients unless explicitly stated."
+        },
+        {
+          "h": "4. Intellectual property",
+          "p": "The design, texts, graphics and code of this website belong to D.K.O.L unless stated otherwise. Copying or reuse without written permission is not allowed."
+        },
+        {
+          "h": "5. Use of forms",
+          "p": "You agree to provide accurate information in forms and not to use the website to send spam, malicious content or unlawful material."
+        },
+        {
+          "h": "6. Limitation of liability",
+          "p": "We make every effort to keep the website accurate and available, but we do not guarantee that it will always be error-free or uninterrupted. We are not responsible for content of external websites linked from this site."
+        },
+        {
+          "h": "7. Changes",
+          "p": "We may update these terms at any time. The current version is always available on this page."
+        }
+      ]
+    },
+    "accessibility": {
+      "title": "Accessibility Statement",
+      "description": "D.K.O.L’s commitment to digital accessibility.",
+      "sections": [
+        {
+          "h": "1. Our commitment",
+          "p": "D.K.O.L wants this website to be usable by everyone, including people with disabilities. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA."
+        },
+        {
+          "h": "2. What we have done",
+          "p": "The website supports keyboard navigation and visible focus indicators, uses semantic HTML and ARIA where appropriate, provides text alternatives for images, maintains sufficient colour contrast, supports screen readers, works in left-to-right and right-to-left languages and respects the “reduce motion” setting of your device."
+        },
+        {
+          "h": "3. Known limitations",
+          "p": "Despite our efforts, some parts of the website may not yet be fully accessible. Decorative website mockups in the portfolio are illustrations; their key information is also provided as text."
+        },
+        {
+          "h": "4. Feedback",
+          "p": "If you encounter an accessibility problem or need information in another format, please contact us through the contact form, email or WhatsApp. We will do our best to respond and fix the issue."
+        },
+        {
+          "h": "5. Legal note",
+          "p": "Accessibility requirements differ by country (for example, the Israeli Equal Rights for Persons with Disabilities regulations and standard IS 5568). The owner should complete this statement with the accessibility coordinator’s details and the date of the last audit, as required locally."
+        }
+      ]
+    }
+  }
+}

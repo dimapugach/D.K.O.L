@@ -1,0 +1,107 @@
+import { Mail, Phone } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { phoneHref, siteConfig, whatsappLink } from "@/config/site";
+import { navItems } from "@/lib/sections";
+import { Logo } from "@/components/ui/Logo";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CurrentYear } from "./CurrentYear";
+
+const serviceKeys = ["landing", "business", "ecommerce", "catalog", "redesign", "support"] as const;
+
+export async function Footer() {
+  const t = await getTranslations();
+  const locale = await getLocale();
+  const { phone, email } = siteConfig.contact;
+  const home = `/${locale}`;
+
+  return (
+    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-ink-950 pb-28 pt-16 sm:pb-12">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 start-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-brand-blue/10 blur-3xl rtl:translate-x-1/2" />
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
+        <div className="max-w-sm">
+          <a href={home} className="inline-block rounded-md text-white">
+            <Logo />
+          </a>
+          <p className="mt-5 text-sm leading-relaxed text-muted">{t("footer.description")}</p>
+          <div className="mt-6">
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/50">{t("footer.language")}</p>
+            <LanguageSwitcher className="inline-block" />
+          </div>
+        </div>
+
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav" className="text-sm font-bold uppercase tracking-widest text-white/90">{t("footer.navigation")}</h2>
+          <ul className="mt-5 space-y-3 text-sm">
+            {navItems.map((n) => (
+              <li key={n.id}>
+                <a className="text-muted transition-colors hover:text-white" href={n.id === "home" ? home : `${home}#${n.id}`}>
+                  {t(`nav.${n.key}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-services">
+          <h2 id="footer-services" className="text-sm font-bold uppercase tracking-widest text-white/90">{t("footer.services")}</h2>
+          <ul className="mt-5 space-y-3 text-sm">
+            {serviceKeys.map((k) => (
+              <li key={k}>
+                <a className="text-muted transition-colors hover:text-white" href={`${home}#services`}>
+                  {t(`services.items.${k}.title`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-white/90">{t("footer.contact")}</h2>
+          <ul className="mt-5 space-y-3 text-sm">
+            <li>
+              <a
+                href={whatsappLink(t("whatsapp.message"))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white"
+              >
+                <WhatsAppIcon className="h-4 w-4 text-[#25d366]" />
+                {t("contact.whatsapp")}
+                <span className="sr-only">({t("common.newTab")})</span>
+              </a>
+            </li>
+            {email && (
+              <li>
+                <a href={`mailto:${email}`} className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white">
+                  <Mail aria-hidden="true" className="h-4 w-4 text-brand-cyan" />
+                  <bdi dir="ltr">{email}</bdi>
+                </a>
+              </li>
+            )}
+            {phone && (
+              <li>
+                <a href={phoneHref(phone)} className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white">
+                  <Phone aria-hidden="true" className="h-4 w-4 text-brand-cyan" />
+                  <bdi dir="ltr">{phone}</bdi>
+                </a>
+              </li>
+            )}
+          </ul>
+          <h2 className="mt-8 text-sm font-bold uppercase tracking-widest text-white/90">{t("footer.legal")}</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li><a className="text-muted hover:text-white" href={`${home}/privacy`}>{t("footer.privacy")}</a></li>
+            <li><a className="text-muted hover:text-white" href={`${home}/terms`}>{t("footer.terms")}</a></li>
+            <li><a className="text-muted hover:text-white" href={`${home}/accessibility`}>{t("footer.accessibility")}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="relative mx-auto mt-14 flex max-w-7xl flex-col gap-3 border-t border-white/[0.07] px-4 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p>
+          © <CurrentYear /> <bdi dir="ltr">D.K.O.L</bdi>. {t("footer.rights")}
+        </p>
+        <p dir="ltr" className="[unicode-bidi:isolate]">{siteConfig.tagline}</p>
+      </div>
+    </footer>
+  );
+}
