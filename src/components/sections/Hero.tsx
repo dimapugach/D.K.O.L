@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Globe } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { buttonClass } from "@/components/ui/button-styles";
 import { MockFrame } from "@/components/mockups/ConceptSite";
@@ -6,6 +6,7 @@ import { HeroVisual } from "./HeroVisual";
 
 export async function Hero() {
   const t = await getTranslations("hero");
+  const tc = await getTranslations("contact");
   const chips = t.raw("chips") as string[];
 
   return (
@@ -59,6 +60,15 @@ export async function Hero() {
             laptop={<MockFrame compact id="realestate" uid="hero-laptop" />}
             phone={<MockFrame compact id="restaurant" device="mobile" uid="hero-phone" />}
           />
+          <div className="glass mx-auto mt-8 flex w-fit max-w-full items-center gap-3 rounded-2xl px-4 py-3 text-start sm:mt-10 sm:px-5">
+            <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-blue/20 text-brand-cyan">
+              <Globe className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-white sm:text-base">{tc("provincesTitle")}</span>
+              <span className="mt-0.5 block text-xs tracking-wide text-white/65 sm:text-sm" dir="ltr">{tc("provinces")}</span>
+            </span>
+          </div>
         </div>
       </div>
 
