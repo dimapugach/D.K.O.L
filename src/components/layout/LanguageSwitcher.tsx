@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
+import { track } from "@/lib/analytics";
 import { currentSectionId } from "./useActiveSection";
 
 export const RESTORE_KEY = "dkol:restore-section";
@@ -30,6 +31,7 @@ export function LanguageSwitcher({ className, onSwitch }: { className?: string; 
                 aria-label={t(`languageNames.${l}`)}
                 onClick={() => {
                   if (active) return;
+                  track("language_change", { from_language: locale, to_language: l });
                   document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`;
                   document.documentElement.classList.add("lang-switching");
                   window.setTimeout(() => document.documentElement.classList.remove("lang-switching"), 1200);

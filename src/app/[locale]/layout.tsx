@@ -12,6 +12,10 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { RevealObserver } from "@/components/layout/RevealObserver";
+import { Analytics } from "@/components/analytics/Analytics";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
+import { consentBootstrapScript } from "@/lib/consent";
+import { hasAnyTracking, verification } from "@/config/integrations";
 
 const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-manrope", display: "swap" });
 const heebo = Heebo({ subsets: ["hebrew", "latin"], variable: "--font-heebo", display: "swap" });
@@ -36,6 +40,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...pageMetadata({ locale, title: t("title"), description: t("description"), keywords: t("keywords"), ogAlt: t("ogAlt") }),
     applicationName: "D.K.O.L",
     formatDetection: { telephone: false, email: false, address: false },
+    verification: {
+      ...(verification.google ? { google: verification.google } : {}),
+      ...(verification.bing ? { other: { "msvalidate.01": verification.bing } } : {}),
+    },
   };
 }
 
@@ -48,6 +56,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale} dir={isRtl(locale) ? "rtl" : "ltr"} className={`${manrope.variable} ${heebo.variable}`}>
       <head>
+        {hasAnyTracking && <script dangerouslySetInnerHTML={{ __html: consentBootstrapScript }} />}
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
@@ -66,6 +75,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <Footer />
             <FloatingActions />
             <RevealObserver />
+            <Analytics />
+            {hasAnyTracking && <ConsentBanner />}
           </MotionProvider>
         </NextIntlClientProvider>
       </body>

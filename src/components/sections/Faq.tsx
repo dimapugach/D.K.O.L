@@ -20,6 +20,8 @@ export function Faq() {
             <p className="text-xl font-bold">{t("helpTitle")}</p>
             <a
               href="#contact"
+              data-track="click_get_quote"
+              data-track-location="faq"
               className="mt-5 inline-flex h-12 items-center gap-2.5 rounded-full bg-gradient-to-r from-brand-blue to-brand-violet px-6 font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
               {t("helpButton")}

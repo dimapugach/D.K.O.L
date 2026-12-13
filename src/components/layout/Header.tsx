@@ -106,7 +106,7 @@ export function Header() {
             </a>
           )}
           <LanguageSwitcher className="hidden sm:block" />
-          <a href={href("contact")} className={buttonClass("primary", "sm", "max-md:hidden")}>
+          <a href={href("contact")} data-track="click_get_quote" data-track-location="header" className={buttonClass("primary", "sm", "max-md:hidden")}>
             {t("quote")}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
           </a>
@@ -151,7 +151,7 @@ export function Header() {
             <span className="text-sm text-muted">{t("language")}</span>
             <LanguageSwitcher onSwitch={() => setOpen(false)} />
           </div>
-          <a href={href("contact")} onClick={() => setOpen(false)} className={buttonClass("primary", "lg", "w-full")}>
+          <a href={href("contact")} data-track="click_get_quote" data-track-location="mobile_menu" onClick={() => setOpen(false)} className={buttonClass("primary", "lg", "w-full")}>
             {t("quote")}
           </a>
         </div>

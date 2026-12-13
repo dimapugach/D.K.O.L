@@ -34,7 +34,7 @@ export async function Hero() {
           </h1>
           <p className="rise-move mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">{t("description")}</p>
           <div className="rise rise-4 mt-9 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
-            <a href="#estimate" className={buttonClass("primary", "lg")}>
+            <a href="#estimate" data-track="click_get_quote" data-track-location="hero" className={buttonClass("primary", "lg")}>
               {t("ctaPrimary")}
               <ArrowUpRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" />
             </a>

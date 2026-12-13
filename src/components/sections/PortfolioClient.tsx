@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/analytics";
+
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Info, Monitor, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -79,6 +81,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
                       onClick={() => {
                         setDevice("desktop");
                         setOpenId(id);
+                        track("view_portfolio", { service_type: id, page_type: "home" });
                       }}
                       className="mt-5 flex w-full items-center justify-between rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-white/[0.1]"
                     >

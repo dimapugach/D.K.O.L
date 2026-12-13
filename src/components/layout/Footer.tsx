@@ -5,6 +5,8 @@ import { navItems } from "@/lib/sections";
 import { Logo } from "@/components/ui/Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CurrentYear } from "./CurrentYear";
+import { CookieSettingsButton } from "@/components/analytics/ConsentBanner";
+import { hasAnyTracking } from "@/config/integrations";
 
 const serviceKeys = ["landing", "business", "ecommerce", "catalog", "redesign", "support"] as const;
 
@@ -101,6 +103,8 @@ export async function Footer() {
             <li><a className="text-muted hover:text-white" href={`${home}/privacy`}>{t("footer.privacy")}</a></li>
             <li><a className="text-muted hover:text-white" href={`${home}/terms`}>{t("footer.terms")}</a></li>
             <li><a className="text-muted hover:text-white" href={`${home}/accessibility`}>{t("footer.accessibility")}</a></li>
+            <li><a className="text-muted hover:text-white" href={`${home}/cookies`}>{t("footer.cookies")}</a></li>
+            {hasAnyTracking && <li><CookieSettingsButton label={t("footer.cookieSettings")} /></li>}
           </ul>
         </div>
       </div>

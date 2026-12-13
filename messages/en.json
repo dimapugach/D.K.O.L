@@ -566,7 +566,11 @@
       "sending": "Sending…",
       "successTitle": "Thank you! Your request has been sent.",
       "successText": "We’ll contact you soon to discuss your project.",
-      "sendAnother": "Send another request"
+      "sendAnother": "Send another request",
+      "province": "Province or territory",
+      "provincePlaceholder": "Choose (optional)",
+      "outsideCanada": "Outside Canada",
+      "marketingOptIn": "Send me occasional news and offers from D.K.O.L. You can unsubscribe at any time."
     },
     "types": {
       "landing": "Landing Page",
@@ -610,7 +614,9 @@
     "terms": "Terms of Use",
     "accessibility": "Accessibility Statement",
     "rights": "All rights reserved.",
-    "language": "Language"
+    "language": "Language",
+    "cookies": "Cookie Policy",
+    "cookieSettings": "Cookie settings"
   },
   "notFound": {
     "title": "Page not found",
@@ -631,15 +637,15 @@
         },
         {
           "h": "2. What data we collect",
-          "p": "We only collect the data you choose to send us through the contact form, the project calculator or messengers: your name, phone number, email address, the website type, an optional budget and the description of your project. Our servers may also record technical data such as IP address and browser type for security purposes."
+          "p": "We only collect the data you choose to send us through the contact form, the project calculator or messengers: your name, phone number, email address, the website type, an optional budget and the description of your project. Our servers may also record technical data such as IP address and browser type for security purposes. If you arrived from an advertisement, the request may also include the campaign details of that link (for example utm_source) and, with your marketing consent, the ad click ID."
         },
         {
           "h": "3. Why we use your data",
           "p": "We use your data to reply to your request, prepare an estimate, communicate about your project and protect the website from spam and abuse. We do not sell your data and do not use it for unrelated advertising."
         },
         {
-          "h": "4. Cookies and local storage",
-          "p": "The website stores your language choice in a cookie so that the site opens in your language next time. We do not use advertising cookies. If analytics tools are added in the future, this policy will be updated."
+          "h": "4. Cookies, analytics and advertising",
+          "p": "Necessary cookies keep the site working (language, your consent choice). Analytics and marketing tools (Google Analytics, Google Ads, Microsoft Clarity, Meta Pixel) are only loaded if they are configured and you allow them in the cookie banner. They never receive your name, email, phone or message. See the Cookie Policy for details."
         },
         {
           "h": "5. Third-party services",
@@ -656,6 +662,10 @@
         {
           "h": "8. Changes to this policy",
           "p": "We may update this policy from time to time. The current version is always published on this page with the date of the last update."
+        },
+        {
+          "h": "9. Canadian privacy laws and marketing messages",
+          "p": "We handle personal information in line with PIPEDA and, for residents of Quebec, Law 25. Agreeing to receive news and offers is optional, separate from your request and never pre-selected; we record when you gave it and you can withdraw it at any time (CASL)."
         }
       ]
     },
@@ -718,6 +728,55 @@
           "p": "Accessibility requirements differ by country (for example, the Israeli Equal Rights for Persons with Disabilities regulations and standard IS 5568). The owner should complete this statement with the accessibility coordinator’s details and the date of the last audit, as required locally."
         }
       ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "description": "Which cookies and similar technologies the D.K.O.L website uses, why, and how to change your choice.",
+      "sections": [
+        {
+          "h": "1. What cookies are",
+          "p": "Cookies and local storage are small pieces of data saved by your browser. Some are needed for the website to work; others are optional and are only used with your permission."
+        },
+        {
+          "h": "2. Necessary",
+          "p": "NEXT_LOCALE remembers your language (1 year). dkol_consent remembers your cookie choice (1 year). A session-only value remembers the first page you opened, so that a request you send can show which page it came from. These cannot be switched off because the site depends on them."
+        },
+        {
+          "h": "3. Analytics (optional)",
+          "p": "If you allow analytics, Google Analytics 4 and/or Microsoft Clarity may be loaded to collect anonymous statistics such as pages viewed, scroll depth and button clicks. We never send your name, email, phone number or message text to these tools."
+        },
+        {
+          "h": "4. Marketing (optional)",
+          "p": "If you allow marketing, Google Ads and/or Meta Pixel may be loaded to measure which ads lead to requests. Advertising parameters from the link you clicked (for example utm_source or gclid) are then stored in your browser for up to 90 days and attached to a request you send us."
+        },
+        {
+          "h": "5. Google Consent Mode",
+          "p": "Before you make a choice, all optional storage is set to “denied” and no optional tags are loaded. Your choice is passed to Google tags through Consent Mode v2."
+        },
+        {
+          "h": "6. Changing your choice",
+          "p": "Use “Cookie settings” in the footer of any page to change or withdraw your consent. You can also delete cookies in your browser settings."
+        },
+        {
+          "h": "7. Contact",
+          "p": "Questions about this policy can be sent to the email address shown in the Contact section of this website."
+        }
+      ]
     }
+  },
+  "consent": {
+    "title": "Your privacy choices",
+    "text": "We use necessary cookies to run the site. With your permission we also use analytics cookies to understand how the site is used and marketing cookies to measure our ads. You can change your choice at any time.",
+    "policy": "Cookie Policy",
+    "necessary": "Necessary",
+    "necessaryDesc": "Language choice, security and your consent choice. Always on.",
+    "analytics": "Analytics",
+    "analyticsDesc": "Anonymous statistics about visits (Google Analytics, Microsoft Clarity).",
+    "marketing": "Marketing",
+    "marketingDesc": "Measuring ad campaigns (Google Ads, Meta).",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "customize": "Customize",
+    "save": "Save preferences"
   }
 }

@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { serviceTypes } from "@/config/pricing";
+import { provinceCodes } from "@/data/canada-locations";
+import { ATTR_KEYS } from "@/lib/attribution-keys";
 
 // Avoid zod's `new Function` feature probe, which a strict CSP reports.
 z.config({ jitless: true });
@@ -21,6 +23,8 @@ export const contactSchema = z.object({
   type: z.enum(serviceTypes, { message: "type" }),
   budget: z.string().trim().max(80, "tooLong").optional().or(z.literal("")),
   message: z.string().trim().min(10, "messageShort").max(3000, "tooLong"),
+  province: z.enum([...provinceCodes, "OUT"]).optional().or(z.literal("")),
+  marketingOptIn: z.boolean().optional(),
 });
 
 export type ContactValues = z.infer<typeof contactSchema>;
@@ -53,11 +57,53 @@ export const quizAnswersSchema = z.object({
 
 export type QuizAnswers = z.infer<typeof quizAnswersSchema>;
 
-/** Anti-spam metadata sent with every submission. */
+/** Free website review request. */
+export const auditSchema = z.object({
+  url: z
+    .string()
+    .trim()
+    .min(1, "required")
+    .max(200, "tooLong")
+    .refine((v) => /^(https?:\/\/)?([\p{L}\p{N}-]+\.)+[\p{L}]{2,}(\/\S*)?$/u.test(v), "url"),
+  name: z.string().trim().min(1, "required").min(2, "nameShort").max(80, "tooLong"),
+  email: z.string().trim().min(1, "required").max(120, "tooLong").pipe(z.email("email")),
+  phone: z
+    .string()
+    .trim()
+    .max(22, "tooLong")
+    .refine((v) => v === "" || (phoneRegex.test(v) && v.replace(/\D/g, "").length >= 7), "phone")
+    .optional()
+    .or(z.literal("")),
+  province: z.enum([...provinceCodes, "OUT"]).optional().or(z.literal("")),
+  businessType: z.string().trim().min(1, "required").max(80, "tooLong"),
+  concern: z.enum(["speed", "leads", "seo", "design", "mobile", "other"], { message: "required" }),
+  details: z.string().trim().max(2000, "tooLong").optional().or(z.literal("")),
+  marketingOptIn: z.boolean().optional(),
+});
+
+export type AuditValues = z.infer<typeof auditSchema>;
+
+const attrValue = z.string().max(150).regex(/^[\p{L}\p{N} _.,:;+\-|/{}()[\]~@%'&!?=]+$/u);
+const touchSchema = z
+  .object({
+    ...Object.fromEntries(ATTR_KEYS.map((k) => [k, attrValue.optional()])),
+    landing_page: z.string().max(200).regex(/^\/[\w\-/.%]*$/),
+    referrer: z.string().max(100).regex(/^[\w.-]+(:\d+)?$/).optional(),
+    at: z.number().int().positive(),
+  })
+  .strip();
+
+export const attributionSchema = z.object({ first: touchSchema.optional(), last: touchSchema.optional() }).optional();
+
+/** Anti-spam + context metadata sent with every submission. */
 export const antiSpamSchema = z.object({
   website: z.string().max(0).optional().or(z.literal("")), // honeypot, must stay empty
   startedAt: z.number().int().positive(),
-  locale: z.enum(["en", "ru", "he"]),
+  locale: z.enum(["en", "fr", "ru", "he"]),
+  formId: z.string().regex(/^[a-z0-9-]{2,60}$/).optional(),
+  page: z.string().max(200).regex(/^\/[\w\-/.%]*$/).optional(),
+  variant: z.enum(["a", "b", "c"]).optional(),
+  attribution: attributionSchema,
 });
 
 export const leadRequestSchema = z.discriminatedUnion("source", [
@@ -67,6 +113,7 @@ export const leadRequestSchema = z.discriminatedUnion("source", [
     data: quizContactSchema,
     answers: quizAnswersSchema,
   }),
+  antiSpamSchema.extend({ source: z.literal("audit"), data: auditSchema }),
 ]);
 
 export type LeadRequest = z.infer<typeof leadRequestSchema>;
@@ -79,5 +126,5 @@ export type LeadErrorCode =
   | "server";
 
 export type LeadResponse =
-  | { ok: true }
+  | { ok: true; leadId: string }
   | { ok: false; error: LeadErrorCode; fields?: Record<string, string> };

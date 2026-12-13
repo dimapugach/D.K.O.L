@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/analytics";
+
 import { ArrowUpRight, Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
@@ -32,7 +34,11 @@ export function ServiceDialogHost({
   const current = details.find((d) => d.key === openKey);
 
   useEffect(() => {
-    const onOpen = (e: Event) => setOpenKey((e as CustomEvent<string>).detail);
+    const onOpen = (e: Event) => {
+      const key = (e as CustomEvent<string>).detail;
+      setOpenKey(key);
+      track("view_service", { service_type: key, page_type: "home" });
+    };
     window.addEventListener(OPEN_SERVICE_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_SERVICE_EVENT, onOpen);
   }, []);

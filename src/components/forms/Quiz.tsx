@@ -10,6 +10,7 @@ import { buttonClass } from "@/components/ui/button-styles";
 import { cn } from "@/lib/cn";
 import { Field, inputClass } from "./Field";
 import { submitLead } from "./submit-lead";
+import { track } from "@/lib/analytics";
 
 const TYPE = ["landing", "business", "ecommerce", "catalog", "redesign", "unsure"] as const;
 const PAGES = ["1", "2-5", "6-10", "10+", "consult"] as const;
@@ -23,7 +24,7 @@ export function Quiz() {
   const t = useTranslations("quiz");
   const te = useTranslations("errors");
   const tf = useTranslations("contact.form");
-  const locale = useLocale() as "en" | "ru" | "he";
+  const locale = useLocale() as "en" | "fr" | "ru" | "he";
   const [step, setStep] = useState(1);
   const [draft, setDraft] = useState<Draft>({ features: [] });
   const [stepError, setStepError] = useState(false);
@@ -56,6 +57,7 @@ export function Quiz() {
   const next = () => {
     if (!canProceed()) return setStepError(true);
     setStepError(false);
+    if (step === 1) track("quote_calculator_start", { form_id: "quiz", service_type: draft.type ?? undefined }, { once: "quiz-start" });
     setStep((s) => Math.min(TOTAL, s + 1));
   };
   const back = () => {
@@ -83,14 +85,24 @@ export function Quiz() {
       website,
       startedAt,
       locale,
+      formId: "quiz",
     });
-    if (res.ok) setStatus("success");
-    else setStatus({ error: res.error });
+    if (res.ok) {
+      track("quote_calculator_complete", { form_id: "quiz", service_type: draft.type ?? undefined });
+      track("generate_lead", { form_id: "quiz", service_type: draft.type ?? undefined, transaction_id: res.leadId });
+      setStatus("success");
+    } else {
+      track("form_error", { form_id: "quiz", error_code: res.error });
+      setStatus({ error: res.error });
+    }
   };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
-    return handleSubmit((values) => send(values, website))(e);
+    return handleSubmit(
+      (values) => send(values, website),
+      () => track("form_error", { form_id: "quiz", error_code: "validation" }),
+    )(e);
   };
 
   const restart = () => {
@@ -144,7 +156,7 @@ export function Quiz() {
           </button>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate>
+        <form onSubmit={onSubmit} noValidate data-form-id="quiz">
           <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
             <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
           </div>

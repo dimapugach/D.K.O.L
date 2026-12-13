@@ -9,16 +9,47 @@ import { serviceTypes, type ServiceType } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
 import { contactSchema, type ContactValues } from "@/lib/lead-schema";
 import { SELECT_SERVICE_EVENT } from "@/lib/events";
+import { track } from "@/lib/analytics";
+import { provinces } from "@/data/canada-locations";
 import { buttonClass } from "@/components/ui/button-styles";
 import { Field, inputClass } from "./Field";
 import { submitLead } from "./submit-lead";
 
 type Status = { kind: "idle" } | { kind: "success" } | { kind: "error"; code: string };
 
-export function ContactForm() {
+type Props = {
+  /** Analytics / email label for this form instance. */
+  formId?: string;
+  /** Prefix for element ids, so two forms can live on one page. */
+  idPrefix?: string;
+  /** Hide the budget field (shorter form for ad landing pages). */
+  compact?: boolean;
+  defaultType?: ServiceType;
+  submitLabel?: string;
+};
+
+export function ProvinceOptions({ locale, outsideLabel }: { locale: string; outsideLabel: string }) {
+  return (
+    <>
+      {provinces.map((p) => (
+        <option key={p.provinceCode} value={p.provinceCode} className="bg-ink-800">
+          {locale === "fr" ? p.provinceFr : p.province}
+        </option>
+      ))}
+      <option value="OUT" className="bg-ink-800">
+        {outsideLabel}
+      </option>
+    </>
+  );
+}
+
+export const selectClass = `appearance-none bg-[length:1.1rem] bg-[position:right_1rem_center] bg-no-repeat pe-10 rtl:bg-[position:left_1rem_center] [background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")]`;
+
+export function ContactForm({ formId = "contact", idPrefix = "cf", compact = false, defaultType, submitLabel }: Props = {}) {
   const t = useTranslations("contact");
   const te = useTranslations("errors");
-  const locale = useLocale() as "en" | "ru" | "he";
+  const locale = useLocale() as "en" | "fr" | "ru" | "he";
+  const id = (k: string) => `${idPrefix}-${k}`;
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [startedAt] = useState(() => Date.now());
   const statusRef = useRef<HTMLDivElement>(null);
@@ -33,7 +64,7 @@ export function ContactForm() {
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
     mode: "onTouched",
-    defaultValues: { name: "", phone: "", email: "", type: undefined, budget: "", message: "" },
+    defaultValues: { name: "", phone: "", email: "", type: defaultType, budget: "", message: "", province: "", marketingOptIn: false },
   });
 
   useEffect(() => {
@@ -53,17 +84,19 @@ export function ContactForm() {
   const err = (k: keyof ContactValues) => (errors[k]?.message ? te(errors[k]!.message as string) : undefined);
   const aria = (k: keyof ContactValues) => ({
     "aria-invalid": errors[k] ? (true as const) : undefined,
-    "aria-describedby": errors[k] ? `cf-${k}-error` : undefined,
+    "aria-describedby": errors[k] ? `${idPrefix}-${k}-error` : undefined,
   });
 
   const send = async (values: ContactValues, website: string) => {
     setStatus({ kind: "idle" });
-    const res = await submitLead({ source: "contact", data: values, website, startedAt, locale });
+    const res = await submitLead({ source: "contact", data: values, website, startedAt, locale, formId });
     if (res.ok) {
+      track("generate_lead", { form_id: formId, service_type: values.type, selected_province: values.province || undefined, transaction_id: res.leadId });
       setStatus({ kind: "success" });
       reset();
       return;
     }
+    track("form_error", { form_id: formId, error_code: res.error });
     if (res.fields) {
       for (const [k, msg] of Object.entries(res.fields)) setError(k as keyof ContactValues, { message: msg });
     }
@@ -72,7 +105,10 @@ export function ContactForm() {
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
-    return handleSubmit((values) => send(values, website))(e);
+    return handleSubmit(
+      (values) => send(values, website),
+      () => track("form_error", { form_id: formId, error_code: "validation" }),
+    )(e);
   };
 
   if (status.kind === "success") {
@@ -89,7 +125,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2" aria-describedby="cf-required-note">
+    <form onSubmit={onSubmit} noValidate data-form-id={formId} className="grid gap-5 sm:grid-cols-2" aria-describedby={id("required-note")}>
       {/* Honeypot: invisible to people, tempting to bots */}
       <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
         <label>
@@ -98,17 +134,17 @@ export function ContactForm() {
         </label>
       </div>
 
-      <Field id="cf-name" label={t("form.name")} required requiredLabel={t("form.required")} error={err("name")}>
-        <input id="cf-name" type="text" autoComplete="name" placeholder={t("form.namePlaceholder")} className={inputClass(false, !!errors.name)} {...aria("name")} {...register("name")} />
+      <Field id={id("name")} label={t("form.name")} required requiredLabel={t("form.required")} error={err("name")}>
+        <input id={id("name")} type="text" autoComplete="name" placeholder={t("form.namePlaceholder")} className={inputClass(false, !!errors.name)} {...aria("name")} {...register("name")} />
       </Field>
-      <Field id="cf-phone" label={t("form.phone")} required requiredLabel={t("form.required")} error={err("phone")}>
-        <input id="cf-phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder={t("form.phonePlaceholder")} className={`${inputClass(false, !!errors.phone)} rtl:text-right`} {...aria("phone")} {...register("phone")} />
+      <Field id={id("phone")} label={t("form.phone")} required requiredLabel={t("form.required")} error={err("phone")}>
+        <input id={id("phone")} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder={t("form.phonePlaceholder")} className={`${inputClass(false, !!errors.phone)} rtl:text-right`} {...aria("phone")} {...register("phone")} />
       </Field>
-      <Field id="cf-email" label={t("form.email")} required requiredLabel={t("form.required")} error={err("email")}>
-        <input id="cf-email" type="email" inputMode="email" autoComplete="email" dir="ltr" placeholder={t("form.emailPlaceholder")} className={`${inputClass(false, !!errors.email)} rtl:text-right`} {...aria("email")} {...register("email")} />
+      <Field id={id("email")} label={t("form.email")} required requiredLabel={t("form.required")} error={err("email")}>
+        <input id={id("email")} type="email" inputMode="email" autoComplete="email" dir="ltr" placeholder={t("form.emailPlaceholder")} className={`${inputClass(false, !!errors.email)} rtl:text-right`} {...aria("email")} {...register("email")} />
       </Field>
-      <Field id="cf-type" label={t("form.type")} required requiredLabel={t("form.required")} error={err("type")}>
-        <select id="cf-type" defaultValue="" className={`${inputClass(false, !!errors.type)} appearance-none bg-[length:1.1rem] bg-[position:right_1rem_center] bg-no-repeat pe-10 rtl:bg-[position:left_1rem_center] [background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")]`} {...aria("type")} {...register("type")}>
+      <Field id={id("type")} label={t("form.type")} required requiredLabel={t("form.required")} error={err("type")}>
+        <select id={id("type")} className={`${inputClass(false, !!errors.type)} ${selectClass}`} {...aria("type")} {...register("type")}>
           <option value="" disabled className="bg-ink-800">
             {t("form.typePlaceholder")}
           </option>
@@ -119,12 +155,27 @@ export function ContactForm() {
           ))}
         </select>
       </Field>
-      <Field id="cf-budget" label={t("form.budget")} optionalLabel={t("form.optional")} error={err("budget")} className="sm:col-span-2">
-        <input id="cf-budget" type="text" placeholder={t("form.budgetPlaceholder")} className={inputClass(false, !!errors.budget)} {...aria("budget")} {...register("budget")} />
+      {!compact && (
+        <Field id={id("budget")} label={t("form.budget")} optionalLabel={t("form.optional")} error={err("budget")}>
+          <input id={id("budget")} type="text" placeholder={t("form.budgetPlaceholder")} className={inputClass(false, !!errors.budget)} {...aria("budget")} {...register("budget")} />
+        </Field>
+      )}
+      <Field id={id("province")} label={t("form.province")} optionalLabel={t("form.optional")} error={err("province")} className={compact ? "sm:col-span-2" : undefined}>
+        <select id={id("province")} className={`${inputClass(false, !!errors.province)} ${selectClass}`} {...aria("province")} {...register("province")}>
+          <option value="" className="bg-ink-800">
+            {t("form.provincePlaceholder")}
+          </option>
+          <ProvinceOptions locale={locale} outsideLabel={t("form.outsideCanada")} />
+        </select>
       </Field>
-      <Field id="cf-message" label={t("form.message")} required requiredLabel={t("form.required")} error={err("message")} className="sm:col-span-2">
-        <textarea id="cf-message" rows={5} placeholder={t("form.messagePlaceholder")} className={`${inputClass(false, !!errors.message)} resize-y`} {...aria("message")} {...register("message")} />
+      <Field id={id("message")} label={t("form.message")} required requiredLabel={t("form.required")} error={err("message")} className="sm:col-span-2">
+        <textarea id={id("message")} rows={5} placeholder={t("form.messagePlaceholder")} className={`${inputClass(false, !!errors.message)} resize-y`} {...aria("message")} {...register("message")} />
       </Field>
+
+      <label htmlFor={id("optin")} className="flex items-start gap-3 text-sm leading-relaxed text-white/75 sm:col-span-2">
+        <input id={id("optin")} type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-brand-blue" {...register("marketingOptIn")} />
+        <span>{t("form.marketingOptIn")}</span>
+      </label>
 
       {status.kind === "error" && (
         <div ref={statusRef} tabIndex={-1} role="alert" className="flex items-start gap-3 rounded-2xl border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-100 sm:col-span-2">
@@ -141,7 +192,7 @@ export function ContactForm() {
       )}
 
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p id="cf-required-note" className="text-xs leading-relaxed text-white/60">
+        <p id={id("required-note")} className="text-xs leading-relaxed text-white/60">
           {t("form.consent")}{" "}
           <a href={`/${locale}/privacy`} className="text-white/85 underline underline-offset-2 hover:text-white">
             {t("form.privacy")}
@@ -150,7 +201,7 @@ export function ContactForm() {
         </p>
         <button type="submit" disabled={isSubmitting} className={buttonClass("primary", "lg", "shrink-0")}>
           {isSubmitting ? <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" /> : <Send aria-hidden="true" className="h-5 w-5 rtl:-scale-x-100" />}
-          {isSubmitting ? t("form.sending") : t("form.submit")}
+          {isSubmitting ? t("form.sending") : (submitLabel ?? t("form.submit"))}
         </button>
       </div>
     </form>

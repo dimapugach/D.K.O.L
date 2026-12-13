@@ -26,31 +26,82 @@ function sameOrigin(req: NextRequest) {
   }
 }
 
-function buildMail(lead: LeadRequest) {
+const SOURCE_LABEL: Record<LeadRequest["source"], string> = {
+  contact: "Contact form",
+  quiz: "Project calculator",
+  audit: "Free website review",
+};
+
+export function newLeadId(now = new Date()) {
+  const d = now.toISOString().slice(0, 10).replace(/-/g, "");
+  const rnd = Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+  return `DKOL-${d}-${rnd}`;
+}
+
+function attributionRows(lead: LeadRequest): Array<[string, string]> {
   const rows: Array<[string, string]> = [];
+  const a = lead.attribution;
+  const fmt = (t: Record<string, unknown> | undefined) =>
+    t
+      ? Object.entries(t)
+          .filter(([k, v]) => k !== "at" && typeof v === "string" && v)
+          .map(([k, v]) => `${k}=${v}`)
+          .join(" · ")
+      : "";
+  const last = fmt(a?.last as Record<string, unknown> | undefined);
+  const first = fmt(a?.first as Record<string, unknown> | undefined);
+  const L = (a?.last ?? {}) as Record<string, string | number | undefined>;
+  const src = L.utm_source ?? (L.gclid || L.gbraid || L.wbraid ? "google (click id)" : L.referrer ? `referral: ${L.referrer}` : "direct / organic");
+  rows.push(["Marketing source", String(src)]);
+  if (L.utm_medium) rows.push(["Medium", String(L.utm_medium)]);
+  const campaign = L.utm_campaign ?? L.vt_campaign ?? L.campaignid;
+  if (campaign) rows.push(["Campaign", String(campaign)]);
+  const kw = L.utm_term ?? L.keyword ?? L.vt_keyword;
+  if (kw) rows.push(["Keyword", String(kw)]);
+  if (L.landing_page) rows.push(["Landing page", String(L.landing_page)]);
+  if (last) rows.push(["Last touch", last]);
+  if (first && first !== last) rows.push(["First touch", first]);
+  return rows;
+}
+
+function buildMail(lead: LeadRequest, leadId: string) {
+  const rows: Array<[string, string]> = [["Lead ID", leadId], ["Lead status", "New"], ["Date", new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC"]];
+  let province = "";
   if (lead.source === "contact") {
     const d = lead.data;
-    rows.push(["Name", d.name], ["Phone", d.phone], ["Email", d.email], ["Website type", d.type]);
+    province = d.province || "";
+    rows.push(["Name", d.name], ["Phone", d.phone], ["Email", d.email], ["Service", d.type]);
     if (d.budget) rows.push(["Budget", d.budget]);
     rows.push(["Project description", d.message]);
-  } else {
+  } else if (lead.source === "quiz") {
     const d = lead.data;
     const a = lead.answers;
     rows.push(
       ["Name", d.name],
       ["Phone", d.phone],
       ["Email", d.email || "—"],
-      ["Website type", a.type],
+      ["Service", a.type],
       ["Pages", a.pages],
       ["Features", a.features.length ? a.features.join(", ") : "—"],
       ["Launch", a.timeline],
     );
     if (d.comment) rows.push(["Comment", d.comment]);
+  } else {
+    const d = lead.data;
+    province = d.province || "";
+    rows.push(["Name", d.name], ["Email", d.email], ["Phone", d.phone || "—"], ["Website to review", d.url], ["Business type", d.businessType], ["Main concern", d.concern]);
+    if (d.details) rows.push(["Details", d.details]);
   }
-  rows.push(["Language", lead.locale], ["Source", lead.source === "quiz" ? "Project calculator" : "Contact form"]);
+  rows.push(["Province", province || "—"], ["Language", lead.locale], ["Form", `${SOURCE_LABEL[lead.source]}${lead.formId ? ` (${lead.formId})` : ""}`]);
+  if (lead.page) rows.push(["Page", lead.page]);
+  if (lead.variant) rows.push(["A/B variant", lead.variant.toUpperCase()]);
+  const optIn = "marketingOptIn" in lead.data && lead.data.marketingOptIn === true;
+  rows.push(["Marketing emails (CASL)", optIn ? `Express consent given ${new Date().toISOString()}` : "No consent — do not send marketing"]);
+  rows.push(...attributionRows(lead));
 
   const name = lead.data.name.replace(/[\r\n]+/g, " ").slice(0, 60);
-  const subject = `New ${lead.source === "quiz" ? "estimate" : "website"} request — ${name}`;
+  const kind = lead.source === "quiz" ? "estimate" : lead.source === "audit" ? "website review" : "website";
+  const subject = `[${leadId}] New ${kind} request — ${name}`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">
 <h2 style="margin:0 0 12px">${escapeHtml(subject)}</h2>
@@ -62,6 +113,14 @@ function buildMail(lead: LeadRequest) {
     .join("")}</table></div>`;
   const replyTo = lead.data.email || undefined;
   return { subject, text, html, replyTo };
+}
+
+// Duplicate-submission guard: identical requests within 10 minutes are not re-sent.
+const recent = new Map<string, { at: number; leadId: string }>();
+const DEDUPE_MS = 10 * 60 * 1000;
+function fingerprint(lead: LeadRequest) {
+  const d = lead.data as Record<string, unknown>;
+  return [lead.source, d.email, d.phone, d.message ?? d.comment ?? d.url ?? ""].map((x) => String(x ?? "").toLowerCase().trim()).join("|");
 }
 
 export async function POST(req: NextRequest) {
@@ -99,14 +158,23 @@ export async function POST(req: NextRequest) {
   if (elapsed < MIN_FILL_MS || elapsed > MAX_FILL_MS) return json({ ok: false, error: "spam" }, 400);
 
   // Reject obvious link spam in free-text fields.
-  const freeText = lead.source === "contact" ? lead.data.message : (lead.data.comment ?? "");
+  const freeText =
+    lead.source === "contact" ? lead.data.message : lead.source === "quiz" ? (lead.data.comment ?? "") : (lead.data.details ?? "");
   if ((freeText.match(/https?:\/\//gi) ?? []).length > 3) return json({ ok: false, error: "spam" }, 400);
 
   if (!mailTransport()) return json({ ok: false, error: "not_configured" }, 503);
 
+  const fp = fingerprint(lead);
+  const now = Date.now();
+  for (const [k, v] of recent) if (now - v.at > DEDUPE_MS) recent.delete(k);
+  const dup = recent.get(fp);
+  if (dup) return json({ ok: true, leadId: dup.leadId }, 200); // already delivered
+
   try {
-    await sendMail(buildMail(lead));
-    return json({ ok: true }, 200);
+    const leadId = newLeadId();
+    await sendMail(buildMail(lead, leadId));
+    recent.set(fp, { at: now, leadId });
+    return json({ ok: true, leadId }, 200);
   } catch (err) {
     if (err instanceof MailNotConfiguredError) return json({ ok: false, error: "not_configured" }, 503);
     console.error("[contact] send failed:", err instanceof Error ? err.message : err);

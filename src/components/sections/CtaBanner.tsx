@@ -18,7 +18,7 @@ export async function CtaBanner() {
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/90">{t("cta.text")}</p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="#contact" className={buttonClass("light", "lg")}>
+            <a href="#contact" data-track="click_get_quote" data-track-location="cta_banner" className={buttonClass("light", "lg")}>
               {t("cta.button")}
               <ArrowUpRight aria-hidden="true" className="h-5 w-5 rtl:-scale-x-100" />
             </a>
