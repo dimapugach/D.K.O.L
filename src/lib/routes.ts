@@ -38,5 +38,5 @@ export function pageVersions(path: string): Partial<Record<Locale, string>> {
 
 /** Where the language switcher should send a visitor for a given locale. */
 export function switchTarget(path: string, target: Locale): string {
-  return pageVersions(path)[target] ?? "/";
+  return pageVersions(path)[target] || "/";
 }
