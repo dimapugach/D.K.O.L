@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "D.K.O.L — Website Development & Landing Page Design",
-    "description": "D.K.O.L builds custom websites, landing pages, business websites and e-commerce stores. Modern design, fast performance and SEO-friendly structure — from the first idea to launch.",
+    "title": "Web Design & Website Development Canada | D.K.O.L",
+    "description": "D.K.O.L is a Winnipeg-based web design studio building custom websites, landing pages, business websites and online stores for businesses across Canada. Modern design, fast performance and SEO-ready structure.",
     "keywords": "Website Development, Landing Page Design, Custom Website Development, Business Website, E-Commerce Development, web design agency",
     "ogAlt": "D.K.O.L — Web Development & Digital Solutions"
   },
@@ -603,7 +603,8 @@
     "validation": "Please check the highlighted fields and try again.",
     "spam": "Your request could not be sent. Please try again or email us.",
     "server": "Something went wrong and your request was not sent. Please try again or email us.",
-    "network": "No connection to the server — your request was not sent. Please check your internet connection and try again."
+    "network": "No connection to the server — your request was not sent. Please check your internet connection and try again.",
+    "url": "Please enter a valid website address, e.g. example.ca."
   },
   "footer": {
     "description": "D.K.O.L designs and develops websites and landing pages for businesses — from the first idea to launch and beyond.",
@@ -617,7 +618,8 @@
     "rights": "All rights reserved.",
     "language": "Language",
     "cookies": "Cookie Policy",
-    "cookieSettings": "Cookie settings"
+    "cookieSettings": "Cookie settings",
+    "explore": "Explore"
   },
   "notFound": {
     "title": "Page not found",

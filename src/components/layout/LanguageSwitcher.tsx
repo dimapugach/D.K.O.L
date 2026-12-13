@@ -6,6 +6,8 @@ import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { track } from "@/lib/analytics";
 import { currentSectionId } from "./useActiveSection";
+import { switchTarget } from "@/lib/routes";
+import type { Locale } from "@/i18n/routing";
 
 export const RESTORE_KEY = "dkol:restore-section";
 
@@ -22,10 +24,10 @@ export function LanguageSwitcher({ className, onSwitch }: { className?: string; 
           return (
             <li key={l}>
               <Link
-                href={pathname}
+                href={active ? pathname : switchTarget(pathname, l as Locale)}
                 locale={l}
                 scroll={false}
-                hrefLang={l}
+                hrefLang={l === "en" ? "en-CA" : l === "fr" ? "fr-CA" : l}
                 lang={l}
                 aria-current={active ? "true" : undefined}
                 aria-label={t(`languageNames.${l}`)}

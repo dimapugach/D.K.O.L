@@ -10,6 +10,38 @@ import { hasAnyTracking } from "@/config/integrations";
 
 const serviceKeys = ["landing", "business", "ecommerce", "catalog", "redesign", "support"] as const;
 
+/** English service pages for each home-page service card. */
+const servicePage: Record<(typeof serviceKeys)[number], string> = {
+  landing: "landing-page-design",
+  business: "business-websites",
+  ecommerce: "ecommerce-development",
+  catalog: "product-catalog",
+  redesign: "website-redesign",
+  support: "website-maintenance",
+};
+
+/** Internal links to the SEO pages (most exist in English only). */
+const explore: Record<string, Array<{ href: string; label: string; lang?: string }>> = {
+  en: [
+    { href: "/en/web-design-canada", label: "Web Design Canada" },
+    { href: "/en/web-design/manitoba/winnipeg", label: "Web Design Winnipeg" },
+    { href: "/en/services", label: "All services" },
+    { href: "/en/industries", label: "Industries" },
+    { href: "/en/blog", label: "Blog" },
+    { href: "/en/free-website-audit", label: "Free Website Review" },
+  ],
+  fr: [
+    { href: "/fr/conception-site-web-canada", label: "Conception Web au Canada" },
+    { href: "/fr/conception-site-web/quebec", label: "Conception Web au Québec" },
+    { href: "/en/free-website-audit", label: "Free Website Review", lang: "en" },
+  ],
+  other: [
+    { href: "/en/web-design-canada", label: "Web Design Canada", lang: "en" },
+    { href: "/en/blog", label: "Blog", lang: "en" },
+    { href: "/en/free-website-audit", label: "Free Website Review", lang: "en" },
+  ],
+};
+
 export async function Footer() {
   const t = await getTranslations();
   const locale = await getLocale();
@@ -42,6 +74,16 @@ export async function Footer() {
               </li>
             ))}
           </ul>
+          <h2 id="footer-explore" className="mt-8 text-sm font-bold uppercase tracking-widest text-white/90">{t("footer.explore")}</h2>
+          <ul aria-labelledby="footer-explore" className="mt-4 space-y-3 text-sm">
+            {(explore[locale] ?? explore.other).map((l) => (
+              <li key={l.href}>
+                <a className="text-muted transition-colors hover:text-white" href={l.href} lang={l.lang} hrefLang={l.lang}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
 
         <nav aria-labelledby="footer-services">
@@ -49,7 +91,7 @@ export async function Footer() {
           <ul className="mt-5 space-y-3 text-sm">
             {serviceKeys.map((k) => (
               <li key={k}>
-                <a className="text-muted transition-colors hover:text-white" href={`${home}#services`}>
+                <a className="text-muted transition-colors hover:text-white" href={locale === "en" ? `/en/services/${servicePage[k]}` : `${home}#services`}>
                   {t(`services.items.${k}.title`)}
                 </a>
               </li>

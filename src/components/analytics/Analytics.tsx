@@ -102,7 +102,7 @@ export function Analytics() {
   useEffect(() => {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
-    const variant = document.documentElement.dataset.variant;
+    const variant = document.querySelector<HTMLElement>("[data-ab-variant]")?.dataset.abVariant;
     track("page_view", { page_type: pageType(pathname), page_path: pathname, variant });
   }, [pathname]);
 

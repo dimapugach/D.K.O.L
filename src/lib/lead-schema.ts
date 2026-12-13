@@ -100,7 +100,7 @@ export const antiSpamSchema = z.object({
   website: z.string().max(0).optional().or(z.literal("")), // honeypot, must stay empty
   startedAt: z.number().int().positive(),
   locale: z.enum(["en", "fr", "ru", "he"]),
-  formId: z.string().regex(/^[a-z0-9-]{2,60}$/).optional(),
+  formId: z.string().regex(/^[a-z0-9_-]{2,60}$/).optional(),
   page: z.string().max(200).regex(/^\/[\w\-/.%]*$/).optional(),
   variant: z.enum(["a", "b", "c"]).optional(),
   attribution: attributionSchema,

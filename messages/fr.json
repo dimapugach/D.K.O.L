@@ -152,16 +152,46 @@
     "title": "Pourquoi choisir D.K.O.L?",
     "subtitle": "Nous allions design, technologie et réflexion marketing pour que votre site soit non seulement beau, mais aussi utile à votre entreprise.",
     "items": [
-      { "title": "Approche personnalisée", "text": "Chaque projet part de vos objectifs d’affaires, pas d’un gabarit." },
-      { "title": "Design moderne et unique", "text": "Une identité distinctive qui reflète votre marque et se démarque de la concurrence." },
-      { "title": "Tous les formats d’écran", "text": "Soigneusement adapté aux ordinateurs, tablettes et téléphones." },
-      { "title": "Chargement rapide", "text": "Code et médias optimisés pour que les visiteurs n’attendent pas et ne partent pas." },
-      { "title": "Structure optimisée pour le SEO", "text": "Un balisage propre et des métadonnées qui aident les moteurs de recherche à comprendre votre site." },
-      { "title": "Plusieurs langues", "text": "Des sites en français, en anglais, en russe, en hébreu et plus — y compris la prise en charge complète de l’écriture de droite à gauche." },
-      { "title": "Étapes claires", "text": "Vous savez toujours ce qui se passe et ce qui vient ensuite." },
-      { "title": "Place à la croissance", "text": "Une base solide qui peut accueillir de nouvelles pages et fonctionnalités." },
-      { "title": "Soutien technique", "text": "Nous restons disponibles après le lancement pour les mises à jour et vos questions." },
-      { "title": "Prix transparents", "text": "Le coût est convenu à l’avance, selon une portée de travail claire." }
+      {
+        "title": "Approche personnalisée",
+        "text": "Chaque projet part de vos objectifs d’affaires, pas d’un gabarit."
+      },
+      {
+        "title": "Design moderne et unique",
+        "text": "Une identité distinctive qui reflète votre marque et se démarque de la concurrence."
+      },
+      {
+        "title": "Tous les formats d’écran",
+        "text": "Soigneusement adapté aux ordinateurs, tablettes et téléphones."
+      },
+      {
+        "title": "Chargement rapide",
+        "text": "Code et médias optimisés pour que les visiteurs n’attendent pas et ne partent pas."
+      },
+      {
+        "title": "Structure optimisée pour le SEO",
+        "text": "Un balisage propre et des métadonnées qui aident les moteurs de recherche à comprendre votre site."
+      },
+      {
+        "title": "Plusieurs langues",
+        "text": "Des sites en français, en anglais, en russe, en hébreu et plus — y compris la prise en charge complète de l’écriture de droite à gauche."
+      },
+      {
+        "title": "Étapes claires",
+        "text": "Vous savez toujours ce qui se passe et ce qui vient ensuite."
+      },
+      {
+        "title": "Place à la croissance",
+        "text": "Une base solide qui peut accueillir de nouvelles pages et fonctionnalités."
+      },
+      {
+        "title": "Soutien technique",
+        "text": "Nous restons disponibles après le lancement pour les mises à jour et vos questions."
+      },
+      {
+        "title": "Prix transparents",
+        "text": "Le coût est convenu à l’avance, selon une portée de travail claire."
+      }
     ]
   },
   "portfolio": {
@@ -191,42 +221,72 @@
         "category": "Restaurant et café",
         "name": "Olive & Ember",
         "description": "Un site chaleureux et appétissant pour un restaurant, avec menu en ligne, réservation de table et galerie qui donne faim.",
-        "features": ["Menu interactif", "Formulaire de réservation", "Galerie de photos", "Heures d’ouverture et carte"],
+        "features": [
+          "Menu interactif",
+          "Formulaire de réservation",
+          "Galerie de photos",
+          "Heures d’ouverture et carte"
+        ],
         "alt": "Concept de design d’un site de restaurant aux couleurs chaudes et sombres avec une illustration de plat"
       },
       "realestate": {
         "category": "Immobilier",
         "name": "Haven Estates",
         "description": "Un site immobilier épuré avec recherche de propriétés, filtres, fiches d’annonces et formulaire de demande de visite.",
-        "features": ["Recherche et filtres", "Fiches d’annonces", "Demande de visite", "Bloc de contact de l’agent"],
+        "features": [
+          "Recherche et filtres",
+          "Fiches d’annonces",
+          "Demande de visite",
+          "Bloc de contact de l’agent"
+        ],
         "alt": "Concept de design d’un site immobilier avec fiches de propriétés et panneau de recherche"
       },
       "beauty": {
         "category": "Salon de beauté",
         "name": "Lumière Studio",
         "description": "Un site élégant pour un salon de beauté avec liste de services et de prix, section équipe et réservation en ligne.",
-        "features": ["Services et liste de prix", "Réservation en ligne", "Présentation de l’équipe", "Galerie avant-après"],
+        "features": [
+          "Services et liste de prix",
+          "Réservation en ligne",
+          "Présentation de l’équipe",
+          "Galerie avant-après"
+        ],
         "alt": "Concept de design d’un site de salon de beauté aux tons pastel"
       },
       "construction": {
         "category": "Entreprise de construction",
         "name": "Northbeam Builders",
         "description": "Un site affirmé pour une entreprise de construction présentant ses services, ses types de projets et une demande de soumission.",
-        "features": ["Aperçu des services", "Galerie de projets", "Demande de soumission", "Étapes du travail"],
+        "features": [
+          "Aperçu des services",
+          "Galerie de projets",
+          "Demande de soumission",
+          "Étapes du travail"
+        ],
         "alt": "Concept de design d’un site d’entreprise de construction avec accents jaunes"
       },
       "fashion": {
         "category": "Boutique de mode en ligne",
         "name": "Atelier Nova",
         "description": "Une boutique de mode en ligne stylée avec collections, filtres, panier et paiement rapide.",
-        "features": ["Collections et filtres", "Pages produits", "Panier", "Paiement en ligne"],
+        "features": [
+          "Collections et filtres",
+          "Pages produits",
+          "Panier",
+          "Paiement en ligne"
+        ],
         "alt": "Concept de design d’une boutique de mode en ligne avec grille de produits"
       },
       "medical": {
         "category": "Clinique médicale",
         "name": "Clearview Clinic",
         "description": "Un site de clinique calme et rassurant avec départements, profils de médecins et prise de rendez-vous.",
-        "features": ["Départements et services", "Profils des médecins", "Prise de rendez-vous", "Information aux patients"],
+        "features": [
+          "Départements et services",
+          "Profils des médecins",
+          "Prise de rendez-vous",
+          "Information aux patients"
+        ],
         "alt": "Concept de design d’un site de clinique médicale aux tons sarcelle apaisants"
       }
     }
@@ -236,13 +296,34 @@
     "title": "De l’idée au lancement",
     "subtitle": "Un processus clair, étape par étape — vous savez toujours où en est votre projet.",
     "steps": [
-      { "title": "Consultation", "text": "Nous apprenons à connaître votre entreprise, vos objectifs et vos souhaits." },
-      { "title": "Planification", "text": "Nous définissons la structure du site et les fonctionnalités nécessaires." },
-      { "title": "Design", "text": "Nous créons un design sur mesure et le validons avec vous." },
-      { "title": "Développement", "text": "Nous construisons le site et connectons les intégrations nécessaires." },
-      { "title": "Tests", "text": "Nous vérifions la vitesse, l’adaptabilité et chaque fonctionnalité." },
-      { "title": "Lancement", "text": "Nous mettons le site en ligne et vous montrons comment l’utiliser." },
-      { "title": "Soutien", "text": "Nous vous aidons à entretenir et faire évoluer le projet après le lancement." }
+      {
+        "title": "Consultation",
+        "text": "Nous apprenons à connaître votre entreprise, vos objectifs et vos souhaits."
+      },
+      {
+        "title": "Planification",
+        "text": "Nous définissons la structure du site et les fonctionnalités nécessaires."
+      },
+      {
+        "title": "Design",
+        "text": "Nous créons un design sur mesure et le validons avec vous."
+      },
+      {
+        "title": "Développement",
+        "text": "Nous construisons le site et connectons les intégrations nécessaires."
+      },
+      {
+        "title": "Tests",
+        "text": "Nous vérifions la vitesse, l’adaptabilité et chaque fonctionnalité."
+      },
+      {
+        "title": "Lancement",
+        "text": "Nous mettons le site en ligne et vous montrons comment l’utiliser."
+      },
+      {
+        "title": "Soutien",
+        "text": "Nous vous aidons à entretenir et faire évoluer le projet après le lancement."
+      }
     ]
   },
   "pricing": {
@@ -255,17 +336,40 @@
       "starter": {
         "name": "Démarrage",
         "tag": "Page d’atterrissage",
-        "features": ["Site d’une page", "Design sur mesure", "Version mobile", "Formulaire de contact", "Intégration WhatsApp", "Configuration SEO de base"]
+        "features": [
+          "Site d’une page",
+          "Design sur mesure",
+          "Version mobile",
+          "Formulaire de contact",
+          "Intégration WhatsApp",
+          "Configuration SEO de base"
+        ]
       },
       "business": {
         "name": "Affaires",
         "tag": "Site Web d’entreprise",
-        "features": ["Site de plusieurs pages", "Design sur mesure", "Mise en page adaptative", "Catalogue de services", "Formulaires de contact", "Prise en charge multilingue", "Configuration SEO"]
+        "features": [
+          "Site de plusieurs pages",
+          "Design sur mesure",
+          "Mise en page adaptative",
+          "Catalogue de services",
+          "Formulaires de contact",
+          "Prise en charge multilingue",
+          "Configuration SEO"
+        ]
       },
       "premium": {
         "name": "Premium",
         "tag": "Commerce en ligne et solutions sur mesure",
-        "features": ["Développement sur mesure", "Boutique en ligne", "Catalogue de produits", "Panier", "Intégration du paiement", "Panneau d’administration", "Intégrations supplémentaires"]
+        "features": [
+          "Développement sur mesure",
+          "Boutique en ligne",
+          "Catalogue de produits",
+          "Panier",
+          "Intégration du paiement",
+          "Panneau d’administration",
+          "Intégrations supplémentaires"
+        ]
       }
     }
   },
@@ -351,9 +455,18 @@
       "Notre objectif : créer un site qui représente votre entreprise avec professionnalisme et vous aide à attirer de nouveaux clients."
     ],
     "values": [
-      { "title": "Un design qui a un but", "text": "Chaque choix visuel soutient vos objectifs d’affaires." },
-      { "title": "Une technologie propre", "text": "Un code moderne, rapide et facile à maintenir." },
-      { "title": "Une communication honnête", "text": "Des ententes claires, sans mauvaises surprises." }
+      {
+        "title": "Un design qui a un but",
+        "text": "Chaque choix visuel soutient vos objectifs d’affaires."
+      },
+      {
+        "title": "Une technologie propre",
+        "text": "Un code moderne, rapide et facile à maintenir."
+      },
+      {
+        "title": "Une communication honnête",
+        "text": "Des ententes claires, sans mauvaises surprises."
+      }
     ]
   },
   "faq": {
@@ -361,18 +474,54 @@
     "title": "Questions fréquentes",
     "subtitle": "Vous n’avez pas trouvé votre réponse? Écrivez-nous — nous serons heureux de vous aider.",
     "items": [
-      { "q": "Combien coûte un site Web?", "a": "Le coût dépend du type de site, du nombre de pages, de la complexité du design et des fonctionnalités nécessaires. Après une courte discussion, nous préparons une estimation personnalisée avec une portée de travail claire. Vous pouvez commencer par remplir le calculateur de projet sur cette page." },
-      { "q": "Combien de temps prend le développement?", "a": "Le délai dépend de la taille et de la complexité du projet, ainsi que de la rapidité avec laquelle le contenu et les commentaires sont prêts. Nous convenons ensemble d’un échéancier réaliste avant de commencer et vous tenons informé à chaque étape." },
-      { "q": "De quoi avez-vous besoin pour commencer?", "a": "Une courte description de votre entreprise et de vos objectifs suffit pour démarrer. Si vous avez un logo, des couleurs de marque, des textes, des photos ou des exemples de sites que vous aimez, ils seront utiles — sinon, nous vous aiderons à préparer ce qui manque." },
-      { "q": "Le site fonctionnera-t-il sur les téléphones?", "a": "Oui. Chaque site que nous créons est adaptatif et testé sur des ordinateurs, des tablettes et des téléphones de différentes tailles." },
-      { "q": "Pouvez-vous créer un site multilingue?", "a": "Oui. Nous créons des sites en plusieurs langues avec un sélecteur de langue pratique, des adresses distinctes pour chaque langue et des réglages pour les moteurs de recherche pour chaque version." },
-      { "q": "Créez-vous des sites en hébreu?", "a": "Oui. Nous créons des sites en hébreu avec une prise en charge complète de l’écriture de droite à gauche (RTL) — la mise en page, les menus, les formulaires et les icônes sont correctement inversés, pas seulement le texte." },
-      { "q": "Pouvez-vous connecter WhatsApp?", "a": "Bien sûr. Nous pouvons ajouter un bouton WhatsApp avec un message prérempli pour que les visiteurs vous joignent en un seul geste." },
-      { "q": "Pouvez-vous intégrer le paiement en ligne?", "a": "Oui. Nous pouvons intégrer des fournisseurs de paiement en ligne adaptés à votre pays et à votre entreprise. Le fournisseur est choisi avec vous à l’étape de la planification." },
-      { "q": "Aidez-vous avec le nom de domaine et l’hébergement?", "a": "Oui. Nous pouvons vous conseiller sur le choix du domaine et de l’hébergement et vous aider à les connecter et à les configurer pour une mise en ligne correcte." },
-      { "q": "Pourrai-je mettre à jour le contenu moi-même?", "a": "Si vous le souhaitez, nous pouvons mettre en place un moyen pratique de modifier vous-même les textes, les images et les produits. Nous discuterons de la meilleure option à l’étape de la planification et vous montrerons comment l’utiliser." },
-      { "q": "Offrez-vous du soutien après le lancement?", "a": "Oui. Nous offrons du soutien technique et de la maintenance après le lancement — mises à jour de contenu, corrections et évolution du site. La formule de soutien est convenue individuellement." },
-      { "q": "Puis-je commander la refonte de mon site actuel?", "a": "Oui. Nous analysons votre site actuel, conservons ce qui fonctionne bien et mettons à jour le design, la structure, la vitesse et l’expérience mobile." }
+      {
+        "q": "Combien coûte un site Web?",
+        "a": "Le coût dépend du type de site, du nombre de pages, de la complexité du design et des fonctionnalités nécessaires. Après une courte discussion, nous préparons une estimation personnalisée avec une portée de travail claire. Vous pouvez commencer par remplir le calculateur de projet sur cette page."
+      },
+      {
+        "q": "Combien de temps prend le développement?",
+        "a": "Le délai dépend de la taille et de la complexité du projet, ainsi que de la rapidité avec laquelle le contenu et les commentaires sont prêts. Nous convenons ensemble d’un échéancier réaliste avant de commencer et vous tenons informé à chaque étape."
+      },
+      {
+        "q": "De quoi avez-vous besoin pour commencer?",
+        "a": "Une courte description de votre entreprise et de vos objectifs suffit pour démarrer. Si vous avez un logo, des couleurs de marque, des textes, des photos ou des exemples de sites que vous aimez, ils seront utiles — sinon, nous vous aiderons à préparer ce qui manque."
+      },
+      {
+        "q": "Le site fonctionnera-t-il sur les téléphones?",
+        "a": "Oui. Chaque site que nous créons est adaptatif et testé sur des ordinateurs, des tablettes et des téléphones de différentes tailles."
+      },
+      {
+        "q": "Pouvez-vous créer un site multilingue?",
+        "a": "Oui. Nous créons des sites en plusieurs langues avec un sélecteur de langue pratique, des adresses distinctes pour chaque langue et des réglages pour les moteurs de recherche pour chaque version."
+      },
+      {
+        "q": "Créez-vous des sites en hébreu?",
+        "a": "Oui. Nous créons des sites en hébreu avec une prise en charge complète de l’écriture de droite à gauche (RTL) — la mise en page, les menus, les formulaires et les icônes sont correctement inversés, pas seulement le texte."
+      },
+      {
+        "q": "Pouvez-vous connecter WhatsApp?",
+        "a": "Bien sûr. Nous pouvons ajouter un bouton WhatsApp avec un message prérempli pour que les visiteurs vous joignent en un seul geste."
+      },
+      {
+        "q": "Pouvez-vous intégrer le paiement en ligne?",
+        "a": "Oui. Nous pouvons intégrer des fournisseurs de paiement en ligne adaptés à votre pays et à votre entreprise. Le fournisseur est choisi avec vous à l’étape de la planification."
+      },
+      {
+        "q": "Aidez-vous avec le nom de domaine et l’hébergement?",
+        "a": "Oui. Nous pouvons vous conseiller sur le choix du domaine et de l’hébergement et vous aider à les connecter et à les configurer pour une mise en ligne correcte."
+      },
+      {
+        "q": "Pourrai-je mettre à jour le contenu moi-même?",
+        "a": "Si vous le souhaitez, nous pouvons mettre en place un moyen pratique de modifier vous-même les textes, les images et les produits. Nous discuterons de la meilleure option à l’étape de la planification et vous montrerons comment l’utiliser."
+      },
+      {
+        "q": "Offrez-vous du soutien après le lancement?",
+        "a": "Oui. Nous offrons du soutien technique et de la maintenance après le lancement — mises à jour de contenu, corrections et évolution du site. La formule de soutien est convenue individuellement."
+      },
+      {
+        "q": "Puis-je commander la refonte de mon site actuel?",
+        "a": "Oui. Nous analysons votre site actuel, conservons ce qui fonctionne bien et mettons à jour le design, la structure, la vitesse et l’expérience mobile."
+      }
     ],
     "helpTitle": "Vous avez encore des questions?",
     "helpButton": "Posez-nous une question"
@@ -454,7 +603,8 @@
     "validation": "Veuillez vérifier les champs en surbrillance et réessayer.",
     "spam": "Votre demande n’a pas pu être envoyée. Veuillez réessayer ou nous écrire par courriel.",
     "server": "Une erreur est survenue et votre demande n’a pas été envoyée. Veuillez réessayer ou nous écrire par courriel.",
-    "network": "Aucune connexion au serveur — votre demande n’a pas été envoyée. Vérifiez votre connexion Internet et réessayez."
+    "network": "Aucune connexion au serveur — votre demande n’a pas été envoyée. Vérifiez votre connexion Internet et réessayez.",
+    "url": "Veuillez entrer une adresse de site valide, p. ex. exemple.ca."
   },
   "footer": {
     "description": "D.K.O.L conçoit et développe des sites Web et des pages d’atterrissage pour les entreprises — de la première idée au lancement et au-delà.",
@@ -468,7 +618,8 @@
     "rights": "Tous droits réservés.",
     "language": "Langue",
     "cookies": "Politique relative aux témoins",
-    "cookieSettings": "Paramètres des témoins"
+    "cookieSettings": "Paramètres des témoins",
+    "explore": "Découvrir"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -483,52 +634,136 @@
       "title": "Politique de confidentialité",
       "description": "Comment D.K.O.L recueille, utilise et protège les renseignements personnels transmis par ce site.",
       "sections": [
-        { "h": "1. Qui nous sommes", "p": "Ce site est exploité par D.K.O.L, un studio de développement Web. Dans cette politique, « nous » et « notre » désignent D.K.O.L. Nos coordonnées figurent dans la section Contact de ce site." },
-        { "h": "2. Données recueillies", "p": "Nous recueillons uniquement les données que vous choisissez de nous transmettre au moyen du formulaire de contact ou du calculateur de projet : votre nom, numéro de téléphone, adresse courriel, type de site, budget facultatif et description du projet. Nos serveurs peuvent aussi enregistrer des données techniques comme l’adresse IP et le type de navigateur à des fins de sécurité. Si vous arrivez par une publicité, la demande peut inclure les paramètres de campagne du lien (par exemple utm_source) et, avec votre consentement marketing, l’identifiant de clic publicitaire." },
-        { "h": "3. Utilisation de vos données", "p": "Nous utilisons vos données pour répondre à votre demande, préparer une estimation, communiquer au sujet de votre projet et protéger le site contre le pourriel et les abus. Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité sans lien." },
-        { "h": "4. Témoins, analytique et publicité", "p": "Les témoins nécessaires assurent le fonctionnement du site (langue, votre choix de consentement). Les outils d’analytique et de marketing (Google Analytics, Google Ads, Microsoft Clarity, Meta Pixel) ne sont chargés que s’ils sont configurés et que vous les autorisez dans la bannière. Ils ne reçoivent jamais votre nom, courriel, téléphone ou message. Voir la Politique relative aux témoins pour plus de détails." },
-        { "h": "5. Services tiers", "p": "Les demandes envoyées par formulaire nous sont transmises par courriel au moyen d’un service d’envoi (par exemple Resend ou un fournisseur SMTP). Notre hébergeur traite les données techniques nécessaires pour servir le site." },
-        { "h": "6. Durée de conservation", "p": "Nous conservons les données des demandes uniquement le temps nécessaire pour traiter votre demande et toute collaboration qui s’ensuit, ou selon ce qu’exige la loi." },
-        { "h": "7. Vos droits", "p": "Vous pouvez en tout temps demander l’accès à vos renseignements personnels, leur rectification ou leur suppression en communiquant avec nous. Selon votre lieu de résidence, vous pouvez aussi disposer d’autres droits en vertu des lois applicables." },
-        { "h": "8. Modifications", "p": "Nous pouvons mettre à jour cette politique de temps à autre. La version en vigueur est toujours publiée sur cette page avec la date de la dernière mise à jour." },
-        { "h": "9. Lois canadiennes et messages marketing", "p": "Nous traitons les renseignements personnels conformément à la LPRPDE et, pour les résidents du Québec, à la Loi 25. Le consentement à recevoir des nouvelles et des offres est facultatif, distinct de votre demande et jamais précoché; nous enregistrons le moment où vous l’avez donné et vous pouvez le retirer en tout temps (LCAP)." }
+        {
+          "h": "1. Qui nous sommes",
+          "p": "Ce site est exploité par D.K.O.L, un studio de développement Web. Dans cette politique, « nous » et « notre » désignent D.K.O.L. Nos coordonnées figurent dans la section Contact de ce site."
+        },
+        {
+          "h": "2. Données recueillies",
+          "p": "Nous recueillons uniquement les données que vous choisissez de nous transmettre au moyen du formulaire de contact ou du calculateur de projet : votre nom, numéro de téléphone, adresse courriel, type de site, budget facultatif et description du projet. Nos serveurs peuvent aussi enregistrer des données techniques comme l’adresse IP et le type de navigateur à des fins de sécurité. Si vous arrivez par une publicité, la demande peut inclure les paramètres de campagne du lien (par exemple utm_source) et, avec votre consentement marketing, l’identifiant de clic publicitaire."
+        },
+        {
+          "h": "3. Utilisation de vos données",
+          "p": "Nous utilisons vos données pour répondre à votre demande, préparer une estimation, communiquer au sujet de votre projet et protéger le site contre le pourriel et les abus. Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité sans lien."
+        },
+        {
+          "h": "4. Témoins, analytique et publicité",
+          "p": "Les témoins nécessaires assurent le fonctionnement du site (langue, votre choix de consentement). Les outils d’analytique et de marketing (Google Analytics, Google Ads, Microsoft Clarity, Meta Pixel) ne sont chargés que s’ils sont configurés et que vous les autorisez dans la bannière. Ils ne reçoivent jamais votre nom, courriel, téléphone ou message. Voir la Politique relative aux témoins pour plus de détails."
+        },
+        {
+          "h": "5. Services tiers",
+          "p": "Les demandes envoyées par formulaire nous sont transmises par courriel au moyen d’un service d’envoi (par exemple Resend ou un fournisseur SMTP). Notre hébergeur traite les données techniques nécessaires pour servir le site."
+        },
+        {
+          "h": "6. Durée de conservation",
+          "p": "Nous conservons les données des demandes uniquement le temps nécessaire pour traiter votre demande et toute collaboration qui s’ensuit, ou selon ce qu’exige la loi."
+        },
+        {
+          "h": "7. Vos droits",
+          "p": "Vous pouvez en tout temps demander l’accès à vos renseignements personnels, leur rectification ou leur suppression en communiquant avec nous. Selon votre lieu de résidence, vous pouvez aussi disposer d’autres droits en vertu des lois applicables."
+        },
+        {
+          "h": "8. Modifications",
+          "p": "Nous pouvons mettre à jour cette politique de temps à autre. La version en vigueur est toujours publiée sur cette page avec la date de la dernière mise à jour."
+        },
+        {
+          "h": "9. Lois canadiennes et messages marketing",
+          "p": "Nous traitons les renseignements personnels conformément à la LPRPDE et, pour les résidents du Québec, à la Loi 25. Le consentement à recevoir des nouvelles et des offres est facultatif, distinct de votre demande et jamais précoché; nous enregistrons le moment où vous l’avez donné et vous pouvez le retirer en tout temps (LCAP)."
+        }
       ]
     },
     "terms": {
       "title": "Conditions d’utilisation",
       "description": "Conditions régissant l’utilisation du site Web de D.K.O.L.",
       "sections": [
-        { "h": "1. Généralités", "p": "En utilisant ce site, vous acceptez les présentes conditions d’utilisation. Si vous ne les acceptez pas, veuillez ne pas utiliser le site." },
-        { "h": "2. Information sur le site", "p": "Le contenu de ce site est fourni à titre d’information générale sur les services de D.K.O.L. Il ne constitue pas une offre publique. Les prix, les échéanciers et la portée de chaque projet sont convenus individuellement par écrit." },
-        { "h": "3. Portfolio et concepts de design", "p": "Les projets présentés dans le portfolio sont des concepts de design et des projets de démonstration créés par D.K.O.L pour illustrer ses capacités. Les noms de marque utilisés sont fictifs et ne représentent pas des travaux pour de vrais clients, sauf mention contraire." },
-        { "h": "4. Propriété intellectuelle", "p": "Le design, les textes, les graphiques et le code de ce site appartiennent à D.K.O.L, sauf indication contraire. Toute copie ou réutilisation sans autorisation écrite est interdite." },
-        { "h": "5. Utilisation des formulaires", "p": "Vous acceptez de fournir des renseignements exacts dans les formulaires et de ne pas utiliser le site pour envoyer du pourriel, du contenu malveillant ou illégal." },
-        { "h": "6. Limitation de responsabilité", "p": "Nous faisons tout notre possible pour que le site soit exact et accessible, mais ne garantissons pas qu’il sera toujours exempt d’erreurs ou d’interruptions. Nous ne sommes pas responsables du contenu des sites externes liés à partir de ce site." },
-        { "h": "7. Modifications", "p": "Nous pouvons modifier ces conditions en tout temps. La version en vigueur est toujours disponible sur cette page." }
+        {
+          "h": "1. Généralités",
+          "p": "En utilisant ce site, vous acceptez les présentes conditions d’utilisation. Si vous ne les acceptez pas, veuillez ne pas utiliser le site."
+        },
+        {
+          "h": "2. Information sur le site",
+          "p": "Le contenu de ce site est fourni à titre d’information générale sur les services de D.K.O.L. Il ne constitue pas une offre publique. Les prix, les échéanciers et la portée de chaque projet sont convenus individuellement par écrit."
+        },
+        {
+          "h": "3. Portfolio et concepts de design",
+          "p": "Les projets présentés dans le portfolio sont des concepts de design et des projets de démonstration créés par D.K.O.L pour illustrer ses capacités. Les noms de marque utilisés sont fictifs et ne représentent pas des travaux pour de vrais clients, sauf mention contraire."
+        },
+        {
+          "h": "4. Propriété intellectuelle",
+          "p": "Le design, les textes, les graphiques et le code de ce site appartiennent à D.K.O.L, sauf indication contraire. Toute copie ou réutilisation sans autorisation écrite est interdite."
+        },
+        {
+          "h": "5. Utilisation des formulaires",
+          "p": "Vous acceptez de fournir des renseignements exacts dans les formulaires et de ne pas utiliser le site pour envoyer du pourriel, du contenu malveillant ou illégal."
+        },
+        {
+          "h": "6. Limitation de responsabilité",
+          "p": "Nous faisons tout notre possible pour que le site soit exact et accessible, mais ne garantissons pas qu’il sera toujours exempt d’erreurs ou d’interruptions. Nous ne sommes pas responsables du contenu des sites externes liés à partir de ce site."
+        },
+        {
+          "h": "7. Modifications",
+          "p": "Nous pouvons modifier ces conditions en tout temps. La version en vigueur est toujours disponible sur cette page."
+        }
       ]
     },
     "accessibility": {
       "title": "Déclaration d’accessibilité",
       "description": "L’engagement de D.K.O.L envers l’accessibilité numérique.",
       "sections": [
-        { "h": "1. Notre engagement", "p": "D.K.O.L souhaite que ce site soit utilisable par tous, y compris les personnes en situation de handicap. Nous visons la conformité aux Règles pour l’accessibilité des contenus Web (WCAG) 2.2, niveau AA." },
-        { "h": "2. Ce que nous avons fait", "p": "Le site prend en charge la navigation au clavier et des indicateurs de focus visibles, utilise du HTML sémantique et ARIA au besoin, fournit des textes de remplacement pour les images, maintient un contraste suffisant, fonctionne avec les lecteurs d’écran, prend en charge les langues de gauche à droite et de droite à gauche et respecte le réglage « réduire les animations » de votre appareil." },
-        { "h": "3. Limites connues", "p": "Malgré nos efforts, certaines parties du site pourraient ne pas encore être entièrement accessibles. Les maquettes décoratives du portfolio sont des illustrations; leurs informations principales sont aussi fournies sous forme de texte." },
-        { "h": "4. Commentaires", "p": "Si vous rencontrez un problème d’accessibilité ou avez besoin d’information dans un autre format, communiquez avec nous par le formulaire de contact ou par courriel. Nous ferons de notre mieux pour répondre et corriger le problème." },
-        { "h": "5. Note juridique", "p": "Les exigences d’accessibilité varient selon les pays et les provinces. Le propriétaire doit compléter cette déclaration avec les coordonnées de la personne responsable de l’accessibilité et la date du dernier audit, selon les exigences locales." }
+        {
+          "h": "1. Notre engagement",
+          "p": "D.K.O.L souhaite que ce site soit utilisable par tous, y compris les personnes en situation de handicap. Nous visons la conformité aux Règles pour l’accessibilité des contenus Web (WCAG) 2.2, niveau AA."
+        },
+        {
+          "h": "2. Ce que nous avons fait",
+          "p": "Le site prend en charge la navigation au clavier et des indicateurs de focus visibles, utilise du HTML sémantique et ARIA au besoin, fournit des textes de remplacement pour les images, maintient un contraste suffisant, fonctionne avec les lecteurs d’écran, prend en charge les langues de gauche à droite et de droite à gauche et respecte le réglage « réduire les animations » de votre appareil."
+        },
+        {
+          "h": "3. Limites connues",
+          "p": "Malgré nos efforts, certaines parties du site pourraient ne pas encore être entièrement accessibles. Les maquettes décoratives du portfolio sont des illustrations; leurs informations principales sont aussi fournies sous forme de texte."
+        },
+        {
+          "h": "4. Commentaires",
+          "p": "Si vous rencontrez un problème d’accessibilité ou avez besoin d’information dans un autre format, communiquez avec nous par le formulaire de contact ou par courriel. Nous ferons de notre mieux pour répondre et corriger le problème."
+        },
+        {
+          "h": "5. Note juridique",
+          "p": "Les exigences d’accessibilité varient selon les pays et les provinces. Le propriétaire doit compléter cette déclaration avec les coordonnées de la personne responsable de l’accessibilité et la date du dernier audit, selon les exigences locales."
+        }
       ]
     },
     "cookies": {
       "title": "Politique relative aux témoins",
       "description": "Quels témoins et technologies semblables le site de D.K.O.L utilise, pourquoi, et comment modifier votre choix.",
       "sections": [
-        { "h": "1. Qu’est-ce qu’un témoin", "p": "Les témoins (cookies) et le stockage local sont de petites données enregistrées par votre navigateur. Certains sont nécessaires au fonctionnement du site; les autres sont facultatifs et utilisés uniquement avec votre permission." },
-        { "h": "2. Nécessaires", "p": "NEXT_LOCALE mémorise votre langue (1 an). dkol_consent mémorise votre choix concernant les témoins (1 an). Une valeur limitée à la session mémorise la première page ouverte, afin qu’une demande envoyée indique la page d’origine. Ces éléments ne peuvent pas être désactivés, car le site en dépend." },
-        { "h": "3. Analytique (facultatif)", "p": "Si vous autorisez l’analytique, Google Analytics 4 et/ou Microsoft Clarity peuvent être chargés pour recueillir des statistiques anonymes comme les pages consultées, la profondeur de défilement et les clics. Nous n’envoyons jamais votre nom, courriel, numéro de téléphone ou message à ces outils." },
-        { "h": "4. Marketing (facultatif)", "p": "Si vous autorisez le marketing, Google Ads et/ou Meta Pixel peuvent être chargés pour mesurer quelles publicités mènent à des demandes. Les paramètres publicitaires du lien cliqué (par exemple utm_source ou gclid) sont alors conservés dans votre navigateur jusqu’à 90 jours et joints à la demande que vous nous envoyez." },
-        { "h": "5. Mode de consentement Google", "p": "Avant que vous fassiez un choix, tout stockage facultatif est réglé à « refusé » et aucune balise facultative n’est chargée. Votre choix est transmis aux balises Google au moyen du mode de consentement v2." },
-        { "h": "6. Modifier votre choix", "p": "Utilisez « Paramètres des témoins » au bas de n’importe quelle page pour modifier ou retirer votre consentement. Vous pouvez aussi supprimer les témoins dans les réglages de votre navigateur." },
-        { "h": "7. Contact", "p": "Pour toute question sur cette politique, écrivez à l’adresse courriel indiquée dans la section Contact de ce site." }
+        {
+          "h": "1. Qu’est-ce qu’un témoin",
+          "p": "Les témoins (cookies) et le stockage local sont de petites données enregistrées par votre navigateur. Certains sont nécessaires au fonctionnement du site; les autres sont facultatifs et utilisés uniquement avec votre permission."
+        },
+        {
+          "h": "2. Nécessaires",
+          "p": "NEXT_LOCALE mémorise votre langue (1 an). dkol_consent mémorise votre choix concernant les témoins (1 an). Une valeur limitée à la session mémorise la première page ouverte, afin qu’une demande envoyée indique la page d’origine. Ces éléments ne peuvent pas être désactivés, car le site en dépend."
+        },
+        {
+          "h": "3. Analytique (facultatif)",
+          "p": "Si vous autorisez l’analytique, Google Analytics 4 et/ou Microsoft Clarity peuvent être chargés pour recueillir des statistiques anonymes comme les pages consultées, la profondeur de défilement et les clics. Nous n’envoyons jamais votre nom, courriel, numéro de téléphone ou message à ces outils."
+        },
+        {
+          "h": "4. Marketing (facultatif)",
+          "p": "Si vous autorisez le marketing, Google Ads et/ou Meta Pixel peuvent être chargés pour mesurer quelles publicités mènent à des demandes. Les paramètres publicitaires du lien cliqué (par exemple utm_source ou gclid) sont alors conservés dans votre navigateur jusqu’à 90 jours et joints à la demande que vous nous envoyez."
+        },
+        {
+          "h": "5. Mode de consentement Google",
+          "p": "Avant que vous fassiez un choix, tout stockage facultatif est réglé à « refusé » et aucune balise facultative n’est chargée. Votre choix est transmis aux balises Google au moyen du mode de consentement v2."
+        },
+        {
+          "h": "6. Modifier votre choix",
+          "p": "Utilisez « Paramètres des témoins » au bas de n’importe quelle page pour modifier ou retirer votre consentement. Vous pouvez aussi supprimer les témoins dans les réglages de votre navigateur."
+        },
+        {
+          "h": "7. Contact",
+          "p": "Pour toute question sur cette politique, écrivez à l’adresse courriel indiquée dans la section Contact de ce site."
+        }
       ]
     }
   },

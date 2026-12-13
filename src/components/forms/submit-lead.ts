@@ -7,7 +7,7 @@ export type SubmitResult = LeadResponse | { ok: false; error: "network"; fields?
 
 export async function submitLead(payload: Record<string, unknown>): Promise<SubmitResult> {
   try {
-    const variant = document.documentElement.dataset.variant;
+    const variant = document.querySelector<HTMLElement>("[data-ab-variant]")?.dataset.abVariant;
     payload = {
       ...payload,
       page: location.pathname.slice(0, 200),
