@@ -15,8 +15,6 @@ export const siteConfig = {
   /** Production domain, no trailing slash. e.g. https://dkol.com */
   url: clean(process.env.NEXT_PUBLIC_SITE_URL).replace(/\/$/, "") || "http://localhost:3000",
   contact: {
-    /** International format, digits only, e.g. 972501234567 */
-    whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).replace(/\D/g, ""),
     /** Display phone, e.g. +972 50 123 4567 */
     phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE),
     email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "dkoldigital@gmail.com",
@@ -35,13 +33,6 @@ export const siteConfig = {
     linkedin: clean(process.env.NEXT_PUBLIC_LINKEDIN_URL),
   },
 } as const;
-
-export function whatsappLink(message: string): string {
-  const base = siteConfig.contact.whatsapp
-    ? `https://wa.me/${siteConfig.contact.whatsapp}`
-    : "https://wa.me/";
-  return `${base}?text=${encodeURIComponent(message)}`;
-}
 
 export function phoneHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;

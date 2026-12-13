@@ -34,11 +34,10 @@ npm run dev                   # http://localhost:3000  → redirects to /en
 
 | What | Where |
 | --- | --- |
-| **Phone, WhatsApp, email, social links** | Environment variables `NEXT_PUBLIC_*` (see `.env.example`). Read in `src/config/site.ts`. An empty value hides that item. |
+| **Phone, email, social links** | Environment variables `NEXT_PUBLIC_*` (see `.env.example`). Read in `src/config/site.ts`. An empty value hides that item. |
 | **Domain** (canonical URLs, sitemap, hreflang, OG) | `NEXT_PUBLIC_SITE_URL` |
 | **Prices** | `src/config/pricing.ts`. Set `price: { amount: 2500, currency: "ILS" }` on a plan and the card shows "from ₪2,500" in each language. While a price is `null`, the card shows "Request a Quote". |
 | **All texts** (menu, sections, FAQ, forms, errors, SEO titles and descriptions, legal pages) | `messages/en.json`, `messages/ru.json`, `messages/he.json`. All three files have the same keys. |
-| **WhatsApp pre-filled messages** | `whatsapp.message` in each messages file |
 | **Legal pages "last updated" date** | `src/config/legal.ts` |
 | **Where leads are emailed** | `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, plus `RESEND_API_KEY` **or** the `SMTP_*` variables |
 | **Colours, fonts, animations** | `src/app/globals.css` (`@theme` block) and `src/app/[locale]/layout.tsx` (fonts) |
@@ -62,7 +61,7 @@ Both the contact form and the project calculator post to `POST /api/contact` (`s
 - All user input is HTML-escaped in the email, and the visitor's email is set as `Reply-To`.
 
 **Honest status.** The visitor only sees "Thank you, sent" after the provider has accepted the email.
-If no mail transport is configured, or sending fails, the form shows a clear error with a WhatsApp fallback.
+If no mail transport is configured, or sending fails, the form shows a clear error with the contact email as a fallback.
 
 ### Option A: Resend (recommended)
 
@@ -81,7 +80,7 @@ If both are configured, Resend is used.
 
 1. Push this folder to a Git repository (GitHub, GitLab or Bitbucket).
 2. In Vercel, go to **Add New → Project** and import the repository. The framework is detected as Next.js automatically; no `vercel.json` is needed.
-3. Under **Settings → Environment Variables**, add the variables from `.env.example`. At minimum set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_WHATSAPP_NUMBER`, plus the mail variables.
+3. Under **Settings → Environment Variables**, add the variables from `.env.example`. At minimum set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL`, plus the mail variables.
 4. Deploy. Then add your domain under **Settings → Domains**, update `NEXT_PUBLIC_SITE_URL` to match, and redeploy.
 5. Submit `https://your-domain.com/sitemap.xml` in Google Search Console.
 

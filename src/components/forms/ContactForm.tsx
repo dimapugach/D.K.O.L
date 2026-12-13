@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { serviceTypes, type ServiceType } from "@/config/pricing";
-import { whatsappLink } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { contactSchema, type ContactValues } from "@/lib/lead-schema";
 import { SELECT_SERVICE_EVENT } from "@/lib/events";
 import { buttonClass } from "@/components/ui/button-styles";
@@ -18,7 +18,6 @@ type Status = { kind: "idle" } | { kind: "success" } | { kind: "error"; code: st
 export function ContactForm() {
   const t = useTranslations("contact");
   const te = useTranslations("errors");
-  const tw = useTranslations("whatsapp");
   const locale = useLocale() as "en" | "ru" | "he";
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [startedAt] = useState(() => Date.now());
@@ -132,9 +131,9 @@ export function ContactForm() {
           <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-red-300" />
           <div>
             <p>{te(status.code)}</p>
-            {status.code !== "validation" && (
-              <a href={whatsappLink(tw("message"))} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-white underline underline-offset-4">
-                {t("whatsapp")}
+            {status.code !== "validation" && siteConfig.contact.email && (
+              <a href={`mailto:${siteConfig.contact.email}`} className="mt-2 inline-block font-semibold text-white underline underline-offset-4">
+                <bdi dir="ltr">{siteConfig.contact.email}</bdi>
               </a>
             )}
           </div>

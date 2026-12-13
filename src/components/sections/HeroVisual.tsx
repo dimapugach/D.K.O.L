@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { Gauge, Languages, Smartphone } from "lucide-react";
+import { Gauge, Smartphone } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 
 export function HeroVisual({ alt, laptop, phone }: { alt: string; laptop: ReactNode; phone: ReactNode }) {
@@ -74,10 +74,6 @@ export function HeroVisual({ alt, laptop, phone }: { alt: string; laptop: ReactN
               <i key={i} className="block h-4 w-1.5 rounded-full bg-gradient-to-t from-brand-blue to-brand-cyan" style={{ opacity: 0.4 + i * 0.15 }} />
             ))}
           </span>
-        </div>
-        <div className="glass absolute start-[6%] -bottom-[4%] hidden items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs font-bold text-white shadow-xl sm:flex">
-          <Languages className="h-4 w-4 text-brand-violet" />
-          <span dir="ltr">EN · RU · עב</span>
         </div>
         <div className="glass absolute end-[2%] -top-[6%] hidden items-center gap-2 rounded-2xl px-3 py-2 text-white shadow-xl md:flex">
           <Smartphone className="h-4 w-4 text-brand-cyan" />

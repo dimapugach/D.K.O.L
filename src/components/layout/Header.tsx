@@ -1,6 +1,7 @@
 "use client";
 
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Phone } from "lucide-react";
+import { phoneHref, siteConfig } from "@/config/site";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
@@ -98,6 +99,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          {siteConfig.contact.phone && (
+            <a href={phoneHref(siteConfig.contact.phone)} className="hidden items-center gap-2 text-sm font-medium text-white/85 transition-colors hover:text-white xl:inline-flex">
+              <Phone aria-hidden="true" className="h-4 w-4" />
+              <bdi dir="ltr">{siteConfig.contact.phone}</bdi>
+            </a>
+          )}
           <LanguageSwitcher className="hidden sm:block" />
           <a href={href("contact")} className={buttonClass("primary", "sm", "max-md:hidden")}>
             {t("quote")}

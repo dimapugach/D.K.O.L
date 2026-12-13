@@ -4,11 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, Loader2, RotateCcw, Send } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useForm, useWatch } from "react-hook-form";
-import { whatsappLink } from "@/config/site";
+import { useForm } from "react-hook-form";
 import { quizContactSchema, type QuizAnswers, type QuizContactValues } from "@/lib/lead-schema";
 import { buttonClass } from "@/components/ui/button-styles";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
 import { Field, inputClass } from "./Field";
 import { submitLead } from "./submit-lead";
@@ -37,7 +35,6 @@ export function Quiz() {
   const {
     register,
     handleSubmit,
-    control,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<QuizContactValues>({ resolver: zodResolver(quizContactSchema), mode: "onTouched", defaultValues: { name: "", phone: "", email: "", comment: "" } });
@@ -49,8 +46,6 @@ export function Quiz() {
     }
     headingRef.current?.focus({ preventScroll: true });
   }, [step, status]);
-
-  const contact = useWatch({ control });
 
   const canProceed = () => {
     if (step === 1) return !!draft.type;
@@ -74,15 +69,6 @@ export function Quiz() {
     [t("labels.features"), draft.features.length ? draft.features.map((f) => t(`q3.options.${f}`)).join(", ") : t("labels.none")],
     [t("labels.timeline"), draft.timeline ? t(`q4.options.${draft.timeline}`) : t("labels.none")],
   ];
-
-  const waMessage = [
-    t("whatsappIntro"),
-    ...summary.map(([k, v]) => `• ${k}: ${v}`),
-    contact.name ? `• ${tf("name")}: ${contact.name}` : "",
-    contact.comment ? `• ${contact.comment}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
 
   const send = async (values: QuizContactValues, website: string) => {
     if (!draft.type || !draft.pages || !draft.timeline) {
@@ -247,10 +233,6 @@ export function Quiz() {
               </button>
             ) : (
               <div className="flex flex-col gap-3 sm:flex-row">
-                <a href={whatsappLink(waMessage)} target="_blank" rel="noopener noreferrer" className={buttonClass("outline-dark", "md", "border-[#1fa855]/40 text-[#137a3c] hover:border-[#1fa855] hover:text-[#137a3c]")}>
-                  <WhatsAppIcon className="h-5 w-5" />
-                  {t("sendWhatsapp")}
-                </a>
                 <button type="submit" disabled={isSubmitting} className={buttonClass("primary", "md")}>
                   {isSubmitting ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <Send aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />}
                   {isSubmitting ? t("sending") : t("sendRequest")}

@@ -1,9 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { whatsappLink } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { buttonClass } from "@/components/ui/button-styles";
 import { Reveal } from "@/components/ui/Reveal";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 export async function CtaBanner() {
   const t = await getTranslations();
@@ -23,11 +22,12 @@ export async function CtaBanner() {
               {t("cta.button")}
               <ArrowUpRight aria-hidden="true" className="h-5 w-5 rtl:-scale-x-100" />
             </a>
-            <a href={whatsappLink(t("whatsapp.message"))} target="_blank" rel="noopener noreferrer" className={buttonClass("ghost", "lg", "border-white/40 bg-white/10 hover:bg-white/20")}>
-              <WhatsAppIcon className="h-5 w-5" />
-              {t("cta.whatsapp")}
-              <span className="sr-only">({t("common.newTab")})</span>
-            </a>
+            {siteConfig.contact.email && (
+              <a href={`mailto:${siteConfig.contact.email}`} className={buttonClass("ghost", "lg", "border-white/40 bg-white/10 hover:bg-white/20")}>
+                <Mail aria-hidden="true" className="h-5 w-5" />
+                {t("cta.email")}
+              </a>
+            )}
           </div>
         </div>
       </Reveal>

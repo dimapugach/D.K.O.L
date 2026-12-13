@@ -1,16 +1,13 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { whatsappLink } from "@/config/site";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 
 export function Faq() {
   const t = useTranslations("faq");
-  const tAll = useTranslations();
   const items = t.raw("items") as { q: string; a: string }[];
   const [open, setOpen] = useState<number | null>(0);
 
@@ -22,14 +19,11 @@ export function Faq() {
           <div className="mt-10 hidden rounded-3xl bg-ink-950 p-7 text-white shadow-[0_30px_60px_-30px_rgba(11,16,32,0.6)] lg:block">
             <p className="text-xl font-bold">{t("helpTitle")}</p>
             <a
-              href={whatsappLink(tAll("whatsapp.message"))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex h-12 items-center gap-2.5 rounded-full bg-[#107c41] px-6 font-semibold text-white transition-transform hover:-translate-y-0.5"
+              href="#contact"
+              className="mt-5 inline-flex h-12 items-center gap-2.5 rounded-full bg-gradient-to-r from-brand-blue to-brand-violet px-6 font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
-              <WhatsAppIcon className="h-5 w-5" />
               {t("helpButton")}
-              <span className="sr-only">({tAll("common.newTab")})</span>
+              <ArrowUpRight aria-hidden="true" className="h-5 w-5 rtl:-scale-x-100" />
             </a>
           </div>
         </div>

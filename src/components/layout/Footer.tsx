@@ -1,9 +1,8 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { phoneHref, siteConfig, whatsappLink } from "@/config/site";
+import { phoneHref, siteConfig } from "@/config/site";
 import { navItems } from "@/lib/sections";
 import { Logo } from "@/components/ui/Logo";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CurrentYear } from "./CurrentYear";
 
@@ -59,18 +58,6 @@ export async function Footer() {
         <div>
           <h2 className="text-sm font-bold uppercase tracking-widest text-white/90">{t("footer.contact")}</h2>
           <ul className="mt-5 space-y-3 text-sm">
-            <li>
-              <a
-                href={whatsappLink(t("whatsapp.message"))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white"
-              >
-                <WhatsAppIcon className="h-4 w-4 text-[#25d366]" />
-                {t("contact.whatsapp")}
-                <span className="sr-only">({t("common.newTab")})</span>
-              </a>
-            </li>
             {email && (
               <li>
                 <a href={`mailto:${email}`} className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-white">
@@ -92,6 +79,13 @@ export async function Footer() {
               <span>
                 <span className="sr-only">{t("contact.locationLabel")}: </span>
                 {t("contact.location")}
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5 text-muted">
+              <Globe aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
+              <span>
+                {t("contact.provincesTitle")}
+                <span className="block text-xs" dir="ltr">{t("contact.provinces")}</span>
               </span>
             </li>
             <li className="flex items-start gap-2.5 text-muted">

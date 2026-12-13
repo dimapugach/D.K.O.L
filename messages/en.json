@@ -12,7 +12,8 @@
     "scrollProgress": "Page scroll progress",
     "requestQuote": "Request a Quote",
     "from": "from {price}",
-    "newTab": "opens in a new tab"
+    "newTab": "opens in a new tab",
+    "chat": "Send us a message"
   },
   "nav": {
     "home": "Home",
@@ -382,7 +383,6 @@
     "multiHint": "You can choose several options.",
     "summaryTitle": "Your answers",
     "sendRequest": "Send for an individual estimate",
-    "sendWhatsapp": "Send via WhatsApp",
     "sending": "Sending…",
     "successTitle": "Thank you! Your request has been sent.",
     "successText": "We’ll review your answers and contact you to discuss the details and cost.",
@@ -435,7 +435,6 @@
       "title": "How can we contact you?",
       "comment": "Anything else we should know? (optional)"
     },
-    "whatsappIntro": "Hello D.K.O.L! I filled in the project calculator on your website:",
     "labels": {
       "type": "Website type",
       "pages": "Pages",
@@ -524,27 +523,28 @@
       }
     ],
     "helpTitle": "Still have questions?",
-    "helpButton": "Ask on WhatsApp"
+    "helpButton": "Ask us a question"
   },
   "cta": {
     "title": "Ready to Bring Your Business Online?",
     "text": "Let’s build a website that works for your business.",
     "button": "Let’s Talk",
-    "whatsapp": "Message on WhatsApp"
+    "email": "Email us"
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Tell Us About Your Project",
     "subtitle": "Fill in the form and we’ll get back to you to discuss your project and prepare an individual estimate.",
-    "infoTitle": "Prefer a quick chat?",
-    "infoText": "Message us on WhatsApp — it’s the fastest way to reach our team.",
-    "whatsapp": "WhatsApp",
+    "infoTitle": "Prefer to write directly?",
+    "infoText": "Email us — we’ll get back to you to discuss your project.",
     "email": "Email",
     "phone": "Phone",
     "locationLabel": "Location",
     "location": "Winnipeg, Manitoba",
     "hoursLabel": "Working hours",
     "hours": "Monday to Sunday, 8:00 AM ⁠–⁠ 6:00 PM",
+    "provincesTitle": "Serving Clients Across 7 Canadian Provinces",
+    "provinces": "MB · SK · AB · BC · ON · NB · NS",
     "form": {
       "name": "Name",
       "namePlaceholder": "Your name",
@@ -593,11 +593,11 @@
     "messageShort": "Please describe your project in at least 10 characters.",
     "type": "Please choose a website type.",
     "contactRequired": "Please enter your phone number or email.",
-    "not_configured": "Sending is not configured yet, so your request was not sent. Please contact us on WhatsApp instead.",
+    "not_configured": "Sending is not configured yet, so your request was not sent. Please email us instead.",
     "rate_limited": "Too many requests. Please wait a few minutes and try again.",
     "validation": "Please check the highlighted fields and try again.",
-    "spam": "Your request could not be sent. Please try again or contact us on WhatsApp.",
-    "server": "Something went wrong and your request was not sent. Please try again or contact us on WhatsApp.",
+    "spam": "Your request could not be sent. Please try again or email us.",
+    "server": "Something went wrong and your request was not sent. Please try again or email us.",
     "network": "No connection to the server — your request was not sent. Please check your internet connection and try again."
   },
   "footer": {
@@ -611,10 +611,6 @@
     "accessibility": "Accessibility Statement",
     "rights": "All rights reserved.",
     "language": "Language"
-  },
-  "whatsapp": {
-    "message": "Hello! I'm interested in creating a website with D.K.O.L. Could you please provide more information?",
-    "label": "Chat with D.K.O.L on WhatsApp"
   },
   "notFound": {
     "title": "Page not found",
@@ -647,7 +643,7 @@
         },
         {
           "h": "5. Third-party services",
-          "p": "Form submissions are delivered to us by email through a sending service (for example, Resend or an SMTP provider). If you contact us via WhatsApp, your messages are processed by WhatsApp under its own privacy policy. Our hosting provider processes technical data required to serve the website."
+          "p": "Form submissions are delivered to us by email through a sending service (for example, Resend or an SMTP provider). Our hosting provider processes technical data required to serve the website."
         },
         {
           "h": "6. How long we keep data",
@@ -715,7 +711,7 @@
         },
         {
           "h": "4. Feedback",
-          "p": "If you encounter an accessibility problem or need information in another format, please contact us through the contact form, email or WhatsApp. We will do our best to respond and fix the issue."
+          "p": "If you encounter an accessibility problem or need information in another format, please contact us through the contact form or by email. We will do our best to respond and fix the issue."
         },
         {
           "h": "5. Legal note",
