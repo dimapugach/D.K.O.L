@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { legalLastUpdated, legalPages } from "@/config/legal";
 import { routing } from "@/i18n/routing";
 import { localeUrl } from "@/lib/seo";
+import { hreflang } from "@/i18n/routing";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [{ path: "", priority: 1, freq: "monthly" as const }, ...legalPages.map((p) => ({ path: `/${p}`, priority: 0.3, freq: "yearly" as const }))];
@@ -11,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: path ? new Date(legalLastUpdated) : new Date(),
       changeFrequency: freq,
       priority,
-      alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, localeUrl(l, path)])) },
+      alternates: { languages: Object.fromEntries(routing.locales.map((l) => [hreflang[l], localeUrl(l, path)])) },
     })),
   );
 }

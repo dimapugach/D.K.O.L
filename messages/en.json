@@ -30,6 +30,7 @@
     "language": "Language",
     "languageNames": {
       "en": "English",
+      "fr": "Français",
       "ru": "Русский",
       "he": "עברית"
     }
@@ -45,7 +46,7 @@
       "Custom design",
       "Mobile-first",
       "SEO-ready",
-      "EN · RU · HE"
+      "EN · FR · RU · HE"
     ],
     "visualAlt": "Laptop and smartphone mockups showing modern websites designed by D.K.O.L",
     "scroll": "Scroll to explore",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { locales, ogLocale, type Locale } from "@/i18n/routing";
+import { hreflang, locales, ogLocale, type Locale } from "@/i18n/routing";
 
 /** Absolute URL for a locale + path ("" for the home page). */
 export function localeUrl(locale: string, path = "") {
@@ -11,7 +11,7 @@ export function alternates(locale: string, path = ""): Metadata["alternates"] {
   return {
     canonical: localeUrl(locale, path),
     languages: {
-      ...Object.fromEntries(locales.map((l) => [l, localeUrl(l, path)])),
+      ...Object.fromEntries(locales.map((l) => [hreflang[l], localeUrl(l, path)])),
       "x-default": localeUrl("en", path),
     },
   };

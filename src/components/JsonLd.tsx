@@ -24,7 +24,7 @@ export async function JsonLd({ locale }: { locale: string }) {
       addressRegion: siteConfig.location.region,
       addressCountry: siteConfig.location.country,
     },
-    knowsLanguage: ["en", "ru", "he"],
+    knowsLanguage: ["en", "fr", "ru", "he"],
   };
   if (siteConfig.contact.email || siteConfig.contact.phone) {
     organization.contactPoint = {
