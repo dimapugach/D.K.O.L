@@ -22,7 +22,7 @@ const remoteFaq = (place: string): Faq => ({
 
 export const provinceContent: Record<string, LocationContent> = {
   manitoba: {
-    metaTitle: "Web Design Manitoba | Website Development in Winnipeg & MB | D.K.O.L",
+    metaTitle: "Web Design Manitoba | Winnipeg-Based Studio | D.K.O.L",
     metaDescription: "Manitoba web design studio based in Winnipeg. Custom websites, landing pages and online stores for businesses across Manitoba. Request a free quote.",
     h1: "Web Design and Website Development in Manitoba",
     intro: "D.K.O.L is based in Winnipeg, so Manitoba is home. We design and build websites, landing pages and online stores for Manitoba businesses — from Winnipeg to Brandon, Steinbach and beyond.",
@@ -47,7 +47,7 @@ export const provinceContent: Record<string, LocationContent> = {
     ],
   },
   saskatchewan: {
-    metaTitle: "Web Design Saskatchewan | Websites for Saskatoon & Regina Businesses | D.K.O.L",
+    metaTitle: "Web Design Saskatchewan | Saskatoon & Regina | D.K.O.L",
     metaDescription: "Website design and development for Saskatchewan businesses in Saskatoon, Regina and across the province. Remote work from a neighbouring province. Free quote.",
     h1: "Website Design for Saskatchewan Businesses",
     intro: "We design and build websites for businesses in Saskatoon, Regina and across Saskatchewan. Our studio is next door in Winnipeg, and we work with Saskatchewan clients remotely.",
@@ -69,7 +69,7 @@ export const provinceContent: Record<string, LocationContent> = {
     faqs: [remoteFaq("Saskatchewan"), { q: "Can you build a catalog for equipment or parts?", a: "Yes. A product catalog website with categories, search and a request form works well for equipment and parts suppliers." }],
   },
   alberta: {
-    metaTitle: "Web Design Alberta | Websites for Calgary & Edmonton Businesses | D.K.O.L",
+    metaTitle: "Web Design Alberta | Calgary & Edmonton | D.K.O.L",
     metaDescription: "Website design and development for Alberta businesses in Calgary, Edmonton and across the province. Privacy-aware forms, fast mobile pages. Free quote.",
     h1: "Website Design and Development for Alberta Businesses",
     intro: "We create websites, landing pages and online stores for businesses in Calgary, Edmonton, Red Deer and across Alberta, working remotely from Winnipeg.",
@@ -91,7 +91,7 @@ export const provinceContent: Record<string, LocationContent> = {
     faqs: [remoteFaq("Alberta"), { q: "Which time zone do you plan meetings in?", a: "Alberta is on Mountain Time, one hour behind Winnipeg. We schedule calls in your local time." }],
   },
   "british-columbia": {
-    metaTitle: "Web Design British Columbia | Vancouver & Victoria Websites | D.K.O.L",
+    metaTitle: "Web Design BC | Vancouver, Victoria & Kelowna | D.K.O.L",
     metaDescription: "Website design and development for British Columbia businesses in Vancouver, Victoria, Kelowna and across BC. Multilingual websites and privacy-aware forms.",
     h1: "Website Design for British Columbia Businesses",
     intro: "From Metro Vancouver to Victoria and the Okanagan, we design and build websites for BC businesses remotely — with careful attention to speed, accessibility and multilingual audiences.",
@@ -116,7 +116,7 @@ export const provinceContent: Record<string, LocationContent> = {
     faqs: [remoteFaq("British Columbia"), { q: "Can you build a website in English and another language?", a: "Yes. We build multilingual websites, including right-to-left languages, with a separate address for each language." }],
   },
   ontario: {
-    metaTitle: "Web Design Ontario | Websites for Toronto, Ottawa & Ontario Businesses | D.K.O.L",
+    metaTitle: "Web Design Ontario | Toronto, Ottawa & GTA | D.K.O.L",
     metaDescription: "Website design and development for Ontario businesses in Toronto, Ottawa, Mississauga, Hamilton and beyond. Accessible (WCAG) websites, fast and SEO-ready.",
     h1: "Website Design and Development for Ontario Businesses",
     intro: "We design and build websites for businesses across Ontario — the GTA, Ottawa, Hamilton, Kitchener-Waterloo, London and smaller communities — working remotely from Winnipeg.",
@@ -162,7 +162,7 @@ export const provinceContent: Record<string, LocationContent> = {
     ],
   },
   "nova-scotia": {
-    metaTitle: "Web Design Nova Scotia | Websites for Halifax Businesses | D.K.O.L",
+    metaTitle: "Web Design Nova Scotia | Halifax & Dartmouth | D.K.O.L",
     metaDescription: "Website design and development for Nova Scotia businesses in Halifax, Dartmouth, Sydney and Truro. Accessible, fast websites and seasonal tourism pages.",
     h1: "Website Design for Nova Scotia Businesses",
     intro: "We design and build websites for businesses in Halifax, Dartmouth, Cape Breton and across Nova Scotia, working remotely from Winnipeg.",
@@ -184,7 +184,7 @@ export const provinceContent: Record<string, LocationContent> = {
     faqs: [remoteFaq("Nova Scotia"), { q: "Which time zone are you in?", a: "We are on Central Time, two hours behind Atlantic Time. We schedule calls during your working day." }],
   },
   "new-brunswick": {
-    metaTitle: "Web Design New Brunswick | Bilingual Websites Moncton & Fredericton | D.K.O.L",
+    metaTitle: "Web Design New Brunswick | Bilingual Websites | D.K.O.L",
     metaDescription: "Bilingual English–French website design for New Brunswick businesses in Moncton, Fredericton, Saint John and Dieppe. Separate URLs and hreflang for each language.",
     h1: "Bilingual Website Design for New Brunswick",
     intro: "New Brunswick is Canada’s only officially bilingual province. We build English–French websites for businesses in Moncton, Fredericton, Saint John, Dieppe and across the province, working remotely.",
@@ -204,7 +204,7 @@ export const provinceContent: Record<string, LocationContent> = {
     faqs: [remoteFaq("New Brunswick"), { q: "Do I need both languages?", a: "It depends on your customers. Private businesses are not generally required to be bilingual in New Brunswick, but many choose to be to reach both communities." }],
   },
   "newfoundland-and-labrador": {
-    metaTitle: "Web Design Newfoundland and Labrador | St. John’s Websites | D.K.O.L",
+    metaTitle: "Web Design Newfoundland & Labrador | St. John’s | D.K.O.L",
     metaDescription: "Website design for businesses in St. John’s, Mount Pearl, Corner Brook and across Newfoundland and Labrador. Fast, mobile-first websites. Remote work.",
     h1: "Website Design for Newfoundland and Labrador Businesses",
     intro: "We design and build websites for businesses in St. John’s, Mount Pearl, Corner Brook and across Newfoundland and Labrador, working remotely from Winnipeg.",
@@ -226,7 +226,7 @@ export const provinceContent: Record<string, LocationContent> = {
     faqs: [remoteFaq("Newfoundland and Labrador"), { q: "Can you help with a website for a seasonal tourism business?", a: "Yes. We design websites where seasonal dates, hours and booking links are easy to update." }],
   },
   "prince-edward-island": {
-    metaTitle: "Web Design PEI | Websites for Charlottetown & Summerside Businesses | D.K.O.L",
+    metaTitle: "Web Design PEI | Charlottetown & Summerside | D.K.O.L",
     metaDescription: "Website design for Prince Edward Island businesses in Charlottetown, Summerside and across PEI. Tourism-ready websites with seasonal updates. Remote work.",
     h1: "Website Design for Prince Edward Island Businesses",
     intro: "We design and build websites for businesses in Charlottetown, Summerside and across Prince Edward Island, working remotely from Winnipeg.",
@@ -290,7 +290,7 @@ export const provinceContent: Record<string, LocationContent> = {
     faqs: [remoteFaq("the Northwest Territories"), { q: "Which time zone do you plan calls in?", a: "The Northwest Territories uses Mountain Time, one hour behind Winnipeg. We schedule calls in your local time." }],
   },
   nunavut: {
-    metaTitle: "Web Design Nunavut | Websites for Iqaluit Businesses & Organisations | D.K.O.L",
+    metaTitle: "Web Design Nunavut | Iqaluit & Northern Communities | D.K.O.L",
     metaDescription: "Website design for businesses and organisations in Iqaluit and across Nunavut. Lightweight pages and multilingual structure including Inuktut. Remote work.",
     h1: "Website Design for Nunavut",
     intro: "We design and build websites for businesses and organisations in Iqaluit, Rankin Inlet, Cambridge Bay and across Nunavut, working remotely from Winnipeg.",
@@ -320,9 +320,9 @@ export const provinceContent: Record<string, LocationContent> = {
 /** Canada hub page, English and French. */
 export const canadaHub = {
   en: {
-    metaTitle: "Web Design Canada | Website Development for Canadian Businesses | D.K.O.L",
+    metaTitle: "Web Design Canada | Website Development | D.K.O.L",
     metaDescription:
-      "Canadian web design studio based in Winnipeg. Custom websites, landing pages, online stores and bilingual sites for businesses in every province and territory. Free quote.",
+      "Winnipeg-based web design studio building custom websites, landing pages, online stores and bilingual sites for businesses across Canada.",
     h1: "Web Design and Website Development for Businesses Across Canada",
     intro:
       "D.K.O.L is a web design studio based in Winnipeg, Manitoba. We design and build websites, landing pages and online stores for Canadian businesses and work with clients remotely — wherever they are in the country.",
@@ -348,7 +348,7 @@ export const canadaHub = {
     ] as Faq[],
   },
   fr: {
-    metaTitle: "Conception de sites Web au Canada | Création de site Web | D.K.O.L",
+    metaTitle: "Conception de sites Web au Canada | D.K.O.L",
     metaDescription:
       "Studio de conception Web établi à Winnipeg. Sites Web sur mesure, pages d’atterrissage, boutiques en ligne et sites bilingues pour les entreprises de partout au Canada.",
     h1: "Conception et développement de sites Web pour les entreprises canadiennes",
@@ -408,7 +408,7 @@ export const quebecFr: LocationContent = {
 
 /** Winnipeg city page (/en/web-design/manitoba/winnipeg). */
 export const winnipeg: LocationContent = {
-  metaTitle: "Web Design Winnipeg | Website Development in Winnipeg, MB | D.K.O.L",
+  metaTitle: "Web Design Winnipeg | Local Website Studio | D.K.O.L",
   metaDescription:
     "Winnipeg web design studio. Custom websites, landing pages and online stores for Winnipeg businesses. Local team on Central Time. Request a free quote from D.K.O.L.",
   h1: "Web Design in Winnipeg",

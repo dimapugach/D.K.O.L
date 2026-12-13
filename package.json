@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "check:messages": "node scripts/check-messages.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.16",

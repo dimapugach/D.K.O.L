@@ -14,7 +14,7 @@ export function generateStaticParams() {
 }
 
 type Props = { params: Promise<{ locale: string }> };
-const title = "Blog — Websites, SEO and Online Marketing for Canadian Businesses | D.K.O.L";
+const title = "Blog — Websites & SEO for Canadian Businesses | D.K.O.L";
 const description = "Practical articles about websites, landing pages, bilingual sites, SEO and launching online for Canadian small businesses.";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

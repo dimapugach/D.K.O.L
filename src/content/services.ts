@@ -105,9 +105,9 @@ export const services: ServiceContent[] = [
     slug: "landing-page-design",
     name: "Landing Page Design",
     formType: "landing",
-    metaTitle: "Landing Page Design Canada | High-Converting Landing Pages | D.K.O.L",
+    metaTitle: "Landing Page Design Canada | For Ads & Launches | D.K.O.L",
     metaDescription:
-      "Landing pages for Google Ads, social campaigns and product launches: one clear offer, persuasive structure, fast loading and lead forms with tracking. Free quote from D.K.O.L.",
+      "Landing pages for Google Ads, social campaigns and launches: one clear offer, fast loading and lead forms with conversion tracking. Free quote.",
     h1: "Landing Pages Built Around One Clear Action",
     intro:
       "A landing page has one job: turn a visitor from an ad, an email or a social post into an enquiry. We plan the message, the order of sections and the form so that the next step is always obvious.",
@@ -220,7 +220,7 @@ export const services: ServiceContent[] = [
     slug: "business-websites",
     name: "Business Websites",
     formType: "business",
-    metaTitle: "Business Website Design Canada | Small Business Websites | D.K.O.L",
+    metaTitle: "Small Business Website Design Canada | D.K.O.L",
     metaDescription:
       "Multi-page business websites for Canadian small businesses: services, about, contact and request forms, multilingual options and SEO-ready structure. Free quote.",
     h1: "Business Websites for Canadian Small and Medium Businesses",
@@ -331,7 +331,7 @@ export const services: ServiceContent[] = [
     formType: "support",
     metaTitle: "SEO Services for Small Business Websites in Canada | D.K.O.L",
     metaDescription:
-      "Technical and on-page SEO for small business websites in Canada: page structure, titles, structured data, speed, local SEO and Google Business Profile guidance. No ranking guarantees.",
+      "Technical and on-page SEO for Canadian small business websites: structure, titles, structured data, speed and local SEO. No ranking guarantees.",
     h1: "SEO for Small Business Websites — Technical and On-Page",
     intro:
       "Search engine optimisation starts with a website that search engines can read and people want to use. We fix the technical foundation, structure pages around the services people search for and help you set up your local presence.",
@@ -367,7 +367,7 @@ export const services: ServiceContent[] = [
     slug: "multilingual-websites",
     name: "Multilingual Websites",
     formType: "business",
-    metaTitle: "Multilingual & Bilingual Websites Canada | English, French & More | D.K.O.L",
+    metaTitle: "Bilingual & Multilingual Websites Canada | D.K.O.L",
     metaDescription:
       "Bilingual English–French and multilingual websites for Canadian businesses, with separate URLs, correct hreflang tags and right-to-left support for Hebrew and Arabic.",
     h1: "Bilingual and Multilingual Websites for Canada",

@@ -5,7 +5,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { legalLastUpdated, legalPages, type LegalPage } from "@/config/legal";
 import { routing } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/seo";
+import { localeUrl, pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
+import { LdJson } from "@/components/seo/LdJson";
 
 export const dynamicParams = false;
 
@@ -63,6 +65,18 @@ export default async function LegalDocument({ params }: Props) {
           ))}
         </div>
       </div>
+      <LdJson
+        data={{
+          "@type": "WebPage",
+          name: t(`${doc}.title`),
+          description: t(`${doc}.description`),
+          url: localeUrl(locale, `/${doc}`),
+          inLanguage: locale,
+          dateModified: legalLastUpdated,
+          isPartOf: { "@type": "WebSite", "@id": `${siteConfig.url}/#website`, url: siteConfig.url, name: siteConfig.name },
+          publisher: { "@type": "Organization", "@id": `${siteConfig.url}/#organization`, name: siteConfig.name, url: siteConfig.url },
+        }}
+      />
     </article>
   );
 }

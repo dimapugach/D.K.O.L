@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "D.K.O.L — Conception de sites Web et de pages d’atterrissage",
-    "description": "D.K.O.L conçoit des sites Web sur mesure, des pages d’atterrissage, des sites d’entreprise et des boutiques en ligne au Canada. Design moderne, chargement rapide et structure optimisée pour le référencement — de l’idée au lancement.",
+    "description": "Studio de conception Web établi à Winnipeg : sites sur mesure, pages d’atterrissage et boutiques en ligne pour les entreprises de partout au Canada.",
     "keywords": "conception de site Web, création de site Web, page d’atterrissage, site Web d’entreprise, boutique en ligne, agence Web Canada",
     "ogAlt": "D.K.O.L — Développement Web et solutions numériques"
   },
@@ -674,7 +674,7 @@
     },
     "terms": {
       "title": "Conditions d’utilisation",
-      "description": "Conditions régissant l’utilisation du site Web de D.K.O.L.",
+      "description": "Conditions régissant l’utilisation du site de D.K.O.L : information sur le site, concepts du portfolio, propriété intellectuelle et formulaires.",
       "sections": [
         {
           "h": "1. Généralités",
@@ -708,7 +708,7 @@
     },
     "accessibility": {
       "title": "Déclaration d’accessibilité",
-      "description": "L’engagement de D.K.O.L envers l’accessibilité numérique.",
+      "description": "L’engagement de D.K.O.L envers l’accessibilité numérique : objectifs WCAG 2.2 AA, mesures prises, limites connues et signalement d’un problème.",
       "sections": [
         {
           "h": "1. Notre engagement",
