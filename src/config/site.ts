@@ -17,7 +17,7 @@ export const siteConfig = {
   contact: {
     /** Display phone, e.g. +972 50 123 4567 */
     phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE),
-    email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "dkoldigital@gmail.com",
+    email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "contact@dkol.ca",
   },
   /** Business location and hours (shown in Contact, Footer and Schema.org). */
   location: {
