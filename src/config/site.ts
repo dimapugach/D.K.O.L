@@ -13,7 +13,7 @@ export const siteConfig = {
   name: "D.K.O.L",
   tagline: "Web Development & Digital Solutions",
   /** Production domain, no trailing slash. e.g. https://dkol.com */
-  url: clean(process.env.NEXT_PUBLIC_SITE_URL).replace(/\/$/, "") || "http://localhost:3000",
+  url: clean(process.env.NEXT_PUBLIC_SITE_URL).replace(/\/$/, "") || "https://www.dkol.ca",
   contact: {
     /** Display phone, e.g. +972 50 123 4567 */
     phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE),
