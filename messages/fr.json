@@ -781,5 +781,24 @@
     "rejectAll": "Tout refuser",
     "customize": "Personnaliser",
     "save": "Enregistrer mes choix"
+  },
+  "chat": {
+    "title": "Écrivez-nous",
+    "greeting": "Bonjour ! Laissez votre message et vos coordonnées, et nous vous répondrons par courriel.",
+    "name": "Votre nom",
+    "email": "Courriel",
+    "phone": "Téléphone",
+    "optional": "facultatif",
+    "message": "Message",
+    "messagePh": "Écrivez votre message",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "note": "Nous utilisons vos coordonnées uniquement pour vous répondre.",
+    "privacy": "Confidentialité",
+    "successTitle": "Merci ! Votre message a été envoyé.",
+    "successText": "Nous vous répondrons par courriel.",
+    "another": "Envoyer un autre message",
+    "open": "Ouvrir le clavardage",
+    "close": "Fermer le clavardage"
   }
 }

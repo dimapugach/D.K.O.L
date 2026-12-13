@@ -781,5 +781,24 @@
     "rejectAll": "Reject all",
     "customize": "Customize",
     "save": "Save preferences"
+  },
+  "chat": {
+    "title": "Send us a message",
+    "greeting": "Hello! Leave your message and your contact details, and we will reply to you by email.",
+    "name": "Your name",
+    "email": "Email",
+    "phone": "Phone",
+    "optional": "optional",
+    "message": "Message",
+    "messagePh": "Type your message",
+    "send": "Send",
+    "sending": "Sending…",
+    "note": "We use your details only to reply to you.",
+    "privacy": "Privacy",
+    "successTitle": "Thank you! Your message has been sent.",
+    "successText": "We will reply to you by email.",
+    "another": "Send another message",
+    "open": "Open chat",
+    "close": "Close chat"
   }
 }

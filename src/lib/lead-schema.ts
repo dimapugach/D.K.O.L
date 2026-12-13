@@ -57,6 +57,22 @@ export const quizAnswersSchema = z.object({
 
 export type QuizAnswers = z.infer<typeof quizAnswersSchema>;
 
+/** Short message from the floating chat window. */
+export const messageSchema = z.object({
+  name: z.string().trim().min(1, "required").min(2, "nameShort").max(80, "tooLong"),
+  email: z.string().trim().min(1, "required").max(120, "tooLong").pipe(z.email("email")),
+  phone: z
+    .string()
+    .trim()
+    .max(22, "tooLong")
+    .refine((v) => v === "" || (phoneRegex.test(v) && v.replace(/\D/g, "").length >= 7), "phone")
+    .optional()
+    .or(z.literal("")),
+  message: z.string().trim().min(1, "required").min(2, "nameShort").max(2000, "tooLong"),
+});
+
+export type MessageValues = z.infer<typeof messageSchema>;
+
 /** Free website review request. */
 export const auditSchema = z.object({
   url: z
@@ -114,6 +130,7 @@ export const leadRequestSchema = z.discriminatedUnion("source", [
     answers: quizAnswersSchema,
   }),
   antiSpamSchema.extend({ source: z.literal("audit"), data: auditSchema }),
+  antiSpamSchema.extend({ source: z.literal("message"), data: messageSchema }),
 ]);
 
 export type LeadRequest = z.infer<typeof leadRequestSchema>;

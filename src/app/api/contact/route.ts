@@ -30,6 +30,7 @@ const SOURCE_LABEL: Record<LeadRequest["source"], string> = {
   contact: "Contact form",
   quiz: "Project calculator",
   audit: "Free website review",
+  message: "Chat message",
 };
 
 export function newLeadId(now = new Date()) {
@@ -86,6 +87,9 @@ function buildMail(lead: LeadRequest, leadId: string) {
       ["Launch", a.timeline],
     );
     if (d.comment) rows.push(["Comment", d.comment]);
+  } else if (lead.source === "message") {
+    const d = lead.data;
+    rows.push(["Name", d.name], ["Email", d.email], ["Phone", d.phone || "—"], ["Message", d.message]);
   } else {
     const d = lead.data;
     province = d.province || "";
@@ -100,7 +104,7 @@ function buildMail(lead: LeadRequest, leadId: string) {
   rows.push(...attributionRows(lead));
 
   const name = lead.data.name.replace(/[\r\n]+/g, " ").slice(0, 60);
-  const kind = lead.source === "quiz" ? "estimate" : lead.source === "audit" ? "website review" : "website";
+  const kind = lead.source === "quiz" ? "estimate" : lead.source === "audit" ? "website review" : lead.source === "message" ? "chat message" : "website";
   const subject = `[${leadId}] New ${kind} request — ${name}`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">
@@ -159,7 +163,11 @@ export async function POST(req: NextRequest) {
 
   // Reject obvious link spam in free-text fields.
   const freeText =
-    lead.source === "contact" ? lead.data.message : lead.source === "quiz" ? (lead.data.comment ?? "") : (lead.data.details ?? "");
+    lead.source === "contact" || lead.source === "message"
+      ? lead.data.message
+      : lead.source === "quiz"
+        ? (lead.data.comment ?? "")
+        : (lead.data.details ?? "");
   if ((freeText.match(/https?:\/\//gi) ?? []).length > 3) return json({ ok: false, error: "spam" }, 400);
 
   if (!mailTransport()) return json({ ok: false, error: "not_configured" }, 503);
