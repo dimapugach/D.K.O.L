@@ -1,10 +1,10 @@
 # D.K.O.L — Agency Website
 
 The marketing website for **D.K.O.L**, a web development studio (Web Development & Digital Solutions).
-It is a trilingual one-page site with legal pages, a project calculator and a contact form that sends leads by email.
+A multilingual site with a one-page home, legal pages, a project calculator, Canada-wide SEO pages, ad landing pages and contact forms that send leads by email.
 
-- **Languages:** English (default) · Русский · עברית. Hebrew is fully right-to-left (RTL).
-- **URLs:** `/en`, `/ru`, `/he`, plus `/{locale}/privacy`, `/{locale}/terms` and `/{locale}/accessibility`.
+- **Languages:** English (default, en-CA) · Français (fr-CA) · Русский · עברית. Hebrew is fully right-to-left (RTL).
+- **URLs:** `/en`, `/fr`, `/ru`, `/he`, plus `/{locale}/privacy`, `/terms`, `/accessibility`, `/cookies`, and the SEO pages listed in section 7.
 - **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Motion · next-intl · Lucide · React Hook Form · Zod · Resend or SMTP (Nodemailer).
 
 ---
@@ -122,11 +122,44 @@ src/
 - Hebrew sets `dir="rtl"`. Layout uses logical properties (`ms-`, `pe-`, `start-`, `end-`), and directional icons flip with `rtl:-scale-x-100`.
 - `D.K.O.L`, phone numbers and emails are isolated as LTR (`<bdi dir="ltr">`), so they render correctly inside Hebrew text.
 - Fonts: Manrope (Latin and Cyrillic) and Heebo (Hebrew), self-hosted through `next/font`.
+- French (`fr`, fr-CA) covers the home and legal pages; message files must keep identical keys (`npm run check:messages`).
 
-## 7. SEO
+## 7. SEO, analytics and marketing
 
-Each language has its own title, description, keywords, canonical URL, `hreflang` alternates (including `x-default`) and Open Graph locale.
-The site also includes `sitemap.xml` with alternates, `robots.txt`, and Schema.org JSON-LD (`Organization`, `WebSite`, `WebPage`, six `Service` entries and `FAQPage`).
+Each language has its own title, description, canonical URL and Open Graph locale. `hreflang` (`en-CA`, `fr-CA`, `ru`, `he`, `x-default`) is only emitted between versions that really exist (`src/lib/routes.ts`).
+
+**Pages** (content in `src/content/*.ts`, English unless noted):
+
+| URL | What |
+|---|---|
+| `/en/web-design-canada`, `/fr/conception-site-web-canada` | Canada hub (EN/FR) |
+| `/en/web-design/{province}` | 13 provinces and territories |
+| `/fr/conception-site-web/quebec` | Quebec in French |
+| `/en/web-design/manitoba/winnipeg` | Winnipeg |
+| `/en/services`, `/en/services/{slug}` | 10 services |
+| `/en/industries`, `/en/industries/{slug}` | 16 industries |
+| `/en/blog`, `/en/blog/{slug}` | 5 articles |
+| `/en/free-website-audit` | Free website review form |
+| `/en/lp/{slug}` | 9 ad landing pages, noindex, A/B variants (`?v=a|b|c`) via `src/proxy.ts` |
+
+**Sitemaps:** `/sitemap.xml` (index) → `/sitemaps/{pages,locations,services,industries,blog}.xml` (`src/lib/sitemap-data.ts`). Ad landing pages are excluded.
+
+**Structured data:** Organization, WebSite, WebPage, Service (+ `areaServed`), FAQPage, BreadcrumbList, BlogPosting.
+
+**Analytics & consent:** set any of `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GOOGLE_ADS_ID` (+ `_CONVERSION_LABEL`) / `NEXT_PUBLIC_CLARITY_ID` / `NEXT_PUBLIC_META_PIXEL_ID`. With none set, no third-party script loads and no cookie banner is shown. With any set, a Consent Mode v2 banner appears and tags load only after consent; the CSP is widened only for the configured services. Events and lead attribution: `docs/CONVERSION-TRACKING.md`.
+
+**Search engines:** `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`.
+
+**Scripts:**
+
+```bash
+npm run seo:audit        # needs `npm run build && npm run start` running; writes reports/
+npm run ads:build        # regenerates marketing/google-ads-*.csv and checks every limit
+npm run ads:check
+npm run check:messages   # all messages/*.json must have identical keys
+```
+
+**Docs:** `docs/` — SEO-REPORT, seo-audit-before/after, competitor-analysis, keyword-map.csv, KEYWORD-RESEARCH.csv, CANADA-LOCATIONS, CONVERSION-TRACKING, GOOGLE-ANALYTICS-SETUP, GOOGLE-ADS-SETUP, GOOGLE-BUSINESS-PROFILE, MARKETING-STRATEGY, CONTENT-PLAN, SEO-CHECKLIST, NEXT-STEPS.
 
 ## 8. Accessibility (aiming for WCAG 2.2 AA)
 

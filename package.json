@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "seo:audit": "node scripts/seo-audit.mjs",
-    "check:messages": "node scripts/check-messages.mjs"
+    "check:messages": "node scripts/check-messages.mjs",
+    "ads:build": "node scripts/google-ads.mjs",
+    "ads:check": "node scripts/google-ads.mjs --check"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.16",

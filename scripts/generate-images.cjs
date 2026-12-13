@@ -24,7 +24,7 @@ p{margin-top:28px;font-size:26px;color:#A1A1AA}
 <div class="wrap">
  <div class="logo">D<i style="background:#2563FF;box-shadow:0 0 16px #2563FF"></i>K<i style="background:#8B5CF6;box-shadow:0 0 16px #8B5CF6"></i>O<i style="background:#00D4FF;box-shadow:0 0 16px #00D4FF"></i>L</div>
  <h1>We Build Websites That <span>Grow Your Business.</span></h1>
- <p>Web Development &amp; Digital Solutions · EN · RU · HE</p>
+ <p>Web Design &amp; Development · Canada · EN · FR · RU · HE</p>
 </div><div class="bar"></div></body></html>`;
 
 const icon = `<!doctype html><html><body style="margin:0;width:180px;height:180px;background:#080B14;display:grid;place-items:center;font-family:Manrope,Arial,sans-serif">
@@ -36,7 +36,9 @@ const icon = `<!doctype html><html><body style="margin:0;width:180px;height:180p
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(og);
-await page.screenshot({ path: path.join(root, "public/og.png") });
+const raw = await page.screenshot();
+// Palette PNG: ~75 KB instead of ~330 KB, visually identical for this design.
+await require("sharp")(raw).png({ palette: true, quality: 90, effort: 10, compressionLevel: 9 }).toFile(path.join(root, "public/og.png"));
 await page.setViewportSize({ width: 180, height: 180 });
 await page.setContent(icon);
 await page.screenshot({ path: path.join(root, "src/app/apple-icon.png") });
