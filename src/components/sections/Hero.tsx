@@ -71,7 +71,7 @@ export async function Hero() {
               }
             />
           </div>
-          <div className="glass mx-auto mt-8 flex w-fit lg:-mb-6 max-w-full items-center gap-3 rounded-2xl px-4 py-3 text-start sm:mt-10 sm:px-5">
+          <div className="glass mx-auto mt-8 flex w-fit lg:-mb-6 lg:-translate-y-[4.5rem] max-w-full items-center gap-3 rounded-2xl px-4 py-3 text-start sm:mt-10 sm:px-5">
             <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-blue/20 text-brand-cyan">
               <Globe className="h-5 w-5" />
             </span>
