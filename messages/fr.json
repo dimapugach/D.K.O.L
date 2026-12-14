@@ -198,7 +198,7 @@
     "eyebrow": "Portfolio",
     "title": "Concepts de design pour différents secteurs",
     "subtitle": "Découvrez des projets de démonstration créés par notre équipe pour montrer à quoi pourrait ressembler un site pour une entreprise comme la vôtre.",
-    "notice": "Il s’agit de concepts de design et de projets de démonstration — pas de commandes de clients. De vraies études de cas seront ajoutées bientôt.",
+    "notice": "Les projets ci-dessous sont des concepts de design et des projets de démonstration, et non des commandes de clients.",
     "badge": "Concept de design",
     "filterLabel": "Filtrer les projets par secteur",
     "view": "Voir le projet",
@@ -288,6 +288,26 @@
           "Information aux patients"
         ],
         "alt": "Concept de design d’un site de clinique médicale aux tons sarcelle apaisants"
+      }
+    },
+    "work": {
+      "title": "Des sites Web conçus pour de vraies entreprises",
+      "subtitle": "Projets récents conçus et développés par D.K.O.L pour des clients de Winnipeg, au Manitoba.",
+      "clientProject": "Projet client",
+      "visit": "Voir le site",
+      "items": {
+        "mgflooring": {
+          "name": "MG Flooring Win",
+          "category": "Pose de revêtements de sol",
+          "location": "Winnipeg, Manitoba",
+          "alt": "Page d’accueil du site MG Flooring Win : un salon avec plancher de bois et le titre Beautiful Floors. Exceptional Craftsmanship."
+        },
+        "penguin": {
+          "name": "Penguin Heating & Cooling",
+          "category": "Chauffage, climatisation et CVC",
+          "location": "Winnipeg, Manitoba",
+          "alt": "Page d’accueil du site Penguin Heating & Cooling : le titre Your comfort. Our priority. avec des cartes de services de chauffage et de climatisation."
+        }
       }
     }
   },
@@ -686,7 +706,7 @@
         },
         {
           "h": "3. Portfolio et concepts de design",
-          "p": "Les projets présentés dans le portfolio sont des concepts de design et des projets de démonstration créés par D.K.O.L pour illustrer ses capacités. Les noms de marque utilisés sont fictifs et ne représentent pas des travaux pour de vrais clients, sauf mention contraire."
+          "p": "Les projets du portfolio marqués « Projet client » sont des sites Web que D.K.O.L a réalisés pour de vrais clients et sont présentés avec leur autorisation. Tous les autres projets du portfolio sont des concepts de design et des projets de démonstration créés par D.K.O.L pour illustrer ses capacités; les noms de marque utilisés sont fictifs et ne représentent pas des travaux pour de vrais clients."
         },
         {
           "h": "4. Propriété intellectuelle",

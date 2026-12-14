@@ -198,7 +198,7 @@
     "eyebrow": "Portfolio",
     "title": "Design Concepts for Different Industries",
     "subtitle": "Explore demo projects created by our team to show how a website can look for businesses like yours.",
-    "notice": "These are design concepts and demo projects — not client orders. Real case studies will be added soon.",
+    "notice": "The projects below are design concepts and demo projects, not client orders.",
     "badge": "Design Concept",
     "filterLabel": "Filter projects by industry",
     "view": "View project",
@@ -288,6 +288,26 @@
           "Patient information"
         ],
         "alt": "Design concept of a medical clinic website in calm teal colours"
+      }
+    },
+    "work": {
+      "title": "Websites We Built for Real Businesses",
+      "subtitle": "Recent projects designed and developed by D.K.O.L for clients in Winnipeg, Manitoba.",
+      "clientProject": "Client project",
+      "visit": "Visit website",
+      "items": {
+        "mgflooring": {
+          "name": "MG Flooring Win",
+          "category": "Flooring installation",
+          "location": "Winnipeg, Manitoba",
+          "alt": "Home page of the MG Flooring Win website: a living room with wood flooring and the headline Beautiful Floors. Exceptional Craftsmanship."
+        },
+        "penguin": {
+          "name": "Penguin Heating & Cooling",
+          "category": "Heating, cooling & HVAC",
+          "location": "Winnipeg, Manitoba",
+          "alt": "Home page of the Penguin Heating & Cooling website: the headline Your comfort. Our priority. with heating and cooling service cards."
+        }
       }
     }
   },
@@ -686,7 +706,7 @@
         },
         {
           "h": "3. Portfolio and design concepts",
-          "p": "Projects shown in the portfolio are design concepts and demo projects created by D.K.O.L to illustrate our capabilities. Brand names used in them are fictional, and they do not represent work for real clients unless explicitly stated."
+          "p": "Projects in the portfolio marked “Client project” are websites D.K.O.L built for real clients and are shown with their permission. All other projects in the portfolio are design concepts and demo projects created by D.K.O.L to illustrate our capabilities; the brand names used in them are fictional and they do not represent work for real clients."
         },
         {
           "h": "4. Intellectual property",

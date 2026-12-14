@@ -3,7 +3,8 @@
 import { track } from "@/lib/analytics";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Info, Monitor, Smartphone } from "lucide-react";
+import { ArrowUpRight, Check, ExternalLink, Info, MapPin, Monitor, Smartphone } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -13,6 +14,12 @@ import { MockFrame } from "@/components/mockups/ConceptSite";
 import { conceptFilter, conceptIds, conceptServiceType, type ConceptId } from "@/components/mockups/concepts";
 import { orderService } from "@/lib/events";
 import { cn } from "@/lib/cn";
+
+// Real client projects, shown with the clients' permission.
+const clientWork = [
+  { id: "mgflooring", image: "/portfolio/mg-flooring-win.webp", url: "https://www.mfgfwin.ca" },
+  { id: "penguin", image: "/portfolio/penguin-heating-cooling.webp", url: null },
+] as const;
 
 const filters = ["all", "food", "realestate", "beauty", "construction", "fashion", "medical"] as const;
 
@@ -28,7 +35,58 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
     <section id="portfolio" aria-labelledby="portfolio-title" className="cv-auto relative overflow-hidden bg-ink-900 py-24 sm:py-32">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading id="portfolio-title" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+        <SectionHeading id="portfolio-title" eyebrow={t("eyebrow")} title={t("work.title")} subtitle={t("work.subtitle")} />
+
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+          {clientWork.map((w) => (
+            <li key={w.id}>
+              <article className="group relative h-full overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_60px_-30px_rgba(37,99,255,0.55)]">
+                <div className="relative aspect-[2/1] overflow-hidden bg-ink-950">
+                  <Image
+                    src={w.image}
+                    alt={t(`work.items.${w.id}.alt`)}
+                    fill
+                    sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div className="border-t border-white/[0.06] bg-ink-800 p-6">
+                  <p className="text-xs font-bold uppercase tracking-widest text-brand-cyan">{t(`work.items.${w.id}.category`)}</p>
+                  <h3 className="mt-2 text-xl font-bold text-white">
+                    <bdi>{t(`work.items.${w.id}.name`)}</bdi>
+                  </h3>
+                  <p className="mt-1 flex items-center gap-1.5 text-sm text-white/60">
+                    <MapPin aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    {t(`work.items.${w.id}.location`)}
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <span className="inline-flex rounded-full bg-brand-blue/15 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-white/80">
+                      {t("work.clientProject")}
+                    </span>
+                    {w.url && (
+                      <a
+                        href={w.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => track("view_portfolio", { service_type: w.id, page_type: "home" })}
+                        className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/[0.1]"
+                      >
+                        {t("work.visit")}
+                        <span className="sr-only">: {t(`work.items.${w.id}.name`)}</span>
+                        <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-24 text-center">
+          <h3 className="text-balance text-2xl font-extrabold text-white sm:text-3xl">{t("title")}</h3>
+          <p className="mx-auto mt-3 max-w-2xl text-pretty text-muted">{t("subtitle")}</p>
+        </div>
 
         <p className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2 rounded-2xl border border-brand-cyan/20 bg-brand-cyan/[0.06] px-4 py-3 text-center text-sm text-white/80">
           <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
