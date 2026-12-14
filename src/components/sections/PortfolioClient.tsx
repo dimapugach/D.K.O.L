@@ -17,7 +17,7 @@ import { cn } from "@/lib/cn";
 
 // Real client projects, shown with the clients' permission.
 const clientWork = [
-  { id: "mgflooring", images: ["/portfolio/mg-flooring-win-1.webp", "/portfolio/mg-flooring-win-2.webp"] },
+  { id: "mgflooring", images: ["/portfolio/mg-flooring-win-1.webp"] },
   { id: "penguin", images: ["/portfolio/penguin-heating-cooling.webp"] },
 ] as const;
 
