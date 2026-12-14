@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight, Check, Globe } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { buttonClass } from "@/components/ui/button-styles";
-import { MockFrame } from "@/components/mockups/ConceptSite";
+import Image from "next/image";
 import { HeroVisual } from "./HeroVisual";
 
 export async function Hero() {
@@ -59,8 +59,16 @@ export async function Hero() {
             <div aria-hidden="true" className="ring-glow pointer-events-none absolute start-1/2 top-1/2 -z-10 aspect-square w-[92%] -translate-x-1/2 -translate-y-[56%] rtl:translate-x-1/2" />
             <HeroVisual
               alt={t("visualAlt")}
-              laptop={<MockFrame compact id="realestate" uid="hero-laptop" />}
-              phone={<MockFrame compact id="restaurant" device="mobile" uid="hero-phone" />}
+              laptop={
+                <div className="relative aspect-[1037/601] bg-[#2a6ea8]">
+                  <Image src="/hero/hero-laptop.webp" alt="" fill priority sizes="(min-width: 1024px) 560px, 90vw" className="object-cover" />
+                </div>
+              }
+              phone={
+                <div className="relative aspect-[430/984] bg-[#2a8ad0]">
+                  <Image src="/hero/hero-phone.webp" alt="" fill priority sizes="(min-width: 1024px) 180px, 30vw" className="object-cover object-top" />
+                </div>
+              }
             />
           </div>
           <div className="glass mx-auto mt-8 flex w-fit lg:-mb-6 max-w-full items-center gap-3 rounded-2xl px-4 py-3 text-start sm:mt-10 sm:px-5">
