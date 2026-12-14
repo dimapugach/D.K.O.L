@@ -207,7 +207,8 @@ export async function POST(req: NextRequest) {
     return json({ ok: true, leadId }, 200);
   } catch (err) {
     if (err instanceof MailNotConfiguredError) return json({ ok: false, error: "not_configured" }, 503);
-    console.error("[contact] send failed:", err instanceof Error ? err.message : err);
+    const e = err as { code?: string; responseCode?: number; message?: string };
+    console.error("[contact] send failed:", e?.code ?? "", e?.responseCode ?? "", e?.message ?? err);
     return json({ ok: false, error: "server" }, 502);
   }
 }

@@ -51,7 +51,11 @@ export async function sendMail(mail: Mail): Promise<void> {
       host: env("SMTP_HOST"),
       port,
       secure: env("SMTP_SECURE") ? env("SMTP_SECURE") === "true" : port === 465,
-      auth: { user: env("SMTP_USER"), pass: env("SMTP_PASS") },
+      // Google shows app passwords in groups of four; the spaces are not part of the password.
+      auth: { user: env("SMTP_USER"), pass: env("SMTP_PASS").replace(/\s+/g, "") },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     });
     const info = await transporter.sendMail({
       from: env("CONTACT_FROM_EMAIL") || env("SMTP_USER"),
