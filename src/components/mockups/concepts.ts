@@ -6,7 +6,10 @@ export const conceptIds = ["cafe", "residences", "beauty", "construction", "fash
 export type PortfolioConceptId = (typeof conceptIds)[number];
 
 /** Concepts shown as a ready-made picture (laptop + phone) instead of a live mock. */
-export const conceptImages: Partial<Record<PortfolioConceptId, string>> = { fashion: "/portfolio/shop-concept.webp" };
+export const conceptImages: Partial<Record<PortfolioConceptId, { src: string; w: number; h: number; bg: string }>> = {
+  fashion: { src: "/portfolio/shop-concept.webp", w: 1165, h: 1045, bg: "#f1eff8" },
+  medical: { src: "/portfolio/medical-concept.webp", w: 944, h: 704, bg: "#1f8c96" },
+};
 
 export const conceptFilter: Record<ConceptId, string> = {
   restaurant: "food",

@@ -11,8 +11,8 @@ function Thumb({ id, alt }: { id: PortfolioConceptId; alt: string }) {
   if (img)
     return (
       <div className="p-3 pb-0">
-        <div className="relative aspect-[16/11] overflow-hidden rounded-t-2xl border border-b-0 border-white/10 bg-[#f1eff8]">
-          <Image src={img} alt={alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw" className="object-cover object-center" />
+        <div className="relative aspect-[16/11] overflow-hidden rounded-t-2xl border border-b-0 border-white/10" style={{ background: img.bg }}>
+          <Image src={img.src} alt={alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw" className="object-cover object-center" />
         </div>
       </div>
     );

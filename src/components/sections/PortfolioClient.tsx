@@ -115,7 +115,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId,
                     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-cyan">
                       {t(`items.${id}.category`)}
                     </p>
-                    <h3 className={id === "cafe" || id === "residences" || id === "beauty" || id === "construction" || id === "fashion" ? "sr-only" : "mt-2 text-xl font-bold text-white"}>
+                    <h3 className={id === "cafe" || id === "residences" || id === "beauty" || id === "construction" || id === "fashion" || id === "medical" ? "sr-only" : "mt-2 text-xl font-bold text-white"}>
                       <bdi>{t(`items.${id}.name`)}</bdi>
                     </h3>
                     <span className="mt-3 inline-flex rounded-full border border-white/10 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-white/60">
@@ -148,8 +148,8 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId,
           <div className="grid gap-0 lg:grid-cols-[1fr_20rem]">
             <div className="order-2 bg-[radial-gradient(circle_at_30%_20%,rgba(37,99,255,0.18),transparent_60%)] p-4 sm:p-8 lg:order-1">
               {conceptImages[openId] ? (
-                <div className="relative aspect-[1165/1045] overflow-hidden rounded-2xl border border-white/10 bg-[#f1eff8] shadow-2xl">
-                  <Image src={conceptImages[openId]!} alt={t(`items.${openId}.alt`)} fill sizes="(min-width: 1024px) 50rem, 95vw" className="object-contain" />
+                <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl" style={{ aspectRatio: `${conceptImages[openId]!.w} / ${conceptImages[openId]!.h}`, background: conceptImages[openId]!.bg }}>
+                  <Image src={conceptImages[openId]!.src} alt={t(`items.${openId}.alt`)} fill sizes="(min-width: 1024px) 50rem, 95vw" className="object-contain" />
                 </div>
               ) : device === "desktop" ? (
                 <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
@@ -176,7 +176,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId,
                 {t("badge")}
               </span>
               <p className="mt-4 text-sm text-muted">{t(`items.${openId}.category`)}</p>
-              <h3 id="concept-dialog-title" className={openId === "cafe" || openId === "residences" || openId === "beauty" || openId === "construction" || openId === "fashion" ? "sr-only" : "mt-1 text-2xl font-extrabold"}>
+              <h3 id="concept-dialog-title" className={openId === "cafe" || openId === "residences" || openId === "beauty" || openId === "construction" || openId === "fashion" || openId === "medical" ? "sr-only" : "mt-1 text-2xl font-extrabold"}>
                 <bdi>{t(`items.${openId}.name`)}</bdi>
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{t(`items.${openId}.description`)}</p>
