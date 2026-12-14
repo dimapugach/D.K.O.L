@@ -278,16 +278,16 @@
         "alt": "Design concept of a construction project-management software website in blue and violet, with the app shown on a laptop and a phone"
       },
       "fashion": {
-        "category": "Online Fashion Store",
+        "category": "Online Store",
         "name": "Atelier Nova",
-        "description": "A stylish online fashion store with collections, product filters, a cart and a fast checkout.",
+        "description": "A modern, fully responsive online store: a bold hero, shop-by-category, best sellers with add-to-cart, and secure checkout, shipping and returns highlights.",
         "features": [
-          "Collections and filters",
-          "Product pages",
-          "Shopping cart",
-          "Checkout with online payment"
+          "Product categories and search",
+          "Product cards with add to cart",
+          "Cart and secure checkout",
+          "Mobile-first design"
         ],
-        "alt": "Design concept of an online fashion store with product grid"
+        "alt": "Online store design in violet shown on a laptop and a phone: hero with a shopper, product categories and an add-to-cart screen"
       },
       "medical": {
         "category": "Medical Clinic",

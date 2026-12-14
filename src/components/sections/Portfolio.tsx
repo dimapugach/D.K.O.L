@@ -1,11 +1,21 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { MockFrame } from "@/components/mockups/ConceptSite";
-import { conceptIds, type PortfolioConceptId } from "@/components/mockups/concepts";
+import { conceptIds, conceptImages, type PortfolioConceptId } from "@/components/mockups/concepts";
 import { PortfolioClient } from "./PortfolioClient";
 
 /** Server-rendered thumbnail (browser frame + phone) so the heavy mock markup is not hydrated as client code. */
 function Thumb({ id, alt }: { id: PortfolioConceptId; alt: string }) {
+  const img = conceptImages[id];
+  if (img)
+    return (
+      <div className="p-3 pb-0">
+        <div className="relative aspect-[16/11] overflow-hidden rounded-t-2xl border border-b-0 border-white/10 bg-[#f1eff8]">
+          <Image src={img} alt={alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw" className="object-cover object-center" />
+        </div>
+      </div>
+    );
   return (
     <div className="relative p-3 pb-0">
       <div className="overflow-hidden rounded-t-2xl border border-b-0 border-white/10">

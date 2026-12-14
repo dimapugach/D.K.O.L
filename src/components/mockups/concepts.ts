@@ -5,6 +5,9 @@ export type ConceptId = (typeof allConceptIds)[number];
 export const conceptIds = ["cafe", "residences", "beauty", "construction", "fashion", "medical"] as const satisfies readonly ConceptId[];
 export type PortfolioConceptId = (typeof conceptIds)[number];
 
+/** Concepts shown as a ready-made picture (laptop + phone) instead of a live mock. */
+export const conceptImages: Partial<Record<PortfolioConceptId, string>> = { fashion: "/portfolio/shop-concept.webp" };
+
 export const conceptFilter: Record<ConceptId, string> = {
   restaurant: "food",
   cafe: "food",

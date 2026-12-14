@@ -278,16 +278,16 @@
         "alt": "Concept de site pour un logiciel de gestion de chantier en bleu et violet, avec l’application sur un ordinateur portable et un téléphone"
       },
       "fashion": {
-        "category": "Boutique de mode en ligne",
+        "category": "Boutique en ligne",
         "name": "Atelier Nova",
-        "description": "Une boutique de mode en ligne stylée avec collections, filtres, panier et paiement rapide.",
+        "description": "Une boutique en ligne moderne et entièrement adaptative : grande bannière, achats par catégorie, meilleures ventes avec ajout au panier, paiement sécurisé, livraison et retours.",
         "features": [
-          "Collections et filtres",
-          "Pages produits",
-          "Panier",
-          "Paiement en ligne"
+          "Catégories et recherche de produits",
+          "Fiches produits avec ajout au panier",
+          "Panier et paiement sécurisé",
+          "Conception mobile d’abord"
         ],
-        "alt": "Concept de design d’une boutique de mode en ligne avec grille de produits"
+        "alt": "Design de boutique en ligne violette sur ordinateur portable et téléphone : bannière avec une cliente, catégories de produits et écran d’ajout au panier"
       },
       "medical": {
         "category": "Clinique médicale",
