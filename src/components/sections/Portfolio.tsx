@@ -12,7 +12,7 @@ function Thumb({ id, alt }: { id: PortfolioConceptId; alt: string }) {
     return (
       <div className="p-3 pb-0">
         <div className="relative aspect-[16/11] overflow-hidden rounded-t-2xl border border-b-0 border-white/10" style={{ background: img.bg }}>
-          <Image src={img.src} alt={alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw" className={img.mobile ? "object-cover object-left-top" : "object-cover object-center"} />
+          <Image src={img.src} alt={alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw" className={img.mobile ? "object-cover object-top" : "object-cover object-center"} />
           {img.mobile && (
             <div aria-hidden="true" className="absolute bottom-[-18%] end-[4%] w-[24%] rounded-[0.9rem] border border-white/20 bg-[#0b0e17] p-[3px] shadow-2xl">
               <div className="relative aspect-[460/996] overflow-hidden rounded-[0.7rem]">

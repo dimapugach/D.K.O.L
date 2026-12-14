@@ -7,10 +7,10 @@ export type PortfolioConceptId = (typeof conceptIds)[number];
 
 /** Concepts shown as a ready-made picture (laptop + phone) instead of a live mock. */
 export const conceptImages: Partial<Record<PortfolioConceptId, { src: string; w: number; h: number; bg: string; mobile?: string }>> = {
-  cafe: { src: "/portfolio/cafe-concept.webp", w: 714, h: 546, bg: "#0c0b0a" },
+  cafe: { src: "/portfolio/cafe-concept.webp", w: 714, h: 546, bg: "#0c0b0a", mobile: "/portfolio/cafe-mobile.webp" },
   residences: { src: "/portfolio/residences-concept.webp", w: 920, h: 690, bg: "#1d1d1d", mobile: "/portfolio/residences-mobile.webp" },
   fashion: { src: "/portfolio/shop-concept.webp", w: 1165, h: 1045, bg: "#f1eff8" },
-  medical: { src: "/portfolio/medical-concept.webp", w: 944, h: 704, bg: "#1f8c96" },
+  medical: { src: "/portfolio/medical-concept.webp", w: 944, h: 704, bg: "#1f8c96", mobile: "/portfolio/medical-mobile.webp" },
 };
 
 export const conceptFilter: Record<ConceptId, string> = {
