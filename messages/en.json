@@ -244,14 +244,14 @@
       "residences": {
         "category": "Real Estate",
         "name": "Residences",
-        "description": "An editorial real-estate website: full-screen architectural photography, a project gallery, residence pages and a viewing request form.",
+        "description": "A dark, premium real-estate website: a hero with a 3D modern home, an “about” statement, a featured listings grid with prices and an agents section.",
         "features": [
-          "Full-screen hero with large typography",
-          "Project gallery",
-          "Desktop and mobile versions",
-          "Viewing request form"
+          "Hero with a 3D home render",
+          "Featured listings with prices",
+          "Agents section",
+          "Desktop and mobile versions"
         ],
-        "alt": "Design concept of a premium real estate website with large colour images of buildings"
+        "alt": "Dark real-estate website design: headline “Discover your ideal living space”, a 3D render of a modern home and an orange call-to-action button, with a matching mobile version"
       },
       "beauty": {
         "category": "Beauty Salon",

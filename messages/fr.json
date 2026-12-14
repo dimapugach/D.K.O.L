@@ -244,14 +244,14 @@
       "residences": {
         "category": "Immobilier",
         "name": "Residences",
-        "description": "Un site immobilier éditorial : photos d'architecture plein écran, galerie de projets, pages de résidences et formulaire de demande de visite.",
+        "description": "Un site immobilier sombre et haut de gamme : accueil avec une maison moderne en 3D, présentation de l’agence, grille de biens à la une avec prix et section agents.",
         "features": [
-          "Bannière plein écran avec grande typographie",
-          "Galerie de projets",
-          "Versions ordinateur et mobile",
-          "Formulaire de demande de visite"
+          "Accueil avec maison en 3D",
+          "Biens à la une avec prix",
+          "Section agents",
+          "Versions ordinateur et mobile"
         ],
-        "alt": "Concept de site immobilier haut de gamme avec de grandes images d'immeubles en couleur"
+        "alt": "Design sombre d’un site immobilier : titre « Discover your ideal living space », rendu 3D d’une maison moderne et bouton orange, avec sa version mobile"
       },
       "beauty": {
         "category": "Salon de beauté",

@@ -33,7 +33,7 @@ export function FloatingActions() {
           window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
           document.querySelector<HTMLElement>("a[href='#main']")?.focus({ preventScroll: true });
         }}
-        className={cn(fab, "bg-[#c92a2a] hover:bg-[#b02525] [html[data-kb-open]_&]:invisible", showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0")}
+        className={cn(fab, "bg-gradient-to-br from-brand-blue via-brand-violet-deep to-brand-violet hover:brightness-110 [html[data-kb-open]_&]:invisible", showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0")}
       >
         <ArrowUp aria-hidden="true" className="h-6 w-6" />
       </button>

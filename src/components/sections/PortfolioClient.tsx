@@ -147,7 +147,13 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId,
         {openId && (
           <div className="grid gap-0 lg:grid-cols-[1fr_20rem]">
             <div className="order-2 bg-[radial-gradient(circle_at_30%_20%,rgba(37,99,255,0.18),transparent_60%)] p-4 sm:p-8 lg:order-1">
-              {conceptImages[openId] ? (
+              {conceptImages[openId]?.mobile && device === "mobile" ? (
+                <div className="mx-auto w-[min(100%,300px)] rounded-[2.4rem] border border-white/15 bg-[#0b0e17] p-2.5 shadow-2xl">
+                  <div className="relative aspect-[460/996] overflow-hidden rounded-[1.9rem]">
+                    <Image src={conceptImages[openId]!.mobile!} alt={t(`items.${openId}.alt`)} fill sizes="300px" className="object-cover object-top" />
+                  </div>
+                </div>
+              ) : conceptImages[openId] ? (
                 <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl" style={{ aspectRatio: `${conceptImages[openId]!.w} / ${conceptImages[openId]!.h}`, background: conceptImages[openId]!.bg }}>
                   <Image src={conceptImages[openId]!.src} alt={t(`items.${openId}.alt`)} fill sizes="(min-width: 1024px) 50rem, 95vw" className="object-contain" />
                 </div>
@@ -181,7 +187,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId,
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{t(`items.${openId}.description`)}</p>
 
-              <div role="group" aria-label={t("deviceToggle")} hidden={!!conceptImages[openId]} className="mt-6 inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1">
+              <div role="group" aria-label={t("deviceToggle")} hidden={!!conceptImages[openId] && !conceptImages[openId]?.mobile} className="mt-6 inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1">
                 {(["desktop", "mobile"] as const).map((d) => (
                   <button
                     key={d}
