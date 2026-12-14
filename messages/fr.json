@@ -294,21 +294,24 @@
       "title": "Des sites Web conçus pour de vraies entreprises",
       "subtitle": "Projets récents conçus et développés par D.K.O.L pour des clients de Winnipeg, au Manitoba.",
       "clientProject": "Projet client",
-      "visit": "Voir le site",
       "items": {
         "mgflooring": {
           "name": "MG Flooring Win",
           "category": "Pose de revêtements de sol",
           "location": "Winnipeg, Manitoba",
-          "alt": "Page d’accueil du site MG Flooring Win : un salon avec plancher de bois et le titre Beautiful Floors. Exceptional Craftsmanship."
+          "alt1": "Page d’accueil du site MG Flooring Win : un salon avec plancher de bois et le titre Beautiful Floors. Exceptional Craftsmanship.",
+          "alt2": "Page d’accueil du site MG Flooring Win : une cuisine et un salon avec plancher de bois et le titre Beautiful Floors. Exceptional Craftsmanship."
         },
         "penguin": {
           "name": "Penguin Heating & Cooling",
           "category": "Chauffage, climatisation et CVC",
           "location": "Winnipeg, Manitoba",
-          "alt": "Page d’accueil du site Penguin Heating & Cooling : le titre Your comfort. Our priority. avec des cartes de services de chauffage et de climatisation."
+          "alt1": "Page d’accueil du site Penguin Heating & Cooling : le titre Your comfort. Our priority. avec des cartes de services de chauffage et de climatisation."
         }
-      }
+      },
+      "prev": "Écran précédent",
+      "next": "Écran suivant",
+      "slide": "Écran {n} sur {total}"
     }
   },
   "process": {

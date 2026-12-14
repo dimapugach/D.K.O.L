@@ -294,21 +294,24 @@
       "title": "Сайты, которые мы сделали для реальных компаний",
       "subtitle": "Недавние проекты, которые D.K.O.L спроектировала и разработала для клиентов из Виннипега, Манитоба.",
       "clientProject": "Проект клиента",
-      "visit": "Открыть сайт",
       "items": {
         "mgflooring": {
           "name": "MG Flooring Win",
           "category": "Укладка напольных покрытий",
           "location": "Виннипег, Манитоба",
-          "alt": "Главная страница сайта MG Flooring Win: гостиная с деревянным полом и заголовок Beautiful Floors. Exceptional Craftsmanship."
+          "alt1": "Главная страница сайта MG Flooring Win: гостиная с деревянным полом и заголовок Beautiful Floors. Exceptional Craftsmanship.",
+          "alt2": "Главная страница сайта MG Flooring Win: кухня и гостиная с деревянным полом и заголовок Beautiful Floors. Exceptional Craftsmanship."
         },
         "penguin": {
           "name": "Penguin Heating & Cooling",
           "category": "Отопление, кондиционирование и HVAC",
           "location": "Виннипег, Манитоба",
-          "alt": "Главная страница сайта Penguin Heating & Cooling: заголовок Your comfort. Our priority. и карточки услуг отопления и охлаждения."
+          "alt1": "Главная страница сайта Penguin Heating & Cooling: заголовок Your comfort. Our priority. и карточки услуг отопления и охлаждения."
         }
-      }
+      },
+      "prev": "Предыдущий экран",
+      "next": "Следующий экран",
+      "slide": "Экран {n} из {total}"
     }
   },
   "process": {

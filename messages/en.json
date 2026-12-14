@@ -294,21 +294,24 @@
       "title": "Websites We Built for Real Businesses",
       "subtitle": "Recent projects designed and developed by D.K.O.L for clients in Winnipeg, Manitoba.",
       "clientProject": "Client project",
-      "visit": "Visit website",
       "items": {
         "mgflooring": {
           "name": "MG Flooring Win",
           "category": "Flooring installation",
           "location": "Winnipeg, Manitoba",
-          "alt": "Home page of the MG Flooring Win website: a living room with wood flooring and the headline Beautiful Floors. Exceptional Craftsmanship."
+          "alt1": "Home page of the MG Flooring Win website: a living room with wood flooring and the headline Beautiful Floors. Exceptional Craftsmanship.",
+          "alt2": "Home page of the MG Flooring Win website: a kitchen and living room with wood flooring and the headline Beautiful Floors. Exceptional Craftsmanship."
         },
         "penguin": {
           "name": "Penguin Heating & Cooling",
           "category": "Heating, cooling & HVAC",
           "location": "Winnipeg, Manitoba",
-          "alt": "Home page of the Penguin Heating & Cooling website: the headline Your comfort. Our priority. with heating and cooling service cards."
+          "alt1": "Home page of the Penguin Heating & Cooling website: the headline Your comfort. Our priority. with heating and cooling service cards."
         }
-      }
+      },
+      "prev": "Previous screen",
+      "next": "Next screen",
+      "slide": "Screen {n} of {total}"
     }
   },
   "process": {

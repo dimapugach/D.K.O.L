@@ -3,8 +3,8 @@
 import { track } from "@/lib/analytics";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, ExternalLink, Info, MapPin, Monitor, Smartphone } from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight, Check, Info, MapPin, Monitor, Smartphone } from "lucide-react";
+import { ProjectSlider } from "./ProjectSlider";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -17,8 +17,8 @@ import { cn } from "@/lib/cn";
 
 // Real client projects, shown with the clients' permission.
 const clientWork = [
-  { id: "mgflooring", image: "/portfolio/mg-flooring-win.webp", url: "https://www.mfgfwin.ca" },
-  { id: "penguin", image: "/portfolio/penguin-heating-cooling.webp", url: null },
+  { id: "mgflooring", images: ["/portfolio/mg-flooring-win-1.webp", "/portfolio/mg-flooring-win-2.webp"] },
+  { id: "penguin", images: ["/portfolio/penguin-heating-cooling.webp"] },
 ] as const;
 
 const filters = ["all", "food", "realestate", "beauty", "construction", "fashion", "medical"] as const;
@@ -37,19 +37,19 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="portfolio-title" eyebrow={t("eyebrow")} title={t("work.title")} subtitle={t("work.subtitle")} />
 
-        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+        <ul className="mt-12 grid gap-8">
           {clientWork.map((w) => (
             <li key={w.id}>
-              <article className="group relative h-full overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_60px_-30px_rgba(37,99,255,0.55)]">
-                <div className="relative aspect-[2/1] overflow-hidden bg-ink-950">
-                  <Image
-                    src={w.image}
-                    alt={t(`work.items.${w.id}.alt`)}
-                    fill
-                    sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
+              <article className="group relative h-full overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80 transition-[transform,border-color,box-shadow] duration-300 hover:border-white/20">
+                <ProjectSlider
+                  slides={w.images.map((src, i) => ({ src, alt: t(`work.items.${w.id}.alt${i + 1}`) }))}
+                  labels={{
+                    region: t(`work.items.${w.id}.name`),
+                    prev: t("work.prev"),
+                    next: t("work.next"),
+                    slide: (n) => t("work.slide", { n, total: w.images.length }),
+                  }}
+                />
                 <div className="border-t border-white/[0.06] bg-ink-800 p-6">
                   <p className="text-xs font-bold uppercase tracking-widest text-brand-cyan">{t(`work.items.${w.id}.category`)}</p>
                   <h3 className="mt-2 text-xl font-bold text-white">
@@ -63,19 +63,6 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
                     <span className="inline-flex rounded-full bg-brand-blue/15 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-white/80">
                       {t("work.clientProject")}
                     </span>
-                    {w.url && (
-                      <a
-                        href={w.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => track("view_portfolio", { service_type: w.id, page_type: "home" })}
-                        className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/[0.1]"
-                      >
-                        {t("work.visit")}
-                        <span className="sr-only">: {t(`work.items.${w.id}.name`)}</span>
-                        <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                      </a>
-                    )}
                   </div>
                 </div>
               </article>

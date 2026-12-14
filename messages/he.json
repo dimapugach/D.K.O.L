@@ -294,21 +294,24 @@
       "title": "אתרים שבנינו לעסקים אמיתיים",
       "subtitle": "פרויקטים אחרונים ש‑D.K.O.L עיצבה ופיתחה עבור לקוחות בוויניפג, מניטובה.",
       "clientProject": "פרויקט לקוח",
-      "visit": "לאתר",
       "items": {
         "mgflooring": {
           "name": "MG Flooring Win",
           "category": "התקנת ריצוף וחיפוי רצפות",
           "location": "ויניפג, מניטובה",
-          "alt": "דף הבית של אתר MG Flooring Win: סלון עם רצפת עץ והכותרת Beautiful Floors. Exceptional Craftsmanship."
+          "alt1": "דף הבית של אתר MG Flooring Win: סלון עם רצפת עץ והכותרת Beautiful Floors. Exceptional Craftsmanship.",
+          "alt2": "דף הבית של אתר MG Flooring Win: מטבח וסלון עם רצפת עץ והכותרת Beautiful Floors. Exceptional Craftsmanship."
         },
         "penguin": {
           "name": "Penguin Heating & Cooling",
           "category": "חימום, קירור ומיזוג",
           "location": "ויניפג, מניטובה",
-          "alt": "דף הבית של אתר Penguin Heating & Cooling: הכותרת Your comfort. Our priority. וכרטיסי שירותי חימום וקירור."
+          "alt1": "דף הבית של אתר Penguin Heating & Cooling: הכותרת Your comfort. Our priority. וכרטיסי שירותי חימום וקירור."
         }
-      }
+      },
+      "prev": "המסך הקודם",
+      "next": "המסך הבא",
+      "slide": "מסך {n} מתוך {total}"
     }
   },
   "process": {
