@@ -217,17 +217,17 @@
       "medical": "Santé"
     },
     "items": {
-      "restaurant": {
-        "category": "Restaurant et café",
-        "name": "Olive & Ember",
-        "description": "Un site chaleureux et appétissant pour un restaurant, avec menu en ligne, réservation de table et galerie qui donne faim.",
+      "cafe": {
+        "category": "Café et restaurant",
+        "name": "Clay & Crema",
+        "description": "Un site ludique pour un café au menu tactile en 3D : chaque plat est présenté comme un modèle en argile fait main, pour que les clients voient exactement ce qu’ils commandent.",
         "features": [
-          "Menu interactif",
+          "Menu en 3D style argile",
+          "Bouton de commande en ligne",
           "Formulaire de réservation",
-          "Galerie de photos",
-          "Heures d’ouverture et carte"
+          "Bloc « comment c’est fait »"
         ],
-        "alt": "Concept de design d’un site de restaurant aux couleurs chaudes et sombres avec une illustration de plat"
+        "alt": "Concept de site pour un café : un menu en papier beige et des modèles 3D en argile de café, de burgers et de pizza"
       },
       "realestate": {
         "category": "Immobilier",

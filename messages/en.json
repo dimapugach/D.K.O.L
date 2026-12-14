@@ -217,17 +217,17 @@
       "medical": "Medical"
     },
     "items": {
-      "restaurant": {
-        "category": "Restaurant & Cafe",
-        "name": "Olive & Ember",
-        "description": "A warm, appetising website for a restaurant with an online menu, table booking and a gallery that makes visitors hungry.",
+      "cafe": {
+        "category": "Café & Restaurant",
+        "name": "Clay & Crema",
+        "description": "A playful website for a café with a 3D tactile menu: every dish is shown as a hand-made clay model, so guests see exactly what they are ordering.",
         "features": [
-          "Interactive menu",
-          "Table reservation form",
-          "Photo gallery",
-          "Opening hours and map block"
+          "3D clay-style menu",
+          "Online ordering button",
+          "Table booking form",
+          "How-it's-made story block"
         ],
-        "alt": "Design concept of a restaurant website with dark warm colours and a dish illustration"
+        "alt": "Design concept of a café website with a beige paper menu book and 3D clay models of coffee, burgers and pizza"
       },
       "realestate": {
         "category": "Real Estate",

@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { MockFrame } from "@/components/mockups/ConceptSite";
-import { conceptIds, type ConceptId } from "@/components/mockups/concepts";
+import { conceptIds, type PortfolioConceptId } from "@/components/mockups/concepts";
 import { PortfolioClient } from "./PortfolioClient";
 
 /** Server-rendered thumbnail (browser frame + phone) so the heavy mock markup is not hydrated as client code. */
-function Thumb({ id, alt }: { id: ConceptId; alt: string }) {
+function Thumb({ id, alt }: { id: PortfolioConceptId; alt: string }) {
   return (
     <div className="relative p-3 pb-0">
       <div className="overflow-hidden rounded-t-2xl border border-b-0 border-white/10">
@@ -30,6 +30,6 @@ function Thumb({ id, alt }: { id: ConceptId; alt: string }) {
 
 export async function Portfolio() {
   const t = await getTranslations("portfolio");
-  const thumbs = Object.fromEntries(conceptIds.map((id) => [id, <Thumb key={id} id={id} alt={t(`items.${id}.alt`)} />])) as Record<ConceptId, ReactNode>;
+  const thumbs = Object.fromEntries(conceptIds.map((id) => [id, <Thumb key={id} id={id} alt={t(`items.${id}.alt`)} />])) as Record<PortfolioConceptId, ReactNode>;
   return <PortfolioClient thumbs={thumbs} />;
 }

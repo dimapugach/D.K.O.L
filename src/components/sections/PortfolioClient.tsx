@@ -11,7 +11,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Dialog } from "@/components/ui/Dialog";
 import { buttonClass } from "@/components/ui/button-styles";
 import { MockFrame } from "@/components/mockups/ConceptSite";
-import { conceptFilter, conceptIds, conceptServiceType, type ConceptId } from "@/components/mockups/concepts";
+import { conceptFilter, conceptIds, conceptServiceType, type PortfolioConceptId } from "@/components/mockups/concepts";
 import { orderService } from "@/lib/events";
 import { cn } from "@/lib/cn";
 
@@ -26,11 +26,11 @@ const workSlides = clientWork.flatMap((w) => w.images.map((src, i) => ({ id: w.i
 
 const filters = ["all", "food", "realestate", "beauty", "construction", "fashion", "medical"] as const;
 
-export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNode> }) {
+export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId, ReactNode> }) {
   const t = useTranslations("portfolio");
   const tc = useTranslations("common");
   const [filter, setFilter] = useState<(typeof filters)[number]>("all");
-  const [openId, setOpenId] = useState<ConceptId | null>(null);
+  const [openId, setOpenId] = useState<PortfolioConceptId | null>(null);
   const [workIdx, setWorkIdx] = useState(0);
   const work = workSlides[workIdx].id;
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
@@ -114,7 +114,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
                     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-cyan">
                       {t(`items.${id}.category`)}
                     </p>
-                    <h3 className="mt-2 text-xl font-bold text-white">
+                    <h3 className={id === "cafe" ? "sr-only" : "mt-2 text-xl font-bold text-white"}>
                       <bdi>{t(`items.${id}.name`)}</bdi>
                     </h3>
                     <span className="mt-3 inline-flex rounded-full border border-white/10 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-white/60">
@@ -171,7 +171,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
                 {t("badge")}
               </span>
               <p className="mt-4 text-sm text-muted">{t(`items.${openId}.category`)}</p>
-              <h3 id="concept-dialog-title" className="mt-1 text-2xl font-extrabold">
+              <h3 id="concept-dialog-title" className={openId === "cafe" ? "sr-only" : "mt-1 text-2xl font-extrabold"}>
                 <bdi>{t(`items.${openId}.name`)}</bdi>
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{t(`items.${openId}.description`)}</p>

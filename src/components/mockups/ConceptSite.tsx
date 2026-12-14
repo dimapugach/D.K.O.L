@@ -41,6 +41,23 @@ const copy: Record<ConceptId, Copy> = {
     ],
     galleryTitle: "An evening at Olive & Ember",
   },
+  cafe: {
+    brand: "Clay & Crema",
+    nav: ["Menu", "How it works", "Visit", "Contact"],
+    cta: "Order now",
+    kicker: "3D tactile menu café",
+    title: "Food that pops off the menu.",
+    text: "Every dish on our menu is a hand-made 3D clay model. See it, touch it, crave it.",
+    primary: "See the menu",
+    secondary: "Book a table",
+    cardsTitle: "Touch the menu",
+    cards: [
+      { title: "Cappuccino", text: "Smooth, creamy & balanced · $4.50" },
+      { title: "Cheese burger", text: "Juicy patty, melted cheddar · $11" },
+      { title: "Margherita", text: "Basil, tomato & mozzarella · $13" },
+    ],
+    galleryTitle: "Handcrafted, painted, sealed",
+  },
   realestate: {
     brand: "Haven Estates",
     nav: ["Buy", "Rent", "Sell", "Agents"],
@@ -130,6 +147,126 @@ const copy: Record<ConceptId, Copy> = {
 
 /* ---------- illustrations (SVG, theme-aware) ---------- */
 
+/* Clay-style 3D food models for the "cafe" concept (gradients ids are prefixed per instance). */
+function ClayDefs({ u }: { u: string }) {
+  return (
+    <defs>
+      <radialGradient id={`${u}-cup`} cx="35%" cy="30%" r="80%">
+        <stop offset="0" stopColor="#ffffff" />
+        <stop offset="0.6" stopColor="#efe8dc" />
+        <stop offset="1" stopColor="#c9bca8" />
+      </radialGradient>
+      <radialGradient id={`${u}-coffee`} cx="40%" cy="35%" r="70%">
+        <stop offset="0" stopColor="#c7894f" />
+        <stop offset="0.55" stopColor="#7a4523" />
+        <stop offset="1" stopColor="#4a2612" />
+      </radialGradient>
+      <radialGradient id={`${u}-bun`} cx="38%" cy="25%" r="85%">
+        <stop offset="0" stopColor="#f6c77d" />
+        <stop offset="0.55" stopColor="#d98d38" />
+        <stop offset="1" stopColor="#9c5a1e" />
+      </radialGradient>
+      <linearGradient id={`${u}-patty`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#8a4a2a" />
+        <stop offset="1" stopColor="#4a2414" />
+      </linearGradient>
+      <linearGradient id={`${u}-crust`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#f0b866" />
+        <stop offset="1" stopColor="#b8702c" />
+      </linearGradient>
+      <radialGradient id={`${u}-pep`} cx="35%" cy="30%" r="75%">
+        <stop offset="0" stopColor="#f06a4f" />
+        <stop offset="1" stopColor="#a5241a" />
+      </radialGradient>
+      <linearGradient id={`${u}-page`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#efe3cb" />
+        <stop offset="0.9" stopColor="#e9dbbf" />
+        <stop offset="1" stopColor="#d5c4a2" />
+      </linearGradient>
+      <linearGradient id={`${u}-page2`} x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stopColor="#efe3cb" />
+        <stop offset="0.9" stopColor="#e9dbbf" />
+        <stop offset="1" stopColor="#d5c4a2" />
+      </linearGradient>
+    </defs>
+  );
+}
+
+function ClayCup({ x, y, s = 1, u }: { x: number; y: number; s?: number; u: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx="0" cy="20" rx="30" ry="8" fill="#000" opacity="0.18" />
+      <ellipse cx="0" cy="14" rx="30" ry="9" fill={`url(#${u}-cup)`} />
+      <ellipse cx="0" cy="12" rx="20" ry="5" fill="#d9cdb9" />
+      <circle cx="21" cy="-1" r="7" fill="none" stroke="#e8dfd1" strokeWidth="4" />
+      <path d="M-19 -12 Q-19 14 0 14 Q19 14 19 -12 Z" fill={`url(#${u}-cup)`} />
+      <ellipse cx="0" cy="-12" rx="19" ry="6" fill="#f4eee4" />
+      <ellipse cx="0" cy="-11.5" rx="16" ry="4.6" fill={`url(#${u}-coffee)`} />
+      <path d="M-5 -12 q5 -3 10 0 q-5 2 -10 0z" fill="#f3dcc0" opacity="0.9" />
+      <ellipse cx="-9" cy="-2" rx="3" ry="7" fill="#fff" opacity="0.55" />
+    </g>
+  );
+}
+
+function ClayBurger({ x, y, s = 1, u }: { x: number; y: number; s?: number; u: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx="0" cy="24" rx="30" ry="6" fill="#000" opacity="0.2" />
+      <rect x="-26" y="8" width="52" height="13" rx="6.5" fill={`url(#${u}-bun)`} />
+      <rect x="-28" y="1" width="56" height="10" rx="5" fill={`url(#${u}-patty)`} />
+      <path d="M-24 1 L24 1 L14 9 L6 3 L-4 10 L-12 3 Z" fill="#f7c234" />
+      <path d="M-29 -2 q5 5 10 0 q5 5 10 0 q5 5 10 0 q5 5 10 0 q5 5 10 0 q5 5 10 0 v4 h-60z" fill="#5fae3a" />
+      <rect x="-22" y="-6" width="44" height="5" rx="2.5" fill="#d8432e" />
+      <path d="M-27 -5 Q-27 -30 0 -30 Q27 -30 27 -5 Z" fill={`url(#${u}-bun)`} />
+      <g fill="#fff4d6">
+        <ellipse cx="-10" cy="-20" rx="2" ry="1.2" />
+        <ellipse cx="3" cy="-24" rx="2" ry="1.2" />
+        <ellipse cx="12" cy="-16" rx="2" ry="1.2" />
+        <ellipse cx="-2" cy="-14" rx="2" ry="1.2" />
+      </g>
+      <ellipse cx="-12" cy="-22" rx="6" ry="3" fill="#fff" opacity="0.35" />
+    </g>
+  );
+}
+
+function ClayPizza({ x, y, s = 1, r = 0, u }: { x: number; y: number; s?: number; r?: number; u: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+      <path d="M-30 -10 L30 -10 L2 26 Z" fill="#000" opacity="0.15" transform="translate(2 4)" />
+      <path d="M-30 -12 Q0 -22 30 -12 L2 24 Z" fill="#f3c560" />
+      <path d="M-26 -11 Q0 -19 26 -11 L2 19 Z" fill="#f8d77d" />
+      <path d="M-31 -12 Q0 -24 31 -12 Q0 -16 -31 -12Z" fill={`url(#${u}-crust)`} stroke="#b8702c" strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="-10" cy="-7" r="5" fill={`url(#${u}-pep)`} />
+      <circle cx="9" cy="-6" r="5" fill={`url(#${u}-pep)`} />
+      <circle cx="1" cy="6" r="4.5" fill={`url(#${u}-pep)`} />
+      <circle cx="-3" cy="-2" r="1.8" fill="#4f9a3a" />
+      <circle cx="14" cy="-12" r="1.8" fill="#4f9a3a" />
+      <circle cx="6" cy="14" r="1.6" fill="#4f9a3a" />
+    </g>
+  );
+}
+
+function Ribbon({ x, y, w, label, color }: { x: number; y: number; w: number; label: string; color: string }) {
+  return (
+    <g>
+      <path d={`M${x - 6} ${y} h${w + 12} l-5 6 5 6 h-${w + 12} l5 -6z`} fill={color} opacity="0.9" />
+      <text x={x + w / 2} y={y + 9} textAnchor="middle" fontSize="8" fontWeight="800" letterSpacing="1.5" fill="#2e2119">{label}</text>
+    </g>
+  );
+}
+
+function MenuLine({ x, y, name, price }: { x: number; y: number; name: string; price: string }) {
+  return (
+    <g fill="#3a2a1e">
+      <text x={x} y={y} fontSize="9" fontWeight="800">{name}</text>
+      <text x={x + 94} y={y} fontSize="9" fontWeight="800" textAnchor="end">{price}</text>
+      <rect x={x} y={y + 5} width="56" height="2" rx="1" fill="#3a2a1e" opacity="0.25" />
+      <rect x={x} y={y + 10} width="40" height="2" rx="1" fill="#3a2a1e" opacity="0.18" />
+    </g>
+  );
+}
+
+
 function HeroArt({ id, u }: { id: ConceptId; u: string }) {
   const common = { className: "h-full w-full", preserveAspectRatio: "xMidYMid slice", "aria-hidden": true as const };
   switch (id) {
@@ -161,6 +298,34 @@ function HeroArt({ id, u }: { id: ConceptId; u: string }) {
           <circle cx="170" cy="132" r="4" fill="#f3d27a" />
           <path d="M320 40c10 20-8 30 2 52" stroke="#f6ede3" strokeOpacity="0.25" strokeWidth="4" fill="none" strokeLinecap="round" />
           <path d="M80 50c10 20-8 30 2 52" stroke="#f6ede3" strokeOpacity="0.18" strokeWidth="4" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+    case "cafe":
+      return (
+        <svg viewBox="0 0 400 320" {...common}>
+          <ClayDefs u={u} />
+          <rect width="400" height="320" fill="#efe5d3" />
+          <rect x="18" y="26" width="364" height="276" rx="16" fill="#000" opacity="0.18" transform="translate(4 8)" />
+          <rect x="18" y="26" width="364" height="276" rx="16" fill="#4a3326" />
+          <rect x="30" y="36" width="168" height="256" rx="6" fill={`url(#${u}-page)`} />
+          <rect x="202" y="36" width="168" height="256" rx="6" fill={`url(#${u}-page2)`} />
+          <rect x="196" y="36" width="8" height="256" fill="#3a271c" opacity="0.35" />
+          <Ribbon x={88} y={48} w={52} label="COFFEE" color="#f2c46b" />
+          <ClayCup x={66} y={96} u={u} />
+          <MenuLine x={98} y={92} name="Espresso" price="$3" />
+          <ClayCup x={66} y={156} u={u} />
+          <MenuLine x={98} y={152} name="Cappuccino" price="$4.5" />
+          <ClayCup x={66} y={216} u={u} />
+          <MenuLine x={98} y={212} name="Mocha" price="$5" />
+          <text x="114" y="276" textAnchor="middle" fontSize="8" fontStyle="italic" fill="#7a6553">see it · touch it · crave it</text>
+          <Ribbon x={258} y={48} w={56} label="BURGERS" color="#f2c46b" />
+          <ClayBurger x={238} y={98} s={0.9} u={u} />
+          <MenuLine x={268} y={94} name="Classic" price="$10" />
+          <ClayBurger x={238} y={160} s={0.9} u={u} />
+          <MenuLine x={268} y={156} name="Cheese" price="$11" />
+          <Ribbon x={262} y={190} w={44} label="PIZZA" color="#a9cf86" />
+          <ClayPizza x={240} y={236} s={0.85} r={-8} u={u} />
+          <MenuLine x={268} y={232} name="Margherita" price="$13" />
         </svg>
       );
     case "realestate":
@@ -266,10 +431,11 @@ function HeroArt({ id, u }: { id: ConceptId; u: string }) {
   }
 }
 
-function CardArt({ id, i }: { id: ConceptId; i: number }) {
+function CardArt({ id, i, u = "ca" }: { id: ConceptId; i: number; u?: string }) {
   const t = themes[id];
   const hues: Record<ConceptId, string[]> = {
     restaurant: ["#6b3a22", "#4f3a1d", "#5a2f2a"],
+    cafe: ["#f1e3c9", "#ead9bb", "#f3e7d1"],
     realestate: ["#c9d8ea", "#e7dcc8", "#cfe0d4"],
     beauty: ["#f1d3d3", "#efdcc8", "#e3d3ea"],
     construction: ["#2c2d33", "#33342b", "#2b3033"],
@@ -285,6 +451,16 @@ function CardArt({ id, i }: { id: ConceptId; i: number }) {
           <circle cx="100" cy="70" r="44" fill="#efe3d4" />
           <circle cx="100" cy="70" r="30" fill={["#c8572f", "#8a5a2b", "#d9a25b"][i % 3]} />
           <circle cx="112" cy="60" r="8" fill="#6c8a33" />
+        </>
+      )}
+      {id === "cafe" && (
+        <>
+          <ClayDefs u={`${u}-c${i}`} />
+          <rect width="200" height="130" fill={bg} />
+          <ellipse cx="100" cy="112" rx="70" ry="10" fill="#d9c7a6" />
+          {i % 3 === 0 && <ClayCup x={100} y={70} s={1.5} u={`${u}-c${i}`} />}
+          {i % 3 === 1 && <ClayBurger x={100} y={72} s={1.5} u={`${u}-c${i}`} />}
+          {i % 3 === 2 && <ClayPizza x={100} y={62} s={1.6} r={-6} u={`${u}-c${i}`} />}
         </>
       )}
       {id === "realestate" && (
@@ -425,7 +601,7 @@ export function ConceptSite({ id, device = "desktop", uid, compact = false }: { 
           {c.cards.map((card, i) => (
             <div key={card.title} className="overflow-hidden rounded-2xl" style={{ background: "var(--card)", border: "1px solid var(--line)" }}>
               <div className="aspect-[200/130]">
-                <CardArt id={id} i={i} />
+                <CardArt id={id} i={i} u={uid ?? `${id}-${device}`} />
               </div>
               <div className="p-5">
                 <p className="text-lg font-bold">{card.title}</p>
@@ -446,7 +622,7 @@ export function ConceptSite({ id, device = "desktop", uid, compact = false }: { 
         <div className={m ? "grid grid-cols-2 gap-3" : "grid grid-cols-4 gap-5"}>
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="aspect-square overflow-hidden rounded-2xl">
-              <CardArt id={id} i={i + 1} />
+              <CardArt id={id} i={i + 1} u={`${uid ?? `${id}-${device}`}-g`} />
             </div>
           ))}
         </div>
