@@ -270,22 +270,55 @@ dialog[open] {
     animation-timeline: view();
     animation-range: entry 30% cover 65%;
   }
-  .process-dot {
-    animation: dot-pop linear both;
-    animation-timeline: view();
-    animation-range: entry 10% entry 80%;
-  }
 }
 @keyframes process-fill {
   to { transform: scaleY(1); }
 }
-@keyframes dot-pop {
-  from { transform: scale(0.5); opacity: 0; }
-  to { transform: none; opacity: 1; }
+/* Process step icons: dim until reached, then a light sweep runs top-to-bottom and the icon stays lit */
+.process-dot {
+  background: linear-gradient(180deg, #1c1c24, #121218);
+  color: rgb(255 255 255 / 0.38);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 10px 20px -10px rgb(0 0 0 / 0.9);
+  transition: color 0.5s ease, box-shadow 0.6s ease;
+}
+.process-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #2563ff, #5b3df0 55%, #7c3aed);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.process-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(180deg, transparent 0%, rgb(255 255 255 / 0.85) 50%, transparent 100%);
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+.process-dot.is-on {
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 0 18px rgb(91 61 240 / 0.85),
+    0 0 42px rgb(37 99 255 / 0.5);
+  animation: dot-glow 2.6s ease-in-out 0.9s infinite alternate;
+}
+.process-dot.is-on::before { opacity: 1; }
+.process-dot.is-on::after { animation: dot-sweep 0.9s ease-out both; }
+@keyframes dot-sweep {
+  from { transform: translateY(-110%); }
+  to { transform: translateY(110%); }
+}
+@keyframes dot-glow {
+  from { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 14px rgb(91 61 240 / 0.7), 0 0 30px rgb(37 99 255 / 0.4); }
+  to { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 24px rgb(0 212 255 / 0.85), 0 0 54px rgb(91 61 240 / 0.6); }
 }
 @media (prefers-reduced-motion: reduce) {
   .process-fill { animation: none !important; transform: none !important; }
-  .process-dot { animation: none !important; }
+  .process-dot, .process-dot::after { animation: none !important; }
 }
 
 /* Skip rendering work for off-screen sections until needed (big win on phones).

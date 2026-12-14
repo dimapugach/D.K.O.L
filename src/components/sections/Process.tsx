@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { ProcessLights } from "./ProcessLights";
 
 const icons = [MessagesSquare, Workflow, PenTool, Code2, FlaskConical, Rocket, LifeBuoy];
 
@@ -35,14 +36,15 @@ export async function Process() {
                 </Reveal>
                 <span
                   aria-hidden="true"
-                  className="process-dot absolute start-0 top-4 grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-blue to-brand-violet-deep text-white shadow-lg shadow-brand-blue/30 ring-4 ring-white sm:h-[3.25rem] sm:w-[3.25rem] sm:rounded-2xl sm:ring-8 lg:start-1/2 lg:top-6 lg:-ms-[1.625rem]"
+                  className="process-dot absolute start-0 top-4 grid h-10 w-10 place-items-center overflow-hidden rounded-xl ring-4 ring-white sm:h-[3.25rem] sm:w-[3.25rem] sm:rounded-2xl sm:ring-8 lg:start-1/2 lg:top-6 lg:-ms-[1.625rem]"
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="relative z-10 h-5 w-5" />
                 </span>
               </li>
             );
           })}
         </ol>
+        <ProcessLights />
       </div>
     </section>
   );
