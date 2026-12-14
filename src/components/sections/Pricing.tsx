@@ -28,7 +28,7 @@ export async function Pricing() {
               <Reveal as="li" key={plan.id} delay={i * 0.08} className={cn("relative", plan.featured && "lg:-my-4")}>
                 <div
                   className={cn(
-                    "relative flex h-full flex-col rounded-[1.75rem] p-px",
+                    "card3d relative flex h-full flex-col rounded-[1.75rem] p-px",
                     plan.featured ? "bg-gradient-to-b from-brand-blue via-brand-violet to-brand-cyan/60 shadow-[0_40px_80px_-40px_rgba(91,61,240,0.8)]" : "bg-white/[0.09]",
                   )}
                 >

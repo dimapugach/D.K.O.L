@@ -29,7 +29,7 @@ export async function Hero() {
             </span>
             {t("eyebrow")}
           </p>
-          <h1 id="hero-title" className="rise-move text-balance text-[2.35rem] font-extrabold leading-[1.04] tracking-tight text-white min-[380px]:text-[2.6rem] sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]">
+          <h1 id="hero-title" className="rise-move text-3d text-balance text-[2.35rem] font-extrabold leading-[1.04] tracking-tight text-white min-[380px]:text-[2.6rem] sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]">
             {t("titleStart")} <span className="text-gradient">{t("titleHighlight")}</span>
           </h1>
           <p className="rise-move mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">{t("description")}</p>
@@ -55,7 +55,8 @@ export async function Hero() {
         </div>
 
         <div className="rise rise-3 relative px-2 pb-6 sm:px-6 lg:flex lg:flex-col lg:self-stretch lg:px-0 lg:pb-0">
-          <div className="lg:flex lg:flex-1 lg:flex-col lg:justify-center">
+          <div className="lg:flex lg:flex-1 lg:flex-col lg:justify-center relative">
+            <div aria-hidden="true" className="ring-glow pointer-events-none absolute start-1/2 top-1/2 -z-10 aspect-square w-[92%] -translate-x-1/2 -translate-y-[56%] rtl:translate-x-1/2" />
             <HeroVisual
               alt={t("visualAlt")}
               laptop={<MockFrame compact id="realestate" uid="hero-laptop" />}

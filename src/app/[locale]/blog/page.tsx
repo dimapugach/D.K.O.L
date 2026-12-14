@@ -36,7 +36,7 @@ export default async function BlogIndex({ params }: Props) {
         <ul className="mt-12 grid gap-5 sm:grid-cols-2">
           {posts.map((p) => (
             <li key={p.slug}>
-              <article className="flex h-full flex-col rounded-3xl border border-white/[0.07] bg-white/[0.03] p-6">
+              <article className="card3d flex h-full flex-col rounded-3xl border border-white/[0.07] bg-white/[0.03] p-6">
                 <p className="text-xs text-muted">
                   <time dateTime={p.published}>{fmt.format(new Date(p.published))}</time> · {p.minutes} {ui.minutes}
                 </p>

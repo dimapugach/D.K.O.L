@@ -35,7 +35,7 @@ export async function Contact() {
             <ul className="mt-6 space-y-3">
               {phone && (
                 <li>
-                  <a href={phoneHref(phone)} className="flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90 transition-colors hover:bg-white/[0.05]">
+                  <a href={phoneHref(phone)} className="card3d card3d-flat flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90 transition-colors hover:bg-white/[0.05]">
                     <Phone aria-hidden="true" className="h-5 w-5 text-brand-cyan" />
                     <span>
                       <span className="block text-xs text-muted">{t("contact.phone")}</span>
@@ -44,21 +44,21 @@ export async function Contact() {
                   </a>
                 </li>
               )}
-              <li className="flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90">
+              <li className="card3d card3d-flat flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90">
                 <MapPin aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-cyan" />
                 <span>
                   <span className="block text-xs text-muted">{t("contact.locationLabel")}</span>
                   {t("contact.location")}
                 </span>
               </li>
-              <li className="flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90">
+              <li className="card3d card3d-flat flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90">
                 <Globe aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-cyan" />
                 <span>
                   <span className="block font-semibold text-white">{t("contact.provincesTitle")}</span>
                   <span className="mt-0.5 block text-sm text-muted" dir="ltr">{t("contact.provinces")}</span>
                 </span>
               </li>
-              <li className="flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90">
+              <li className="card3d card3d-flat flex items-center gap-4 rounded-2xl border border-white/[0.08] p-4 text-white/90">
                 <Clock aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-cyan" />
                 <span>
                   <span className="block text-xs text-muted">{t("contact.hoursLabel")}</span>
@@ -80,7 +80,7 @@ export async function Contact() {
               </ol>
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="relative rounded-3xl border border-white/[0.08] bg-ink-800/70 p-6 sm:p-9">
+          <Reveal delay={0.1} className="card3d card3d-flat relative rounded-3xl border border-white/[0.08] bg-ink-800/70 p-6 sm:p-9">
             <ContactForm />
           </Reveal>
         </div>

@@ -70,7 +70,7 @@ export function ContentBlocks({ blocks }: { blocks: Block[] }) {
           {b.list && (
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {b.list.map((item) => (
-                <li key={item} className="flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 text-white/85">
+                <li key={item} className="card3d flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 text-white/85">
                   <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
                   <span>{item}</span>
                 </li>
@@ -92,7 +92,7 @@ export function FaqList({ locale, items }: { locale: SeoLocale; items: Faq[] }) 
   return (
     <section aria-labelledby="seo-faq" className="mt-16">
       <h2 id="seo-faq" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{seoUi[locale].faqTitle}</h2>
-      <div className="mt-6 divide-y divide-white/[0.07] rounded-3xl border border-white/[0.07] bg-white/[0.03]">
+      <div className="card3d card3d-flat mt-6 divide-y divide-white/[0.07] rounded-3xl border border-white/[0.07] bg-white/[0.03]">
         {items.map((f) => (
           <details key={f.q} className="group p-5 sm:p-6">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-white [&::-webkit-details-marker]:hidden">
@@ -122,7 +122,7 @@ export function LinkGrid({ title, links }: { title: string; links: LinkCard[] })
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {links.map((l) => (
           <li key={l.href}>
-            <a href={l.href} className="group flex h-full flex-col rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5 transition-colors hover:border-brand-blue/40 hover:bg-white/[0.06]">
+            <a href={l.href} className="card3d group flex h-full flex-col rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5 transition-colors hover:border-brand-blue/40 hover:bg-white/[0.06]">
               <span className="flex items-start justify-between gap-3 font-semibold text-white">
                 {l.title}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-white/50 group-hover:text-white" />
@@ -167,7 +167,7 @@ export function LeadSection({
               </a>
             )}
           </div>
-          <div className="relative rounded-3xl border border-white/[0.08] bg-ink-800/60 p-5 sm:p-8">
+          <div className="card3d card3d-flat relative rounded-3xl border border-white/[0.08] bg-ink-800/60 p-5 sm:p-8">
             <ContactForm formId={formId} idPrefix="lf" compact defaultType={defaultType} submitLabel={submitLabel} />
           </div>
         </div>

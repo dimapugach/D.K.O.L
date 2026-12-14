@@ -32,7 +32,7 @@ export function SectionHeading({
       <h2
         id={id}
         className={cn(
-          "text-balance text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl",
+          "text-3d text-balance text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl",
           light ? "text-slate-ink" : "text-white",
         )}
       >

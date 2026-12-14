@@ -116,12 +116,12 @@ export function Quiz() {
     <label
       key={value}
       className={cn(
-        "relative flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border bg-white px-4 py-3.5 text-[0.95rem] font-semibold transition-[border-color,box-shadow,background-color] has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-blue",
-        checked ? "border-brand-blue bg-brand-blue/[0.05] shadow-[0_10px_30px_-18px_rgba(37,99,255,0.7)]" : "border-slate-ink/12 hover:border-brand-blue/40",
+        "relative flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border bg-ink-800 px-4 py-3.5 text-[0.95rem] font-semibold transition-[border-color,box-shadow,background-color] has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-blue",
+        checked ? "border-brand-blue bg-brand-blue/[0.05] shadow-[0_10px_30px_-18px_rgba(37,99,255,0.7)]" : "border-white/[0.09] hover:border-brand-blue/40",
       )}
     >
       <input type={multi ? "checkbox" : "radio"} name={name} value={value} checked={checked} onChange={onChange} className="sr-only" />
-      <span aria-hidden="true" className={cn("grid h-5 w-5 shrink-0 place-items-center border-2 transition-colors", multi ? "rounded-md" : "rounded-full", checked ? "border-brand-blue bg-brand-blue text-white" : "border-slate-ink/25")}>
+      <span aria-hidden="true" className={cn("grid h-5 w-5 shrink-0 place-items-center border-2 transition-colors", multi ? "rounded-md" : "rounded-full", checked ? "border-brand-blue bg-brand-blue text-white" : "border-white/30/25")}>
         {checked && <Check className="h-3 w-3" strokeWidth={3.5} />}
       </span>
       {label}
@@ -131,14 +131,14 @@ export function Quiz() {
   const pct = status === "success" ? 100 : Math.round(((step - 1) / TOTAL) * 100 + 100 / TOTAL / 2);
 
   return (
-    <div className="relative mx-auto max-w-3xl rounded-[2rem] border border-slate-ink/[0.07] bg-paper p-5 shadow-[0_30px_80px_-40px_rgba(11,16,32,0.35)] sm:p-10">
+    <div className="card3d card3d-flat relative mx-auto max-w-3xl rounded-[2rem] border border-white/[0.09] bg-ink-800 p-5 shadow-[0_30px_80px_-40px_rgba(11,16,32,0.35)] sm:p-10">
       {/* progress */}
       <div className="mb-8">
-        <div className="mb-2.5 flex items-center justify-between text-sm font-semibold text-slate-soft">
+        <div className="mb-2.5 flex items-center justify-between text-sm font-semibold text-muted">
           <span aria-live="polite">{t("progress", { current: Math.min(step, TOTAL), total: TOTAL })}</span>
           <span dir="ltr" aria-hidden="true">{pct}%</span>
         </div>
-        <div role="progressbar" aria-label={t("eyebrow")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} className="h-2 overflow-hidden rounded-full bg-slate-ink/[0.07]">
+        <div role="progressbar" aria-label={t("eyebrow")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} className="h-2 overflow-hidden rounded-full bg-white/[0.08]">
           <div className="h-full rounded-full bg-gradient-to-r from-brand-blue via-brand-violet-deep to-brand-cyan transition-[width] duration-500 ease-out" style={{ width: `${pct}%` }} />
         </div>
       </div>
@@ -149,7 +149,7 @@ export function Quiz() {
           <h3 ref={headingRef} tabIndex={-1} className="mt-5 text-2xl font-bold outline-none">
             {t("successTitle")}
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-slate-soft">{t("successText")}</p>
+          <p className="mx-auto mt-2 max-w-md text-muted">{t("successText")}</p>
           <button type="button" onClick={restart} className={buttonClass("outline-dark", "md", "mt-8")}>
             <RotateCcw aria-hidden="true" className="h-4 w-4" />
             {t("restart")}
@@ -172,7 +172,7 @@ export function Quiz() {
             {step === 2 && <div className="grid gap-3 sm:grid-cols-2">{PAGES.map((v) => option("q-pages", v, t(`q2.options.${v}`), draft.pages === v, () => (setDraft((d) => ({ ...d, pages: v })), setStepError(false))))}</div>}
             {step === 3 && (
               <>
-                <p className="-mt-3 mb-5 text-sm text-slate-soft">{t("multiHint")}</p>
+                <p className="-mt-3 mb-5 text-sm text-muted">{t("multiHint")}</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {FEATURES.map((v) =>
                     option("q-features", v, t(`q3.options.${v}`), draft.features.includes(v), () =>
@@ -186,44 +186,44 @@ export function Quiz() {
             {step === 5 && (
               <div className="grid gap-5">
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <Field light id="qz-name" label={tf("name")} required requiredLabel={tf("required")} error={errors.name && te(errors.name.message!)}>
-                    <input id="qz-name" autoComplete="name" placeholder={tf("namePlaceholder")} className={inputClass(true, !!errors.name)} aria-invalid={!!errors.name || undefined} aria-describedby={errors.name ? "qz-name-error" : undefined} {...register("name")} />
+                  <Field id="qz-name" label={tf("name")} required requiredLabel={tf("required")} error={errors.name && te(errors.name.message!)}>
+                    <input id="qz-name" autoComplete="name" placeholder={tf("namePlaceholder")} className={inputClass(false, !!errors.name)} aria-invalid={!!errors.name || undefined} aria-describedby={errors.name ? "qz-name-error" : undefined} {...register("name")} />
                   </Field>
-                  <Field light id="qz-phone" label={tf("phone")} required requiredLabel={tf("required")} error={errors.phone && te(errors.phone.message!)}>
-                    <input id="qz-phone" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" placeholder={tf("phonePlaceholder")} className={`${inputClass(true, !!errors.phone)} rtl:text-right`} aria-invalid={!!errors.phone || undefined} aria-describedby={errors.phone ? "qz-phone-error" : undefined} {...register("phone")} />
+                  <Field id="qz-phone" label={tf("phone")} required requiredLabel={tf("required")} error={errors.phone && te(errors.phone.message!)}>
+                    <input id="qz-phone" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" placeholder={tf("phonePlaceholder")} className={`${inputClass(false, !!errors.phone)} rtl:text-right`} aria-invalid={!!errors.phone || undefined} aria-describedby={errors.phone ? "qz-phone-error" : undefined} {...register("phone")} />
                   </Field>
                 </div>
-                <Field light id="qz-email" label={tf("email")} optionalLabel={tf("optional")} error={errors.email && te(errors.email.message!)}>
-                  <input id="qz-email" type="email" inputMode="email" dir="ltr" autoComplete="email" placeholder={tf("emailPlaceholder")} className={`${inputClass(true, !!errors.email)} rtl:text-right`} aria-invalid={!!errors.email || undefined} aria-describedby={errors.email ? "qz-email-error" : undefined} {...register("email")} />
+                <Field id="qz-email" label={tf("email")} optionalLabel={tf("optional")} error={errors.email && te(errors.email.message!)}>
+                  <input id="qz-email" type="email" inputMode="email" dir="ltr" autoComplete="email" placeholder={tf("emailPlaceholder")} className={`${inputClass(false, !!errors.email)} rtl:text-right`} aria-invalid={!!errors.email || undefined} aria-describedby={errors.email ? "qz-email-error" : undefined} {...register("email")} />
                 </Field>
-                <Field light id="qz-comment" label={t("q5.comment")} error={errors.comment && te(errors.comment.message!)}>
-                  <textarea id="qz-comment" rows={3} className={`${inputClass(true, !!errors.comment)} resize-y`} {...register("comment")} />
+                <Field id="qz-comment" label={t("q5.comment")} error={errors.comment && te(errors.comment.message!)}>
+                  <textarea id="qz-comment" rows={3} className={`${inputClass(false, !!errors.comment)} resize-y`} {...register("comment")} />
                 </Field>
 
-                <div className="rounded-2xl border border-slate-ink/[0.08] bg-white p-5">
-                  <h4 className="text-sm font-bold uppercase tracking-widest text-slate-soft">{t("summaryTitle")}</h4>
+                <div className="rounded-2xl border border-white/[0.09] bg-ink-800 p-5">
+                  <h4 className="text-sm font-bold uppercase tracking-widest text-muted">{t("summaryTitle")}</h4>
                   <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
                     {summary.map(([k, v]) => (
                       <div key={k}>
-                        <dt className="text-slate-soft">{k}</dt>
+                        <dt className="text-muted">{k}</dt>
                         <dd className="font-semibold">{v}</dd>
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-4 text-xs text-slate-soft">{t("noPrices")}</p>
+                  <p className="mt-4 text-xs text-muted">{t("noPrices")}</p>
                 </div>
               </div>
             )}
           </fieldset>
 
           {stepError && (
-            <p role="alert" className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#b91c1c]">
+            <p role="alert" className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#fca5a5]">
               <AlertCircle aria-hidden="true" className="h-4 w-4" />
               {t("selectOne")}
             </p>
           )}
           {typeof status === "object" && (
-            <div role="alert" className="mt-5 flex items-start gap-3 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+            <div role="alert" className="mt-5 flex items-start gap-3 rounded-2xl border border-red-400/40 bg-red-500/10 p-4 text-sm text-red-200">
               <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
               <p>{te(status.error)}</p>
             </div>

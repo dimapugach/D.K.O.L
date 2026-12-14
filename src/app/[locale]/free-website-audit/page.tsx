@@ -63,7 +63,7 @@ export default async function AuditPage({ params }: Props) {
         <Container>
           <h2 id="audit-form-title" className="text-3xl font-extrabold tracking-tight text-white">Request your free review</h2>
           <p className="mt-3 max-w-2xl text-muted">{seoUi.en.remoteNote}</p>
-          <div className="mt-8 rounded-3xl border border-white/[0.08] bg-ink-800/60 p-5 sm:p-8">
+          <div className="card3d card3d-flat mt-8 rounded-3xl border border-white/[0.08] bg-ink-800/60 p-5 sm:p-8">
             <AuditForm />
           </div>
         </Container>

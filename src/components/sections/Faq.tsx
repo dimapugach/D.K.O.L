@@ -12,10 +12,10 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="cv-auto light-section relative bg-paper py-24 text-slate-ink sm:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="cv-auto relative bg-ink-900 py-24 text-white sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading light align="start" id="faq-title" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+          <SectionHeading align="start" id="faq-title" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
           <div className="mt-10 hidden rounded-3xl bg-ink-950 p-7 text-white shadow-[0_30px_60px_-30px_rgba(11,16,32,0.6)] lg:block">
             <p className="text-xl font-bold">{t("helpTitle")}</p>
             <a
@@ -33,7 +33,7 @@ export function Faq() {
           {items.map((item, i) => {
             const isOpen = open === i;
             return (
-              <li key={item.q} className={cn("rounded-2xl border bg-white transition-[border-color,box-shadow] duration-300", isOpen ? "border-brand-blue/30 shadow-[0_18px_40px_-24px_rgba(37,99,255,0.45)]" : "border-slate-ink/[0.08]")}>
+              <li key={item.q} className={cn("card3d card3d-flat rounded-2xl border bg-ink-800 transition-[border-color,box-shadow] duration-300", isOpen ? "border-brand-blue/30 shadow-[0_18px_40px_-24px_rgba(37,99,255,0.45)]" : "border-white/[0.09]")}>
                 <h3>
                   <button
                     type="button"
@@ -44,14 +44,14 @@ export function Faq() {
                     className="flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-5 text-start text-base font-bold sm:px-6 sm:text-lg"
                   >
                     {item.q}
-                    <span aria-hidden="true" className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-300", isOpen ? "rotate-45 bg-brand-blue text-white" : "bg-paper-2 text-slate-ink")}>
+                    <span aria-hidden="true" className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-300", isOpen ? "rotate-45 bg-brand-blue text-white" : "bg-white/[0.08] text-white")}>
                       <Plus className="h-4 w-4" />
                     </span>
                   </button>
                 </h3>
                 <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} className="collapse-grid" data-open={isOpen} inert={!isOpen}>
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-6 leading-relaxed text-slate-soft sm:px-6">{item.a}</p>
+                    <p className="px-5 pb-6 leading-relaxed text-muted sm:px-6">{item.a}</p>
                   </div>
                 </div>
               </li>

@@ -60,7 +60,7 @@ export default async function LandingPage({ params }: Props) {
           </div>
           <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {p.benefits.map((b) => (
-              <li key={b} className="flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 text-white/85">
+              <li key={b} className="card3d flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 text-white/85">
                 <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" />
                 {b}
               </li>
@@ -72,7 +72,7 @@ export default async function LandingPage({ params }: Props) {
         <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">How it works</h2>
         <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.t} className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5">
+            <li key={s.t} className="card3d rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5">
               <span className="text-sm font-bold text-brand-cyan">0{i + 1}</span>
               <h3 className="mt-2 font-semibold text-white">{s.t}</h3>
               <p className="mt-1 text-sm text-muted">{s.d}</p>

@@ -42,7 +42,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="portfolio-title" eyebrow={t("eyebrow")} title={t("work.title")} subtitle={t("work.subtitle")} />
 
-        <article className="mt-12 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80">
+        <article className="card3d card3d-flat mt-12 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80">
           <ProjectSlider
             slides={workSlides.map((s) => ({ src: s.src, alt: t(`work.items.${s.id}.alt${s.n}`) }))}
             onChange={setWorkIdx}
@@ -108,7 +108,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
-                <article className="group relative h-full overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_60px_-30px_rgba(139,92,246,0.55)]">
+                <article className="card3d group relative h-full overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_60px_-30px_rgba(139,92,246,0.55)]">
                   {thumbs[id]}
                   <div className="relative border-t border-white/[0.06] bg-ink-800 p-6">
                     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-cyan">

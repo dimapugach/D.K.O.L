@@ -35,7 +35,7 @@ export async function About() {
               {values.map((v, i) => {
                 const Icon = valueIcons[i];
                 return (
-                  <li key={v.title} className="flex gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5">
+                  <li key={v.title} className="card3d flex gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5">
                     <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-blue to-brand-violet-deep text-white">
                       <Icon className="h-5 w-5" />
                     </span>

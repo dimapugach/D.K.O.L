@@ -37,7 +37,7 @@ export async function Services() {
         <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ key, icon: Icon, tint }, i) => (
             <Reveal as="li" key={key} delay={(i % 3) * 0.08}>
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-white/[0.015] p-7 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_60px_-30px_rgba(37,99,255,0.55)] sm:p-8">
+              <article className="card3d group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-white/[0.015] p-7 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_60px_-30px_rgba(37,99,255,0.55)] sm:p-8">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -end-24 -top-24 h-56 w-56 rounded-full bg-brand-blue/25 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
