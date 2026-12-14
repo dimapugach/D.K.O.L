@@ -114,7 +114,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId,
                     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-cyan">
                       {t(`items.${id}.category`)}
                     </p>
-                    <h3 className={id === "cafe" || id === "residences" || id === "beauty" ? "sr-only" : "mt-2 text-xl font-bold text-white"}>
+                    <h3 className={id === "cafe" || id === "residences" || id === "beauty" || id === "construction" ? "sr-only" : "mt-2 text-xl font-bold text-white"}>
                       <bdi>{t(`items.${id}.name`)}</bdi>
                     </h3>
                     <span className="mt-3 inline-flex rounded-full border border-white/10 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-white/60">
@@ -171,7 +171,7 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId,
                 {t("badge")}
               </span>
               <p className="mt-4 text-sm text-muted">{t(`items.${openId}.category`)}</p>
-              <h3 id="concept-dialog-title" className={openId === "cafe" || openId === "residences" || openId === "beauty" ? "sr-only" : "mt-1 text-2xl font-extrabold"}>
+              <h3 id="concept-dialog-title" className={openId === "cafe" || openId === "residences" || openId === "beauty" || openId === "construction" ? "sr-only" : "mt-1 text-2xl font-extrabold"}>
                 <bdi>{t(`items.${openId}.name`)}</bdi>
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{t(`items.${openId}.description`)}</p>

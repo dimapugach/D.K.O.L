@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { themes, type ConceptId } from "./concepts";
 import { ResidencesSite } from "./ResidencesSite";
 import { SalonSite } from "./SalonSite";
+import { BuildLandingSite } from "./BuildLandingSite";
 
 /**
  * A miniature, fully drawn website used as a "design concept" visual.
@@ -544,6 +545,7 @@ function Btn({ children, solid = true }: { children: ReactNode; solid?: boolean 
 }
 
 export function ConceptSite({ id, device = "desktop", uid, compact = false }: { id: ConceptId; device?: Device; uid?: string; compact?: boolean }) {
+  if (id === "construction") return <BuildLandingSite device={device} uid={uid} compact={compact} />;
   if (id === "beauty") return <SalonSite device={device} uid={uid} compact={compact} />;
   if (id === "residences") return <ResidencesSite device={device} uid={uid} compact={compact} />;
   const t = themes[id];

@@ -266,16 +266,16 @@
         "alt": "Concept de site de salon de beauté haut de gamme noir et or avec une photo portrait"
       },
       "construction": {
-        "category": "Entreprise de construction",
+        "category": "Logiciel de construction",
         "name": "Northbeam Builders",
-        "description": "Un site affirmé pour une entreprise de construction présentant ses services, ses types de projets et une demande de soumission.",
+        "description": "Une page d’accueil pour un logiciel de gestion de chantier : grand titre, application présentée sur ordinateur et téléphone, icônes des fonctionnalités et avantages clés.",
         "features": [
-          "Aperçu des services",
-          "Galerie de projets",
-          "Demande de soumission",
-          "Étapes du travail"
+          "Présentation du produit sur ordinateur et téléphone",
+          "Icônes des fonctionnalités",
+          "Avantages clés",
+          "Demande de démo"
         ],
-        "alt": "Concept de design d’un site d’entreprise de construction avec accents jaunes"
+        "alt": "Concept de site pour un logiciel de gestion de chantier en bleu et violet, avec l’application sur un ordinateur portable et un téléphone"
       },
       "fashion": {
         "category": "Boutique de mode en ligne",

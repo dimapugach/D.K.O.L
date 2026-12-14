@@ -266,16 +266,16 @@
         "alt": "Design concept of a luxury beauty salon website in black and gold with a portrait photo"
       },
       "construction": {
-        "category": "Construction Company",
+        "category": "Construction Software",
         "name": "Northbeam Builders",
-        "description": "A confident website for a construction company presenting services, completed project types and a quote request.",
+        "description": "A landing page for construction project-management software: a bold headline, the app shown on laptop and phone, a feature icon row and key benefits.",
         "features": [
-          "Services overview",
-          "Project gallery",
-          "Quote request form",
-          "Work process steps"
+          "Product showcase on laptop and phone",
+          "Feature icons",
+          "Key benefits",
+          "Demo request"
         ],
-        "alt": "Design concept of a construction company website with bold yellow accents"
+        "alt": "Design concept of a construction project-management software website in blue and violet, with the app shown on a laptop and a phone"
       },
       "fashion": {
         "category": "Online Fashion Store",
