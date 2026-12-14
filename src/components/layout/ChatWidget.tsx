@@ -33,7 +33,7 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
   const honeypot = useRef<HTMLInputElement>(null);
   // On phones the window fills the visible area (above the keyboard when it is open) and stays
   // anchored to the top, so closing the keyboard never moves the Send button from under the finger.
-  const [kb, setKb] = useState<{ top: number; height: number } | null>(null);
+  const [kb, setKb] = useState<{ top: number; height: number; keyboard: boolean } | null>(null);
 
   const { register, handleSubmit, setError, reset, setFocus, formState: { errors, isSubmitting } } = useForm<MessageValues>({
     resolver: zodResolver(messageSchema),
@@ -76,7 +76,14 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
     if (!open || !vv) return;
     const update = () => {
       const phone = window.matchMedia("(max-width: 639px)").matches;
-      setKb(phone ? { top: vv.offsetTop, height: vv.height } : null);
+      const keyboard = phone && window.innerHeight - vv.height > 120;
+      // Without the keyboard the window ends just above the chat button (its close button);
+      // with the keyboard up it uses the whole visible area above it.
+      const fabTop = fabRef.current?.getBoundingClientRect().top ?? window.innerHeight;
+      const bottom = keyboard ? vv.offsetTop + vv.height - 8 : Math.min(vv.offsetTop + vv.height, fabTop) - 12;
+      setKb(phone ? { top: vv.offsetTop + 8, height: Math.max(200, bottom - (vv.offsetTop + 8)), keyboard } : null);
+      // Phone window open: the back-to-top button hides; the chat button stays as the close
+      // button except while the keyboard is up (it would float in the middle of the screen).
       document.documentElement.toggleAttribute("data-kb-open", phone);
     };
     update();
@@ -131,7 +138,7 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
         aria-labelledby={titleId}
         tabIndex={-1}
         inert={!open}
-        style={kb ? { position: "fixed", top: kb.top, left: 0, right: 0, width: "auto", height: kb.height, maxHeight: "none", marginBottom: 0, borderRadius: 0, borderWidth: 0 } : undefined}
+        style={kb ? { position: "fixed", top: kb.top, left: 8, right: 8, width: "auto", height: kb.height, maxHeight: "none", marginBottom: 0 } : undefined}
         className={cn(
           "pointer-events-auto absolute bottom-full end-0 mb-3 flex max-h-[calc(100dvh-10.5rem)] w-[min(22rem,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900 outline-none text-white shadow-[0_30px_70px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(139,92,246,0.15)] duration-200 ease-out rtl:origin-bottom-left",
           // Visibility flips at once on open (so focus can move in) and only after the fade on close.
@@ -140,11 +147,8 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
             : "invisible translate-y-3 scale-95 opacity-0 transition-[opacity,transform,visibility]",
         )}
       >
-        <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-brand-blue via-brand-violet-deep to-brand-violet px-5 py-4">
+        <div className="flex items-center gap-3 bg-gradient-to-r from-brand-blue via-brand-violet-deep to-brand-violet px-5 py-4">
           <h2 id={titleId} className="text-base font-bold">{t("title")}</h2>
-          <button type="button" onClick={close} aria-label={t("close")} className="grid h-8 w-8 place-items-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white">
-            <X aria-hidden="true" className="h-5 w-5" />
-          </button>
         </div>
 
         <div className="overflow-y-auto overscroll-contain px-5 pb-5 pt-4">
@@ -217,7 +221,7 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
         aria-expanded={open}
         aria-label={open ? t("close") : t("open")}
         title={open ? t("close") : t("title")}
-        className={cn(fabClass, kb && "invisible", "bg-gradient-to-br from-brand-blue via-brand-violet-deep to-brand-violet hover:brightness-110")}
+        className={cn(fabClass, "relative z-10", kb?.keyboard && "invisible", "bg-gradient-to-br from-brand-blue via-brand-violet-deep to-brand-violet hover:brightness-110")}
       >
         {open ? <X aria-hidden="true" className="h-6 w-6" /> : <MessageCircle aria-hidden="true" className="h-6 w-6" />}
       </button>
