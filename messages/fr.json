@@ -255,15 +255,15 @@
       },
       "beauty": {
         "category": "Salon de beauté",
-        "name": "Lumière Studio",
-        "description": "Un site élégant pour un salon de beauté avec liste de services et de prix, section équipe et réservation en ligne.",
+        "name": "Beauty Salon",
+        "description": "Un site de salon de beauté haut de gamme noir et or : grand portrait en bannière, galerie coiffure, ongles, beauté et barbier, menu des services et réservation en ligne.",
         "features": [
-          "Services et liste de prix",
           "Réservation en ligne",
-          "Présentation de l’équipe",
-          "Galerie avant-après"
+          "Menu des services",
+          "Galerie coiffure, ongles, beauté et barbier",
+          "Version mobile"
         ],
-        "alt": "Concept de design d’un site de salon de beauté aux tons pastel"
+        "alt": "Concept de site de salon de beauté haut de gamme noir et or avec une photo portrait"
       },
       "construction": {
         "category": "Entreprise de construction",

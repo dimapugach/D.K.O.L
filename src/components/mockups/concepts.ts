@@ -44,7 +44,7 @@ export const themes: Record<ConceptId, Theme> = {
   cafe: { bg: "#f3ebdd", fg: "#2e2119", muted: "#7a6553", accent: "#c4532f", accentFg: "#ffffff", card: "#fbf6ec", line: "#e3d5bf" },
   realestate: { bg: "#f6f4ef", fg: "#17213a", muted: "#5d6578", accent: "#1f3a68", accentFg: "#ffffff", card: "#ffffff", line: "#e4e0d6" },
   residences: { bg: "#f4f3f0", fg: "#111111", muted: "#6e6e6e", accent: "#111111", accentFg: "#ffffff", card: "#ebe9e4", line: "#dcdad4" },
-  beauty: { bg: "#fbf2ef", fg: "#3b2529", muted: "#75565b", accent: "#a24d63", accentFg: "#ffffff", card: "#ffffff", line: "#f0dcd8", serif: true },
+  beauty: { bg: "#0f0b08", fg: "#f6ece0", muted: "#bba98f", accent: "#d6a95a", accentFg: "#21160c", card: "#17110c", line: "#3a2c1f", serif: true },
   construction: { bg: "#121316", fg: "#f4f4f5", muted: "#a3a3ad", accent: "#f5c518", accentFg: "#121316", card: "#1c1d22", line: "#2c2d33" },
   fashion: { bg: "#ffffff", fg: "#111111", muted: "#6b6b6b", accent: "#d2401c", accentFg: "#ffffff", card: "#f3f1ee", line: "#ececec" },
   medical: { bg: "#f2f9f8", fg: "#0f2a2a", muted: "#4f6b6a", accent: "#0f766e", accentFg: "#ffffff", card: "#ffffff", line: "#d8ecea" },

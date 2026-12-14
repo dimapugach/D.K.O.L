@@ -255,15 +255,15 @@
       },
       "beauty": {
         "category": "Beauty Salon",
-        "name": "Lumière Studio",
-        "description": "An elegant beauty salon website with a services price list, team section and online booking.",
+        "name": "Beauty Salon",
+        "description": "A luxury black-and-gold beauty salon website: a large portrait hero, gallery of hair, nail, beauty and barber services, a service menu and online booking.",
         "features": [
-          "Services and price list",
           "Online booking",
-          "Team presentation",
-          "Before-and-after gallery"
+          "Service menu",
+          "Hair, nail, beauty and barber gallery",
+          "Mobile version"
         ],
-        "alt": "Design concept of a beauty salon website in soft pastel tones"
+        "alt": "Design concept of a luxury beauty salon website in black and gold with a portrait photo"
       },
       "construction": {
         "category": "Construction Company",
