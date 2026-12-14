@@ -220,14 +220,14 @@
       "cafe": {
         "category": "Café et restaurant",
         "name": "Clay & Crema",
-        "description": "Un site ludique pour un café au menu tactile en 3D : chaque plat est présenté comme un modèle en argile fait main, pour que les clients voient exactement ce qu’ils commandent.",
+        "description": "Un site sombre pour un café-lounge sur le toit : un menu « Featured Creations » avec photos des plats, filtres par catégorie et bouton de réservation sur chaque carte.",
         "features": [
-          "Menu en 3D style argile",
-          "Bouton de commande en ligne",
-          "Formulaire de réservation",
-          "Bloc « comment c’est fait »"
+          "Menu avec photos des plats",
+          "Filtres par catégorie",
+          "Réservation depuis le menu",
+          "Style sombre et chic"
         ],
-        "alt": "Concept de site pour un café : un menu en papier beige et des modèles 3D en argile de café, de burgers et de pizza"
+        "alt": "Design sombre d’un site de café sur le toit : menu « Featured Creations » avec filtres par catégorie et cartes de plats avec photos, détails et bouton de réservation"
       },
       "realestate": {
         "category": "Immobilier",

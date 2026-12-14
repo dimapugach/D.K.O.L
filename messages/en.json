@@ -220,14 +220,14 @@
       "cafe": {
         "category": "Café & Restaurant",
         "name": "Clay & Crema",
-        "description": "A playful website for a café with a 3D tactile menu: every dish is shown as a hand-made clay model, so guests see exactly what they are ordering.",
+        "description": "An evening rooftop café and lounge website in dark tones: a “Featured Creations” menu with dish photos, category filters and a table-booking button on every card.",
         "features": [
-          "3D clay-style menu",
-          "Online ordering button",
-          "Table booking form",
-          "How-it's-made story block"
+          "Menu with dish photos",
+          "Filters by dish category",
+          "Table booking from the menu",
+          "Dark evening style"
         ],
-        "alt": "Design concept of a café website with a beige paper menu book and 3D clay models of coffee, burgers and pizza"
+        "alt": "Dark rooftop café website design: a “Featured Creations” menu with category filters and cards with dish photos, details and reserve buttons"
       },
       "realestate": {
         "category": "Real Estate",

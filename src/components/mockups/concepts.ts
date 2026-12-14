@@ -7,6 +7,7 @@ export type PortfolioConceptId = (typeof conceptIds)[number];
 
 /** Concepts shown as a ready-made picture (laptop + phone) instead of a live mock. */
 export const conceptImages: Partial<Record<PortfolioConceptId, { src: string; w: number; h: number; bg: string }>> = {
+  cafe: { src: "/portfolio/cafe-concept.webp", w: 714, h: 546, bg: "#0c0b0a" },
   fashion: { src: "/portfolio/shop-concept.webp", w: 1165, h: 1045, bg: "#f1eff8" },
   medical: { src: "/portfolio/medical-concept.webp", w: 944, h: 704, bg: "#1f8c96" },
 };
