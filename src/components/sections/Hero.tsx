@@ -54,13 +54,15 @@ export async function Hero() {
           </ul>
         </div>
 
-        <div className="rise rise-3 relative px-2 pb-6 sm:px-6 lg:px-0">
-          <HeroVisual
-            alt={t("visualAlt")}
-            laptop={<MockFrame compact id="realestate" uid="hero-laptop" />}
-            phone={<MockFrame compact id="restaurant" device="mobile" uid="hero-phone" />}
-          />
-          <div className="glass mx-auto mt-8 flex w-fit max-w-full items-center gap-3 rounded-2xl px-4 py-3 text-start sm:mt-10 sm:px-5">
+        <div className="rise rise-3 relative px-2 pb-6 sm:px-6 lg:flex lg:flex-col lg:self-stretch lg:px-0 lg:pb-0">
+          <div className="lg:flex lg:flex-1 lg:flex-col lg:justify-center">
+            <HeroVisual
+              alt={t("visualAlt")}
+              laptop={<MockFrame compact id="realestate" uid="hero-laptop" />}
+              phone={<MockFrame compact id="restaurant" device="mobile" uid="hero-phone" />}
+            />
+          </div>
+          <div className="glass mx-auto mt-8 flex w-fit lg:-mb-6 max-w-full items-center gap-3 rounded-2xl px-4 py-3 text-start sm:mt-10 sm:px-5">
             <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-blue/20 text-brand-cyan">
               <Globe className="h-5 w-5" />
             </span>
