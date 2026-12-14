@@ -139,8 +139,8 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
               <p className="rounded-2xl rounded-ss-md border border-white/10 bg-white/[0.06] px-4 py-3 text-sm leading-relaxed text-white/85">{t("greeting")}</p>
               <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
                 <label>
-                  Website
-                  <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+                  Leave this field empty
+                  <input ref={honeypot} type="text" name="dkol_hp_field" tabIndex={-1} autoComplete="new-password" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
                 </label>
               </div>
               <Field id={id("name")} label={t("name")} required error={err("name")}>

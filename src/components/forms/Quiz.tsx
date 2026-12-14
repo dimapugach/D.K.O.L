@@ -98,7 +98,7 @@ export function Quiz() {
   };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+    const website = (e.currentTarget.elements.namedItem("dkol_hp_field") as HTMLInputElement | null)?.value ?? "";
     return handleSubmit(
       (values) => send(values, website),
       () => track("form_error", { form_id: "quiz", error_code: "validation" }),
@@ -158,7 +158,7 @@ export function Quiz() {
       ) : (
         <form onSubmit={onSubmit} noValidate data-form-id="quiz">
           <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+            <input type="text" name="dkol_hp_field" tabIndex={-1} autoComplete="new-password" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
           </div>
 
           <fieldset key={step} className="locale-fade">

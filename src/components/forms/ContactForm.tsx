@@ -104,7 +104,7 @@ export function ContactForm({ formId = "contact", idPrefix = "cf", compact = fal
   };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+    const website = (e.currentTarget.elements.namedItem("dkol_hp_field") as HTMLInputElement | null)?.value ?? "";
     return handleSubmit(
       (values) => send(values, website),
       () => track("form_error", { form_id: formId, error_code: "validation" }),
@@ -129,8 +129,8 @@ export function ContactForm({ formId = "contact", idPrefix = "cf", compact = fal
       {/* Honeypot: invisible to people, tempting to bots */}
       <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
         <label>
-          Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+                  Leave this field empty
+                  <input type="text" name="dkol_hp_field" tabIndex={-1} autoComplete="new-password" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
         </label>
       </div>
 

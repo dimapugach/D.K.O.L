@@ -80,7 +80,7 @@ export function AuditForm() {
   };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+    const website = (e.currentTarget.elements.namedItem("dkol_hp_field") as HTMLInputElement | null)?.value ?? "";
     return handleSubmit((v) => send(v, website), () => track("form_error", { form_id: formId, error_code: "validation" }))(e);
   };
 
@@ -99,8 +99,8 @@ export function AuditForm() {
     <form onSubmit={onSubmit} noValidate data-form-id={formId} className="grid gap-5 sm:grid-cols-2" aria-describedby={id("note")}>
       <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
         <label>
-          Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+                  Leave this field empty
+                  <input type="text" name="dkol_hp_field" tabIndex={-1} autoComplete="new-password" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
         </label>
       </div>
       <Field id={id("url")} label={L.url} required requiredLabel={L.required} error={err("url")} className="sm:col-span-2">
