@@ -12,8 +12,8 @@ export const sectionIds = {
 
 export const navItems = [
   { key: "home", id: sectionIds.home },
-  { key: "services", id: sectionIds.services },
   { key: "portfolio", id: sectionIds.portfolio },
+  { key: "services", id: sectionIds.services },
   { key: "about", id: sectionIds.about },
   { key: "process", id: sectionIds.process },
   { key: "faq", id: sectionIds.faq },

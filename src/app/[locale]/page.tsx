@@ -26,13 +26,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <RestoreSection />
       <Hero />
       <Suspense>
+        <Portfolio />
+      </Suspense>
+      <Suspense>
         <Services />
       </Suspense>
       <Suspense>
         <WhyUs />
-      </Suspense>
-      <Suspense>
-        <Portfolio />
       </Suspense>
       <Suspense>
         <Process />
