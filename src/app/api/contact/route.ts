@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { NextResponse, type NextRequest } from "next/server";
 import { leadRequestSchema, type LeadRequest, type LeadResponse } from "@/lib/lead-schema";
 import { rateLimit } from "@/lib/server/rate-limit";
@@ -15,12 +16,24 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
+function hostVariants(host: string) {
+  const bare = host.replace(/^www\./, "");
+  return [bare, `www.${bare}`];
+}
+
+/** Browser requests must come from this site: its own host, the configured domain (with or without www) or a Vercel URL of it. */
 function sameOrigin(req: NextRequest) {
   const origin = req.headers.get("origin");
   if (!origin) return true; // non-browser clients; other checks still apply
   try {
-    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-    return new URL(origin).host === host;
+    const o = new URL(origin).host.toLowerCase();
+    const allowed = new Set<string>();
+    for (const h of [req.headers.get("x-forwarded-host"), req.headers.get("host"), new URL(siteConfig.url).host]) {
+      if (h) for (const v of hostVariants(h.toLowerCase())) allowed.add(v);
+    }
+    if (allowed.has(o) || /^d-k-o-l[a-z0-9-]*\.vercel\.app$/.test(o)) return true;
+    console.warn("[contact] rejected origin:", o);
+    return false;
   } catch {
     return false;
   }
@@ -65,7 +78,7 @@ function attributionRows(lead: LeadRequest): Array<[string, string]> {
   return rows;
 }
 
-function buildMail(lead: LeadRequest, leadId: string) {
+function buildMail(lead: LeadRequest, leadId: string, flags: string[] = []) {
   const rows: Array<[string, string]> = [["Lead ID", leadId], ["Lead status", "New"], ["Date", new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC"]];
   let province = "";
   if (lead.source === "contact") {
@@ -105,7 +118,8 @@ function buildMail(lead: LeadRequest, leadId: string) {
 
   const name = lead.data.name.replace(/[\r\n]+/g, " ").slice(0, 60);
   const kind = lead.source === "quiz" ? "estimate" : lead.source === "audit" ? "website review" : lead.source === "message" ? "chat message" : "website";
-  const subject = `[${leadId}] New ${kind} request — ${name}`;
+  if (flags.length) rows.push(["Spam check", `Possible spam: ${flags.join("; ")}`]);
+  const subject = `${flags.length ? "[Possible spam] " : ""}[${leadId}] New ${kind} request — ${name}`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">
 <h2 style="margin:0 0 12px">${escapeHtml(subject)}</h2>
@@ -152,14 +166,19 @@ export async function POST(req: NextRequest) {
       if (issue.path[0] === "data" && typeof issue.path[1] === "string") {
         fields[issue.path[1]] ??= issue.message;
       }
-      if (issue.path[0] === "website") return json({ ok: false, error: "spam" }, 400);
     }
     return json({ ok: false, error: "validation", fields }, 422);
   }
 
   const lead = parsed.data;
+  // Soft checks: a real visitor can trip these (browser autofill filling the hidden field,
+  // a phone clock that is off), so the lead is still delivered, marked as possible spam.
   const elapsed = Date.now() - lead.startedAt;
-  if (elapsed < MIN_FILL_MS || elapsed > MAX_FILL_MS) return json({ ok: false, error: "spam" }, 400);
+  const flags: string[] = [];
+  if (lead.website) flags.push("hidden field filled");
+  if (elapsed < MIN_FILL_MS) flags.push(`sent ${Math.round(elapsed / 1000)}s after opening`);
+  if (elapsed > MAX_FILL_MS) flags.push("form open for over a day");
+  if (flags.length) console.warn("[contact] flagged:", flags.join("; "));
 
   // Reject obvious link spam in free-text fields.
   const freeText =
@@ -168,7 +187,10 @@ export async function POST(req: NextRequest) {
       : lead.source === "quiz"
         ? (lead.data.comment ?? "")
         : (lead.data.details ?? "");
-  if ((freeText.match(/https?:\/\//gi) ?? []).length > 3) return json({ ok: false, error: "spam" }, 400);
+  if ((freeText.match(/https?:\/\//gi) ?? []).length > 3) {
+    console.warn("[contact] rejected: too many links");
+    return json({ ok: false, error: "spam" }, 400);
+  }
 
   if (!mailTransport()) return json({ ok: false, error: "not_configured" }, 503);
 
@@ -180,7 +202,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const leadId = newLeadId();
-    await sendMail(buildMail(lead, leadId));
+    await sendMail(buildMail(lead, leadId, flags));
     recent.set(fp, { at: now, leadId });
     return json({ ok: true, leadId }, 200);
   } catch (err) {

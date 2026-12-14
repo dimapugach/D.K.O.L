@@ -113,7 +113,7 @@ export const attributionSchema = z.object({ first: touchSchema.optional(), last:
 
 /** Anti-spam + context metadata sent with every submission. */
 export const antiSpamSchema = z.object({
-  website: z.string().max(0).optional().or(z.literal("")), // honeypot, must stay empty
+  website: z.string().max(500).optional(), // honeypot; a filled value flags the lead, see the API route
   startedAt: z.number().int().positive(),
   locale: z.enum(["en", "fr", "ru", "he"]),
   formId: z.string().regex(/^[a-z0-9_-]{2,60}$/).optional(),

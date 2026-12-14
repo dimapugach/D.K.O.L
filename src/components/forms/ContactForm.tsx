@@ -130,7 +130,7 @@ export function ContactForm({ formId = "contact", idPrefix = "cf", compact = fal
       <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
         <label>
                   Leave this field empty
-                  <input type="text" name="dkol_hp_field" tabIndex={-1} autoComplete="new-password" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
+                  <input type="text" name="dkol_hp_field" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
         </label>
       </div>
 

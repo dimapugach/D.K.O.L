@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, CheckCircle2, Loader2, MessageCircle, Send, X } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { siteConfig } from "@/config/site";
 import { messageSchema, type MessageValues } from "@/lib/lead-schema";
@@ -31,6 +31,9 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const honeypot = useRef<HTMLInputElement>(null);
+  // On phones the window fills the visible area (above the keyboard when it is open) and stays
+  // anchored to the top, so closing the keyboard never moves the Send button from under the finger.
+  const [kb, setKb] = useState<{ top: number; height: number } | null>(null);
 
   const { register, handleSubmit, setError, reset, setFocus, formState: { errors, isSubmitting } } = useForm<MessageValues>({
     resolver: zodResolver(messageSchema),
@@ -67,6 +70,25 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
   useEffect(() => {
     if (status.kind !== "idle") statusRef.current?.focus();
   }, [status]);
+
+  useLayoutEffect(() => {
+    const vv = window.visualViewport;
+    if (!open || !vv) return;
+    const update = () => {
+      const phone = window.matchMedia("(max-width: 639px)").matches;
+      setKb(phone ? { top: vv.offsetTop, height: vv.height } : null);
+      document.documentElement.toggleAttribute("data-kb-open", phone);
+    };
+    update();
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    return () => {
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+      setKb(null);
+      document.documentElement.removeAttribute("data-kb-open");
+    };
+  }, [open]);
 
   const err = (k: keyof MessageValues) => (errors[k]?.message ? te(errors[k]!.message as string) : undefined);
   const aria = (k: keyof MessageValues) => ({
@@ -109,6 +131,7 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
         aria-labelledby={titleId}
         tabIndex={-1}
         inert={!open}
+        style={kb ? { position: "fixed", top: kb.top, left: 0, right: 0, width: "auto", height: kb.height, maxHeight: "none", marginBottom: 0, borderRadius: 0, borderWidth: 0 } : undefined}
         className={cn(
           "pointer-events-auto absolute bottom-full end-0 mb-3 flex max-h-[calc(100dvh-10.5rem)] w-[min(22rem,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900 outline-none text-white shadow-[0_30px_70px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(139,92,246,0.15)] duration-200 ease-out rtl:origin-bottom-left",
           // Visibility flips at once on open (so focus can move in) and only after the fade on close.
@@ -140,7 +163,7 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
               <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
                 <label>
                   Leave this field empty
-                  <input ref={honeypot} type="text" name="dkol_hp_field" tabIndex={-1} autoComplete="new-password" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
+                  <input ref={honeypot} type="text" name="dkol_hp_field" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" defaultValue="" />
                 </label>
               </div>
               <Field id={id("name")} label={t("name")} required error={err("name")}>
@@ -194,7 +217,7 @@ export function ChatWidget({ fabClass }: { fabClass: string }) {
         aria-expanded={open}
         aria-label={open ? t("close") : t("open")}
         title={open ? t("close") : t("title")}
-        className={cn(fabClass, "bg-gradient-to-br from-brand-blue via-brand-violet-deep to-brand-violet hover:brightness-110")}
+        className={cn(fabClass, kb && "invisible", "bg-gradient-to-br from-brand-blue via-brand-violet-deep to-brand-violet hover:brightness-110")}
       >
         {open ? <X aria-hidden="true" className="h-6 w-6" /> : <MessageCircle aria-hidden="true" className="h-6 w-6" />}
       </button>
