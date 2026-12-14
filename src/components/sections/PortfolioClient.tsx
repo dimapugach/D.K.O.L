@@ -21,6 +21,8 @@ const clientWork = [
   { id: "penguin", images: ["/portfolio/penguin-heating-cooling.webp"] },
 ] as const;
 
+const workSlides = clientWork.flatMap((w) => w.images.map((src, i) => ({ id: w.id, src, n: i + 1 })));
+
 const filters = ["all", "food", "realestate", "beauty", "construction", "fashion", "medical"] as const;
 
 export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNode> }) {
@@ -28,6 +30,8 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
   const tc = useTranslations("common");
   const [filter, setFilter] = useState<(typeof filters)[number]>("all");
   const [openId, setOpenId] = useState<ConceptId | null>(null);
+  const [workIdx, setWorkIdx] = useState(0);
+  const work = workSlides[workIdx].id;
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const visible = conceptIds.filter((id) => filter === "all" || conceptFilter[id] === filter);
 
@@ -37,38 +41,33 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<ConceptId, ReactNod
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="portfolio-title" eyebrow={t("eyebrow")} title={t("work.title")} subtitle={t("work.subtitle")} />
 
-        <ul className="mt-12 grid gap-8">
-          {clientWork.map((w) => (
-            <li key={w.id}>
-              <article className="group relative h-full overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80 transition-[transform,border-color,box-shadow] duration-300 hover:border-white/20">
-                <ProjectSlider
-                  slides={w.images.map((src, i) => ({ src, alt: t(`work.items.${w.id}.alt${i + 1}`) }))}
-                  labels={{
-                    region: t(`work.items.${w.id}.name`),
-                    prev: t("work.prev"),
-                    next: t("work.next"),
-                    slide: (n) => t("work.slide", { n, total: w.images.length }),
-                  }}
-                />
-                <div className="border-t border-white/[0.06] bg-ink-800 p-6">
-                  <p className="text-xs font-bold uppercase tracking-widest text-brand-cyan">{t(`work.items.${w.id}.category`)}</p>
-                  <h3 className="mt-2 text-xl font-bold text-white">
-                    <bdi>{t(`work.items.${w.id}.name`)}</bdi>
-                  </h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-white/60">
-                    <MapPin aria-hidden="true" className="h-4 w-4 shrink-0" />
-                    {t(`work.items.${w.id}.location`)}
-                  </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex rounded-full bg-brand-blue/15 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-white/80">
-                      {t("work.clientProject")}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
+        <article className="mt-12 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800/80">
+          <ProjectSlider
+            slides={workSlides.map((s) => ({ src: s.src, alt: t(`work.items.${s.id}.alt${s.n}`) }))}
+            onChange={setWorkIdx}
+            labels={{
+              region: t("work.title"),
+              prev: t("work.prev"),
+              next: t("work.next"),
+              slide: (n) => t("work.slide", { n, total: workSlides.length }),
+            }}
+          />
+          <div className="border-t border-white/[0.06] bg-ink-800 p-6" aria-live="polite">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-cyan">{t(`work.items.${work}.category`)}</p>
+            <h3 className="mt-2 text-xl font-bold text-white">
+              <bdi>{t(`work.items.${work}.name`)}</bdi>
+            </h3>
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-white/60">
+              <MapPin aria-hidden="true" className="h-4 w-4 shrink-0" />
+              {t(`work.items.${work}.location`)}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <span className="inline-flex rounded-full bg-brand-blue/15 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-white/80">
+                {t("work.clientProject")}
+              </span>
+            </div>
+          </div>
+        </article>
 
         <div className="mt-24 text-center">
           <h3 className="text-balance text-2xl font-extrabold text-white sm:text-3xl">{t("title")}</h3>

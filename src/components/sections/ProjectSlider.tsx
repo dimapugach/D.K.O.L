@@ -11,8 +11,10 @@ type Slide = { src: string; alt: string };
 export function ProjectSlider({
   slides,
   labels,
+  onChange,
 }: {
   slides: Slide[];
+  onChange?: (i: number) => void;
   labels: { prev: string; next: string; slide: (n: number) => string; region: string };
 }) {
   const track = useRef<HTMLDivElement>(null);
@@ -23,13 +25,17 @@ export function ProjectSlider({
     if (!el || slides.length < 2) return;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+        for (const e of entries) if (e.isIntersecting) {
+          const i = Number((e.target as HTMLElement).dataset.i);
+          setActive(i);
+          onChange?.(i);
+        }
       },
       { root: el, threshold: 0.6 },
     );
     el.querySelectorAll<HTMLElement>("[data-i]").forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, [slides.length]);
+  }, [slides.length, onChange]);
 
   const go = (i: number) => {
     const el = track.current;
