@@ -292,7 +292,7 @@
     },
     "work": {
       "title": "Des sites Web conçus pour de vraies entreprises",
-      "subtitle": "Projets récents conçus et développés par D.K.O.L pour des clients de Winnipeg, au Manitoba.",
+      "subtitle": "Projets récents conçus et développés par D.K.O.L pour des clients du Manitoba et de l’Alberta.",
       "clientProject": "Projet client",
       "items": {
         "mgflooring": {
@@ -306,6 +306,12 @@
           "category": "Chauffage, climatisation et CVC",
           "location": "Winnipeg, Manitoba",
           "alt1": "Page d’accueil du site Penguin Heating & Cooling : le titre Your comfort. Our priority. avec des cartes de services de chauffage et de climatisation."
+        },
+        "dsreno": {
+          "name": "DS Reno Inc.",
+          "category": "Rénovation et construction résidentielles",
+          "location": "Calgary et Okotoks, Alberta",
+          "alt1": "Page d’accueil du site DS Reno Inc. : une cuisine rénovée avec un îlot en marbre et le titre Building your vision. Transforming your home."
         }
       },
       "prev": "Écran précédent",

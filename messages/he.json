@@ -292,7 +292,7 @@
     },
     "work": {
       "title": "אתרים שבנינו לעסקים אמיתיים",
-      "subtitle": "פרויקטים אחרונים ש‑D.K.O.L עיצבה ופיתחה עבור לקוחות בוויניפג, מניטובה.",
+      "subtitle": "פרויקטים אחרונים ש‑D.K.O.L עיצבה ופיתחה עבור לקוחות במניטובה ובאלברטה.",
       "clientProject": "פרויקט לקוח",
       "items": {
         "mgflooring": {
@@ -306,6 +306,12 @@
           "category": "חימום, קירור ומיזוג",
           "location": "ויניפג, מניטובה",
           "alt1": "דף הבית של אתר Penguin Heating & Cooling: הכותרת Your comfort. Our priority. וכרטיסי שירותי חימום וקירור."
+        },
+        "dsreno": {
+          "name": "DS Reno Inc.",
+          "category": "שיפוצים ובנייה למגורים",
+          "location": "קלגרי ואוקוטוקס, אלברטה",
+          "alt1": "דף הבית של אתר DS Reno Inc.: מטבח משופץ עם אי שיש והכותרת Building your vision. Transforming your home."
         }
       },
       "prev": "המסך הקודם",
