@@ -241,6 +241,18 @@
         ],
         "alt": "Concept de design d’un site immobilier avec fiches de propriétés et panneau de recherche"
       },
+      "residences": {
+        "category": "Immobilier",
+        "name": "Residences",
+        "description": "Un site immobilier éditorial : photos d'architecture plein écran, galerie de projets, pages de résidences et formulaire de demande de visite.",
+        "features": [
+          "Bannière plein écran avec grande typographie",
+          "Galerie de projets",
+          "Versions ordinateur et mobile",
+          "Formulaire de demande de visite"
+        ],
+        "alt": "Concept de site immobilier haut de gamme avec de grandes images d'immeubles en couleur"
+      },
       "beauty": {
         "category": "Salon de beauté",
         "name": "Lumière Studio",

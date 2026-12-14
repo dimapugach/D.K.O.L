@@ -241,6 +241,18 @@
         ],
         "alt": "Design concept of a real estate website with property cards and a search panel"
       },
+      "residences": {
+        "category": "Real Estate",
+        "name": "Residences",
+        "description": "An editorial real-estate website: full-screen architectural photography, a project gallery, residence pages and a viewing request form.",
+        "features": [
+          "Full-screen hero with large typography",
+          "Project gallery",
+          "Desktop and mobile versions",
+          "Viewing request form"
+        ],
+        "alt": "Design concept of a premium real estate website with large colour images of buildings"
+      },
       "beauty": {
         "category": "Beauty Salon",
         "name": "Lumière Studio",

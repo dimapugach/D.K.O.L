@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { themes, type ConceptId } from "./concepts";
+import { ResidencesSite } from "./ResidencesSite";
 
 /**
  * A miniature, fully drawn website used as a "design concept" visual.
@@ -74,6 +75,19 @@ const copy: Record<ConceptId, Copy> = {
       { title: "Seaside Flat", text: "3 bd · 2 ba · sea view" },
     ],
     galleryTitle: "Neighbourhoods we love",
+  },
+  residences: {
+    brand: "",
+    nav: [],
+    cta: "",
+    kicker: "",
+    title: "",
+    text: "",
+    primary: "",
+    secondary: "",
+    cardsTitle: "",
+    cards: [],
+    galleryTitle: "",
   },
   beauty: {
     brand: "Lumière",
@@ -437,6 +451,7 @@ function CardArt({ id, i, u = "ca" }: { id: ConceptId; i: number; u?: string }) 
     restaurant: ["#6b3a22", "#4f3a1d", "#5a2f2a"],
     cafe: ["#f1e3c9", "#ead9bb", "#f3e7d1"],
     realestate: ["#c9d8ea", "#e7dcc8", "#cfe0d4"],
+    residences: ["#e7e5e0", "#e7e5e0", "#e7e5e0"],
     beauty: ["#f1d3d3", "#efdcc8", "#e3d3ea"],
     construction: ["#2c2d33", "#33342b", "#2b3033"],
     fashion: ["#d8cfc2", "#e6e1d6", "#c9d3c2"],
@@ -528,6 +543,7 @@ function Btn({ children, solid = true }: { children: ReactNode; solid?: boolean 
 }
 
 export function ConceptSite({ id, device = "desktop", uid, compact = false }: { id: ConceptId; device?: Device; uid?: string; compact?: boolean }) {
+  if (id === "residences") return <ResidencesSite device={device} uid={uid} compact={compact} />;
   const t = themes[id];
   const c = copy[id];
   const m = device === "mobile";
