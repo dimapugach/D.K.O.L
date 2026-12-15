@@ -304,7 +304,7 @@
     },
     "work": {
       "title": "אתרים שבנינו לעסקים אמיתיים",
-      "subtitle": "פרויקטים אחרונים ש‑D.K.O.L עיצבה ופיתחה עבור לקוחות במניטובה ובאלברטה.",
+      "subtitle": "פרויקטים אחרונים ש‑D.K.O.L עיצבה ופיתחה עבור לקוחות במניטובה, באלברטה ובאונטריו.",
       "clientProject": "פרויקט לקוח",
       "items": {
         "mgflooring": {
@@ -324,6 +324,12 @@
           "category": "שיפוצים ובנייה למגורים",
           "location": "קלגרי ואוקוטוקס, אלברטה",
           "alt1": "דף הבית של אתר DS Reno Inc.: מטבח משופץ עם אי שיש והכותרת Building your vision. Transforming your home."
+        },
+        "windoor": {
+          "name": "Windoor Windows & Doors",
+          "category": "חלונות ודלתות",
+          "location": "טורונטו ואזור ה‑GTA, אונטריו",
+          "alt1": "דף הבית של אתר Windoor Windows & Doors: סלון רגוע עם חלון גדול והכותרת Warmer, Quieter Rooms Start Here."
         }
       },
       "prev": "המסך הקודם",

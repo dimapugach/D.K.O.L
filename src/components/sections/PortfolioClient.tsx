@@ -21,6 +21,7 @@ const clientWork = [
   { id: "mgflooring", images: ["/portfolio/mg-flooring-win-1.webp"] },
   { id: "penguin", images: ["/portfolio/penguin-heating-cooling.webp"] },
   { id: "dsreno", images: ["/portfolio/ds-reno.webp"] },
+  { id: "windoor", images: ["/portfolio/windoor.webp"] },
 ] as const;
 
 const workSlides = clientWork.flatMap((w) => w.images.map((src, i) => ({ id: w.id, src, n: i + 1 })));

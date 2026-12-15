@@ -304,7 +304,7 @@
     },
     "work": {
       "title": "Websites We Built for Real Businesses",
-      "subtitle": "Recent projects designed and developed by D.K.O.L for clients in Manitoba and Alberta.",
+      "subtitle": "Recent projects designed and developed by D.K.O.L for clients in Manitoba, Alberta and Ontario.",
       "clientProject": "Client project",
       "items": {
         "mgflooring": {
@@ -324,6 +324,12 @@
           "category": "Home renovations & construction",
           "location": "Calgary & Okotoks, Alberta",
           "alt1": "Home page of the DS Reno Inc. website: a renovated kitchen with a marble island and the headline Building your vision. Transforming your home."
+        },
+        "windoor": {
+          "name": "Windoor Windows & Doors",
+          "category": "Windows & doors",
+          "location": "Toronto & the GTA, Ontario",
+          "alt1": "Home page of the Windoor Windows & Doors website: a calm living room with a large window and the headline Warmer, Quieter Rooms Start Here."
         }
       },
       "prev": "Previous screen",
