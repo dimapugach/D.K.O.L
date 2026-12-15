@@ -3,7 +3,7 @@
 import { track } from "@/lib/analytics";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Info, MapPin, Monitor, Smartphone } from "lucide-react";
+import { ArrowUpRight, Check, MapPin, Monitor, Smartphone } from "lucide-react";
 import { ProjectSlider } from "./ProjectSlider";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
@@ -76,11 +76,6 @@ export function PortfolioClient({ thumbs }: { thumbs: Record<PortfolioConceptId,
           <h3 className="text-balance text-2xl font-extrabold text-white sm:text-3xl">{t("title")}</h3>
           <p className="mx-auto mt-3 max-w-2xl text-pretty text-muted">{t("subtitle")}</p>
         </div>
-
-        <p className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2 rounded-2xl border border-brand-cyan/20 bg-brand-cyan/[0.06] px-4 py-3 text-center text-sm text-white/80">
-          <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
-          {t("notice")}
-        </p>
 
         <div role="group" aria-label={t("filterLabel")} className="no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
           {filters.map((f) => (
