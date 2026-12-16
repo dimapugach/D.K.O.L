@@ -27,5 +27,5 @@ export const hasAnyTracking = Boolean(hasGoogleTags || integrations.metaPixelId 
 /** Search engine ownership verification (meta tags). */
 export const verification = {
   google: (process.env.GOOGLE_SITE_VERIFICATION ?? "").trim(),
-  bing: (process.env.BING_SITE_VERIFICATION ?? "").trim(),
+  bing: (process.env.BING_SITE_VERIFICATION || "3EF9D63565A641310689F8E243D609E1").trim(),
 };
